@@ -545,9 +545,13 @@
     g.clearRect(0, 0, W, H);
     const cfg = tk.cfg, padX = 14, padTop = 30, padBot = 14;
     const stLo = cfg.upSt ? -5 : -GRAPH_HALF_ST, stHi = cfg.upSt ? cfg.upSt + 5 : GRAPH_HALF_ST;   // the glide leaves room for its wide road
+    // The long "ah" is not a pitch test: any comfortable note is right. So once the person sings, the bar sits at the note they
+    // started on (the middle reading of their first 0.4 s) and only says "hold it steady, this long". The glide keeps the example's notes.
+    const early = cfg.upSt ? [] : tk.trace.filter((p) => p && p.t <= 0.4).map((p) => p.hz).sort((a, b) => a - b);
+    const refHz = early.length ? early[Math.floor(early.length / 2)] : tk.baseHz;
     const x = (sec) => padX + Math.max(0, Math.min(1, sec / tk.xMax)) * (W - 2 * padX);
     const y = (hz) => {
-      const st = Math.max(stLo, Math.min(stHi, 12 * Math.log2(hz / tk.baseHz)));
+      const st = Math.max(stLo, Math.min(stHi, 12 * Math.log2(hz / refHz)));
       return padTop + (1 - (st - stLo) / (stHi - stLo)) * (H - padTop - padBot);
     };
     // one faint tick per second
@@ -555,9 +559,10 @@
     for (let sec = 1; sec < tk.xMax; sec++) { g.beginPath(); g.moveTo(x(sec), padTop); g.lineTo(x(sec), H - padBot); g.stroke(); }
     // the example: where it will go (pale), and how far it has played (white)
     const exampleTo = (endSec) => {
-      g.beginPath(); g.moveTo(x(0), y(exampleHzAt(0)));
-      for (let sec = 0.05; sec < endSec; sec += 0.05) g.lineTo(x(sec), y(exampleHzAt(sec)));
-      g.lineTo(x(endSec), y(exampleHzAt(endSec))); g.stroke();
+      const shift = refHz / tk.baseHz;
+      g.beginPath(); g.moveTo(x(0), y(exampleHzAt(0) * shift));
+      for (let sec = 0.05; sec < endSec; sec += 0.05) g.lineTo(x(sec), y(exampleHzAt(sec) * shift));
+      g.lineTo(x(endSec), y(exampleHzAt(endSec) * shift)); g.stroke();
     };
     // The glide's shape is a wide road, not a line to trace: nobody slides at the example's exact speed, and a voice inside the road reads as right.
     g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = cfg.upSt ? Math.max(56, 0.2 * H) : 12;
