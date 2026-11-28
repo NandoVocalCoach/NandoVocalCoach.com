@@ -143,7 +143,9 @@
   let micStream = null;
   async function getMicStream() {
     if (micStream) return micStream;
-    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    // raw sound, as the Gym and the Vocal Analysis: no echo filter, no noise filter, no automatic level (they cut held notes)
+    try { micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+    catch (_) { micStream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
     return micStream;
   }
 
