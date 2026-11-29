@@ -58,7 +58,7 @@
     .inapp-notice .inapp-msg { color: var(--muted); font-size: 13px; font-weight: 500; margin: 6px 0 0; }
 
     .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; overflow-x: hidden; }
-    .coach { flex: 1 1 150px; min-height: 96px; max-height: 230px; display: flex; align-items: flex-end; justify-content: center; }
+    .coach { flex: 1 1 150px; min-height: 96px; max-height: max(230px, 32vh); display: flex; align-items: flex-end; justify-content: center; }
     .coach img { height: 100%; max-width: 100%; object-fit: contain; display: block; }
     .screen.song .coach { min-height: 56px; flex-basis: 60px; }   /* the song screen carries a name field and two links: Coach gives way */
     .screen.song .graph { min-height: 90px; }
@@ -67,7 +67,9 @@
     .sentence { font-size: 20px; font-weight: 600; line-height: 1.4; background: var(--card); border-radius: 14px; padding: 16px; }
     .sentence.live { outline: 2px solid rgba(255,255,255,0.45); }   /* neutral on purpose: nothing on the speaking screen is a target to match */
 
-    .graph { position: relative; flex: 2 1 150px; min-height: 130px; background: var(--card); border-radius: 14px; overflow: hidden; }
+    .graph { position: relative; flex: 2 1 150px; min-height: 130px; max-height: 300px; background: var(--card); border-radius: 14px; overflow: hidden; }
+    .graph.pitch { max-height: 230px; }
+    .graph.spec { flex: 2 1 90px; min-height: 70px; max-height: 190px; }   /* the long "ah": the sound of the voice under its pitch line, same time axis */
     .graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .legend { position: absolute; left: 12px; top: 8px; display: flex; gap: 12px; font-size: 11px; font-weight: 600; color: var(--muted); }
     .legend b { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
@@ -401,6 +403,8 @@ const translations = {
       v2_next: "NEXT",
       v2_myTake: "▶ Hear my take",
       v2_legendEx: "Example",
+      v2_needField: "Please fill this in.",
+      v2_needEmail: "Please enter a valid email.",
       v2_legendYou: "You",
       v2_s2Title: "GLIDE",
       v2_s2Line: "Slide up on an \"ooh\", then back down.",
@@ -560,6 +564,8 @@ const translations = {
       v2_next: "SIGUIENTE",
       v2_myTake: "▶ Oír mi grabación",
       v2_legendEx: "Ejemplo",
+      v2_needField: "Completa este campo.",
+      v2_needEmail: "Escribe un correo válido.",
       v2_legendYou: "Tú",
       v2_s2Title: "GLISSANDO",
       v2_s2Line: "Sube con una \"U\" suave y vuelve a bajar.",
@@ -1131,7 +1137,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   }
 
   // ── Audio: one context for every screen, and the page's own mic stream (getMicStream reopens it when it died) read through an analyser ──
-  let ctx = null, analyser = null, micBuf = null, analyserStream = null;
+  let ctx = null, analyser = null, micBuf = null, analyserStream = null, exAnalyser = null;
   async function ensureCtx() {
     if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') await ctx.resume();
@@ -1168,7 +1174,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     return { recorder, stop() { if (recorder.state === 'recording') recorder.stop(); return done; } };
   }
 
-  // The example voice: a sawtooth through three resonances, light vibrato. Held on baseHz, or sliding up to topHz at the middle and back.
+  // The example voice: a sawtooth through three resonances, no vibrato. Held on baseHz, or sliding up to topHz at the middle and back.
   // Returns its start time and a stop function.
   const FORMANTS = { ah: [[730, 12, 1.0], [1090, 14, 0.5], [2440, 16, 0.3]], oo: [[310, 12, 1.0], [870, 14, 0.32], [2250, 16, 0.15]] };
   // The glide's pitch at `part` (0..1) of its length: one arch in semitones (half a sine wave), so it climbs right away the way a
@@ -1184,22 +1190,21 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     master.gain.setValueAtTime(0.5, now + sec - fade);
     master.gain.linearRampToValueAtTime(0, now + sec);
     master.connect(ctx.destination);
+    if (!exAnalyser) { exAnalyser = ctx.createAnalyser(); exAnalyser.fftSize = 2048; }
+    master.connect(exAnalyser);   // so the example shows its sound on the spectrogram the same way the person's take will
     const src = ctx.createOscillator(); src.type = 'sawtooth'; src.frequency.setValueAtTime(baseHz, now);
     if (topHz > baseHz) {   // the glide: one smooth hill (see glideHz), not two straight lines with a corner on top
       const n = 256, curve = new Float32Array(n);
       for (let i = 0; i < n; i++) curve[i] = glideHz(baseHz, topHz, i / (n - 1));
       src.frequency.setValueCurveAtTime(curve, now, sec);
     }
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 5.5;
-    const lfoGain = ctx.createGain(); lfoGain.gain.value = topHz > baseHz ? 0 : baseHz * 0.008;   // a slide carries no vibrato
-    lfo.connect(lfoGain); lfoGain.connect(src.frequency);
     FORMANTS[vowel].forEach(([f, qv, g]) => {
       const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = qv;
       const gn = ctx.createGain(); gn.gain.value = g;
       src.connect(bp); bp.connect(gn); gn.connect(master);
     });
-    src.start(now); lfo.start(now); src.stop(now + sec); lfo.stop(now + sec);
-    return { startAt: now, stop() { try { master.disconnect(); src.stop(); lfo.stop(); } catch (_) {} } };
+    src.start(now); src.stop(now + sec);
+    return { startAt: now, stop() { try { master.disconnect(); src.stop(); } catch (_) {} } };
   }
 
   // ── Small pieces every screen uses ──
@@ -1355,6 +1360,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       <div class="graph"><canvas id="graph"></canvas>
         <div class="legend"><span><b style="background:#fff"></b>${esc(t('legendEx'))}</span><span><b style="background:var(--orange)"></b>${esc(t('legendYou'))}</span></div>
       </div>
+      ${cfg.upSt ? '' : '<div class="graph spec"><canvas id="spec"></canvas></div>'}
       ${levelBox(true)}
       <div class="status" id="status"></div>
       <button type="button" class="link" id="takeBtn" hidden>${esc(t('myTake'))}</button>
@@ -1373,19 +1379,20 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const mine = ++uiRun;   // also ends a take in progress
     if (exampleStop) { exampleStop(); exampleStop = null; }
     resetExampleBtns();
-    tk.exProgress = 0; drawGraph();
+    tk.exProgress = 0; drawGraph(); specReset();
     if (wasPlaying) { setCoach('turn-sing'); return; }
     if (btn.dataset.label === 'lower' || btn.dataset.label === 'higher') state.pickedSide = btn.dataset.label;   // the pitch test starts from the side picked here
     await ensureCtx();
     if (mine !== uiRun) return;
     tk.baseHz = parseFloat(btn.dataset.hz); tk.trace = []; tk.xMax = tk.cfg.sec;
+    specReset();
     const voice = playVoice(tk.cfg.vowel, tk.baseHz, topHz(), tk.cfg.sec);
     exampleStop = voice.stop;
     btn.textContent = t('stop'); btn.dataset.playing = '1'; setCoach('turn-listen');
     (function frame() {
       if (mine !== uiRun) return;
       tk.exProgress = Math.max(0, Math.min(1, (ctx.currentTime - voice.startAt) / tk.cfg.sec));
-      drawGraph();
+      drawGraph(); specDraw(exAnalyser, tk.exProgress * tk.cfg.sec);
       if (tk.exProgress >= 1) { exampleStop = null; resetExampleBtns(); setCoach('turn-sing'); return; }
       requestAnimationFrame(frame);
     })();
@@ -1402,7 +1409,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     let rec;
     try { rec = startRecording(stream); } catch (_) { micFailed(); btn.disabled = false; return; }
     document.getElementById('takeBtn').hidden = true;
-    tk.trace = []; tk.exProgress = 1; tk.xMax = cfg.sec;
+    tk.trace = []; tk.exProgress = 1; tk.xMax = cfg.sec; specReset();
     btn.classList.add('rec'); btn.disabled = false; btn.textContent = t('stop');
     singStop = finish;
     setStatus(t('go')); setCoach('turn-sing');
@@ -1454,13 +1461,43 @@ if (ES_PUBLIC || VA_LANG === 'es') {
         if (r.hz) { tk.trace.push({ t: tt, hz: r.hz }); voicedSec += (now - last) / 1000; lastVoice = now; }
         else if (tk.trace.length && tk.trace[tk.trace.length - 1] !== null) tk.trace.push(null);
         if (tt > tk.xMax) tk.xMax = tt;   // a slower glide than the example: the graph makes room, nothing is cut
-        drawGraph();
+        drawGraph(); specDraw(analyser, tt);
         // Stops on its own: the line reached the end (the "ah"), the voice stopped, or the longest take allowed.
         if ((cfg.endAtSec && tt >= cfg.endAtSec) || tt >= cfg.maxSec || (lastVoice && now - lastVoice > 800)) return finish();
       } else if (now - t0 > 7000) return finish();
       last = now;
       requestAnimationFrame(frame);
     })(t0);
+  }
+
+  // Spectrogram under the long "ah": the sound of the voice (its overtones as stripes, low at the bottom, up to SPEC_MAX_HZ),
+  // painted column by column on the same time axis as the graph above. For the eye only: nothing here is measured or sent.
+  const SPEC_MAX_HZ = 4000;
+  let specBins = null, specSec = 0;
+  function specReset() {
+    const cv = document.getElementById('spec');
+    if (!cv) return;
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr);   // sizing also clears it
+    specSec = 0;
+  }
+  function specDraw(an, sec) {
+    const cv = document.getElementById('spec');
+    if (!cv || !an || sec <= specSec) return;
+    if (!specBins || specBins.length !== an.frequencyBinCount) specBins = new Uint8Array(an.frequencyBinCount);
+    an.getByteFrequencyData(specBins);
+    const dpr = window.devicePixelRatio || 1, W = cv.width, H = cv.height, padX = 14 * dpr, g = cv.getContext('2d');
+    const x = (t) => padX + Math.max(0, Math.min(1, t / tk.xMax)) * (W - 2 * padX);
+    const x0 = Math.floor(x(specSec)), w = Math.max(1, Math.ceil(x(sec)) - x0);
+    const top = Math.min(specBins.length - 1, Math.round(SPEC_MAX_HZ / (ctx.sampleRate / 2) * specBins.length)), row = Math.max(2, Math.round(dpr));
+    g.clearRect(x0, 0, w, H);
+    for (let yy = 0; yy < H; yy += row) {
+      const v = Math.max(0, (specBins[Math.round((1 - yy / H) * top)] - 90) / 165);   // quiet room noise stays dark
+      if (v < 0.03) continue;
+      g.fillStyle = `rgba(255,${Math.round(85 + 150 * v * v)},${Math.round(40 * v)},${Math.min(1, v * 1.3)})`;
+      g.fillRect(x0, yy, w, row);
+    }
+    specSec = sec;
   }
 
   // Graph: as wide as the example is long. The example is a wide pale shape that fills while it plays; the person's voice
@@ -1498,9 +1535,9 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = cfg.upSt ? Math.max(56, 0.2 * H) : 12;
     g.strokeStyle = cfg.upSt ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.13)'; exampleTo(cfg.sec);
     // the example's own voice, drawn exactly like the person's will be: an orange line with a dot at its tip, on top of the pale shape
-    // (its light vibrato shows too). It leaves when the person's take starts, so only one voice is ever on the graph.
+    // It leaves when the person's take starts, so only one voice is ever on the graph.
     if (tk.exProgress > 0 && !tk.trace.length) {
-      const endSec = tk.exProgress * cfg.sec, voiceHz = (sec) => exampleHzAt(sec) * (cfg.upSt ? 1 : 1 + 0.008 * Math.sin(6.2832 * 5.5 * sec));   // the held note shows its vibrato, the slide has none
+      const endSec = tk.exProgress * cfg.sec, voiceHz = exampleHzAt;
       g.strokeStyle = '#FF5500'; g.lineWidth = 4;
       g.beginPath(); g.moveTo(x(0), y(voiceHz(0)));
       for (let sec = 0.02; sec < endSec; sec += 0.02) g.lineTo(x(sec), y(voiceHz(sec)));
@@ -1532,14 +1569,14 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   const PICK_ROOT_HZ = { lower: FALLBACK_LOW_HZ, higher: FALLBACK_HIGH_HZ };
 
   function screenPitch() {
-    pt.rungIndex = 0; pt.rung = RUNG_PATTERNS[0]; pt.phase = 'idle'; pt.t = -1; pt.trace = []; pt.verdict = null; pt.span = ptTotal() + 0.8;
+    pt.rungIndex = 0; pt.rung = RUNG_PATTERNS[0]; pt.phase = 'idle'; pt.t = -1; pt.verdict = null; pt.span = ptTotal() + 0.8;
     const hz = state.rootHz || (state.pickedSide && PICK_ROOT_HZ[state.pickedSide]);
     pt.baseHz = hz || FALLBACK_LOW_HZ;
     $screen.innerHTML = `
       ${coachBox('turn-listen')}
       <h1>${esc(t('s3Title'))}</h1>
       <p class="one">${esc(t('s3Line'))}</p>
-      <div class="graph"><canvas id="graph"></canvas></div>
+      <div class="graph pitch"><canvas id="graph"></canvas></div>
       <div class="melprog" id="melprog"></div>
       <div class="turn" id="turn"></div>
       <div class="btns" id="ptBtns" ${hz ? 'hidden' : ''}>
@@ -1570,7 +1607,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   }
   // A new round: the graph is cleared and shows this round's goal bars.
   function setRound(i) {
-    pt.rungIndex = i; pt.rung = RUNG_PATTERNS[i]; pt.phase = 'idle'; pt.t = -1; pt.trace = []; pt.verdict = null;
+    pt.rungIndex = i; pt.rung = RUNG_PATTERNS[i]; pt.phase = 'idle'; pt.t = -1; pt.verdict = null;
     pt.span = Math.min(pt.rung.sing_sec, ptTotal() + 0.8);   // room for a late start after the last glow
     ptProgress(); drawPitch();
   }
@@ -1641,7 +1678,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
 
     // The picture, on the same clock. LISTEN until the guide melody ends, a visible beat, then SING with the person's voice drawn live
     // (read SING_REACTION_SEC earlier than the clock, because the person reacts to the glow).
-    const total = ptTotal(), smoother = lgSmoother();
+    const total = ptTotal();
     let over = false, phase = '';
     (function frame() {
       if (over || (run && run.aborted)) return;
@@ -1654,10 +1691,6 @@ if (ES_PUBLIC || VA_LANG === 'es') {
         phase = next; pt.phase = next;
         if (next === 'sing') { setCoach('turn-sing'); setTurn(t('turnSing'), 'sing'); }
         else if (next === 'pause') setTurn('');
-      }
-      if (next === 'sing') {
-        const r = readMic(smoother), tt = pt.t - SING_REACTION_SEC;
-        if (r.hz) pt.trace.push({ t: tt, hz: r.hz }); else if (pt.trace.length && pt.trace[pt.trace.length - 1] !== null) pt.trace.push(null);
       }
       drawPitch();
       requestAnimationFrame(frame);
@@ -1883,14 +1916,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       g.stroke();
       g.fillStyle = '#FF5500'; g.beginPath(); g.arc(x(endT), yhz(hzAt(endT)), 6, 0, 6.2832); g.fill();
     }
-    // the person's voice
-    if (pt.trace.length) {
-      g.strokeStyle = '#FF5500'; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath();
-      let pen = false, lastPt = null;
-      pt.trace.forEach((p) => { if (!p) { pen = false; return; } if (pen) g.lineTo(x(p.t), yhz(p.hz)); else g.moveTo(x(p.t), yhz(p.hz)); pen = true; lastPt = p; });
-      g.stroke();
-      if (lastPt && pt.phase === 'sing') { g.fillStyle = '#FF5500'; g.beginPath(); g.arc(x(lastPt.t), yhz(lastPt.hz), 6, 0, 6.2832); g.fill(); }
-    }
+    // The person's own voice is never drawn here: the test is sung blind, a line would let them fix the pitch by eye.
   }
 
   // ── Screen 4: the pitch test is done. One main button; the song stays optional. ──
@@ -2036,6 +2062,13 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   // ── Final submit, direct multipart POST, no Tally involved ──
   const diagForm = document.getElementById('vocalAnalysisForm');
   if (diagForm) {
+    // The "fill this in" bubble speaks the page's language (the browser's own follows the browser, so Spanish pages showed English).
+    ['nameField', 'emailField'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('invalid', () => el.setCustomValidity(t(el.validity.valueMissing ? 'needField' : 'needEmail')));
+      el.addEventListener('input', () => el.setCustomValidity(''));
+    });
     diagForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitBtn = document.getElementById('submitBtn');
