@@ -74,6 +74,7 @@
       border-radius: 18px; border: 3px solid transparent; background: var(--card); transition: background 0.12s, border-color 0.12s; }
     .turnbox.listen { border-color: rgba(255,255,255,0.6); }
     .turnbox.sing { background: var(--orange); border-color: var(--orange); }
+    .turnbox.breath { border-color: var(--orange); }   /* the beep: breathe in. Orange edge only, the box fills when it is time to sing */
     .turnbox .turn { font-size: 54px; line-height: 1; }
     .turnbox .turn.long { font-size: 15px; line-height: 1.35; }
     .turnbox.sing .turn { color: #0d0d0d; }
@@ -103,7 +104,7 @@
     .songname { flex: none; width: 100%; padding: 12px 14px; border-radius: 10px; border: none; font-family: 'Montserrat', sans-serif; font-size: 14px; }
     .turn { min-height: 34px; font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.08em; text-align: center; color: var(--muted); line-height: 1.1; flex: none; }
     .turn.long { font-family: 'Montserrat', sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0; line-height: 1.35; }
-    .turn.listen { color: #fff; } .turn.sing { color: var(--orange); } .turn.ok { color: var(--green); } .turn.warn { color: var(--red); }
+    .turn.listen { color: #fff; } .turn.sing, .turn.breath { color: var(--orange); } .turn.ok { color: var(--green); } .turn.warn { color: var(--red); }
     .turn.long.warn { color: var(--orange); }
     .melprog { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); flex: none; }
     .melprog span.d { display: flex; gap: 5px; }
@@ -423,6 +424,7 @@ const translations = {
       v2_s3Line: "Listen, then sing it back.",
       v2_turnListen: "LISTEN",
       v2_turnSing: "SING",
+      v2_turnBreathe: "BREATHE IN",
       v2_doneTitle: "NICE WORK",
       v2_s4Title: "A BIT OF A SONG",
       v2_skipSong: "Skip the song",
@@ -584,6 +586,7 @@ const translations = {
       v2_s3Line: "Escucha y luego cántala.",
       v2_turnListen: "ESCUCHA",
       v2_turnSing: "CANTA",
+      v2_turnBreathe: "RESPIRA",
       v2_doneTitle: "BUEN TRABAJO",
       v2_s4Title: "UN FRAGMENTO DE CANCIÓN",
       v2_skipSong: "Saltar la canción",
@@ -1076,7 +1079,6 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   const READ_MIN_RMS = 0.004;         // about -48 dB: no speaker plays while the mic is read here, so the gate can sit low
   const LEVEL_MIN_DB = -60, LEVEL_MAX_DB = -3, LEVEL_OK_LO = -38, LEVEL_OK_HI = -12;
   const SONG_MAX_SEC = 75;            // same cap as the old song step
-  const SING_REACTION_SEC = 0.25;     // the person sees the bar light, then needs this long to sound: the voice is drawn this much earlier
   const PT_ON_SEC = 0.07, PT_FADE_SEC = 0.28;   // a bar lights in 70 ms and fades in 280 ms, as in the Gym
   const PT_BAR_PX = 18;
   const PT_RESULT_SEC = 1.6;          // the green/red bars stay this long, then the next round starts by itself
@@ -1612,7 +1614,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const el = document.getElementById('turn');
     if (el) { el.textContent = text || ''; el.className = 'turn' + (cls ? ' ' + cls : '') + ((text || '').length > 16 ? ' long' : ''); }
     const box = document.getElementById('turnbox');
-    if (box) box.className = 'turnbox' + (cls === 'listen' && pt.phase !== 'check' ? ' listen' : cls === 'sing' ? ' sing' : '');
+    if (box) box.className = 'turnbox' + (cls === 'listen' && pt.phase !== 'check' ? ' listen' : cls === 'sing' || cls === 'breath' ? ' ' + cls : '');
   }
   function ptProgress() {
     const el = document.getElementById('melprog'); if (!el) return;
@@ -1690,9 +1692,11 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       else resolveStopped();   // never started (test cancelled): don't hang
     }, statusCursorSec * 1000 + REC_TAIL_SEC * 1000);
 
-    // The picture, on the same clock. LISTEN until the guide melody ends, a visible beat, then SING with the person's voice drawn live
-    // (read SING_REACTION_SEC earlier than the clock, because the person reacts to the glow).
-    const total = ptTotal();
+    // The picture, on the same clock. LISTEN until the guide melody ends, then the go-beep. The beep means "breathe in": the SING
+    // cue and its beat lights start one breath later (about one note of the melody), never glued to the beep. The recording and
+    // the server are untouched: the sing window still opens at the beep, and the server looks for the notes at any start lag,
+    // so a singer who starts a breath later is read the same. Every round has at least 1.5 s to spare plus the tail.
+    const total = ptTotal(), S1 = S0 + Math.min(1.0, Math.max(0.8, ptNs()));
     let over = false, phase = '';
     (function frame() {
       if (over || (run && run.aborted)) return;
@@ -1700,10 +1704,12 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       let next;
       if (now < L0 + total + 0.1) { next = 'listen'; pt.t = now - L0; }
       else if (now < S0) { next = 'pause'; pt.t = -1; }
-      else { next = 'sing'; pt.t = now - S0; }
+      else if (now < S1) { next = 'breath'; pt.t = -1; }
+      else { next = 'sing'; pt.t = now - S1; }
       if (next !== phase) {
         phase = next; pt.phase = next;
         if (next === 'sing') { setCoach('turn-sing'); setTurn(t('turnSing'), 'sing'); }
+        else if (next === 'breath') { setCoach('turn-sing'); setTurn(t('turnBreathe'), 'breath'); }
         else if (next === 'pause') setTurn('');
       }
       drawPitch();
