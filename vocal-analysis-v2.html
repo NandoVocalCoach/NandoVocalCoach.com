@@ -68,8 +68,16 @@
     .sentence.live { outline: 2px solid rgba(255,255,255,0.45); }   /* neutral on purpose: nothing on the speaking screen is a target to match */
 
     .graph { position: relative; flex: 2 1 150px; min-height: 130px; max-height: 300px; background: var(--card); border-radius: 14px; overflow: hidden; }
-    .graph.pitch { flex: 0 0 56px; min-height: 56px; }   /* a thin strip of time pills, not a graph */
-    .screen.pitch .coach { flex-grow: 4; max-height: 48vh; }   /* no graph on the pitch test: Coach is the picture, and shows whose turn it is */
+    .graph.pitch { flex: 0 0 56px; min-height: 56px; background: transparent; }   /* a thin strip of time pills, not a graph */
+    /* Whose turn it is must be readable at a glance, without reading: the whole box changes. LISTEN = dark box, white edge. SING = solid orange. */
+    .turnbox { flex: 1 1 130px; min-height: 124px; max-height: 240px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 12px 8px;
+      border-radius: 18px; border: 3px solid transparent; background: var(--card); transition: background 0.12s, border-color 0.12s; }
+    .turnbox.listen { border-color: rgba(255,255,255,0.6); }
+    .turnbox.sing { background: var(--orange); border-color: var(--orange); }
+    .turnbox .turn { font-size: 54px; line-height: 1; }
+    .turnbox .turn.long { font-size: 15px; line-height: 1.35; }
+    .turnbox.sing .turn { color: #0d0d0d; }
+    .screen.pitch .coach { flex-grow: 3; max-height: 40vh; }   /* no graph on the pitch test: Coach is the picture, and shows whose turn it is */
     .graph.spec { flex: 2 1 90px; min-height: 70px; max-height: 190px; }   /* the long "ah": the sound of the voice under its pitch line, same time axis */
     .graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .legend { position: absolute; left: 12px; top: 8px; display: flex; gap: 12px; font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -100,7 +108,7 @@
     .melprog { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); flex: none; }
     .melprog span.d { display: flex; gap: 5px; }
     .melprog i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
-    .melprog i.on { background: var(--orange); } .melprog i.done { background: var(--green); }
+    .melprog i.on { background: var(--orange); } .melprog i.done { background: rgba(255,255,255,0.55); }   /* a round that is over, never whether it was passed: the test gives no marks */
     [hidden] { display: none !important; }
 
     /* ── Form and results (the live page's own markup, on the dark look) ── */
@@ -1578,9 +1586,11 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       ${coachBox('turn-listen')}
       <h1>${esc(t('s3Title'))}</h1>
       <p class="one">${esc(t('s3Line'))}</p>
-      <div class="graph pitch"><canvas id="graph"></canvas></div>
+      <div class="turnbox" id="turnbox">
+        <div class="turn" id="turn"></div>
+        <div class="graph pitch"><canvas id="graph"></canvas></div>
+      </div>
       <div class="melprog" id="melprog"></div>
-      <div class="turn" id="turn"></div>
       <div class="btns" id="ptBtns" ${hz ? 'hidden' : ''}>
         <button type="button" class="btn ghost" id="ptLow" data-side="lower">${esc(t('lower'))}</button>
         <button type="button" class="btn ghost" id="ptHigh" data-side="higher">${esc(t('higher'))}</button>
@@ -1601,6 +1611,8 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   function setTurn(text, cls) {
     const el = document.getElementById('turn');
     if (el) { el.textContent = text || ''; el.className = 'turn' + (cls ? ' ' + cls : '') + ((text || '').length > 16 ? ' long' : ''); }
+    const box = document.getElementById('turnbox');
+    if (box) box.className = 'turnbox' + (cls === 'listen' && pt.phase !== 'check' ? ' listen' : cls === 'sing' ? ' sing' : '');
   }
   function ptProgress() {
     const el = document.getElementById('melprog'); if (!el) return;
@@ -1870,7 +1882,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const g = cv.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
-    const n = ptNotes().length, ns = ptNs(), pad = 16, gap = 8, bh = 14;
+    const n = ptNotes().length, ns = ptNs(), pad = 16, gap = 8, bh = 18;
     const w = Math.min(64, (W - 2 * pad - gap * (n - 1)) / n), left = (W - (n * w + gap * (n - 1))) / 2, yc = H / 2;
     const cueT = (pt.phase === 'listen' || pt.phase === 'sing') ? pt.t : -99, rm = reducedMotion();
     const rr = (x0, y0, ww, hh, r) => { g.beginPath(); g.roundRect ? g.roundRect(x0, y0, ww, hh, r) : g.rect(x0, y0, ww, hh); };
@@ -1879,8 +1891,10 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       let lit = 0;
       if (cueT >= on && cueT < off) lit = rm ? 1 : Math.min(1, (cueT - on) / PT_ON_SEC);
       else if (cueT >= off && !rm) lit = Math.max(0, 1 - (cueT - off) / PT_FADE_SEC);
-      if (lit > 0.01) { g.fillStyle = `rgba(255,85,0,${0.22 * lit})`; rr(x0 - 5, yc - bh / 2 - 5, w + 10, bh + 10, 10); g.fill(); }
-      g.fillStyle = lit > 0.01 ? `rgba(255,${Math.round(85 + 100 * lit)},${Math.round(60 * lit)},1)` : 'rgba(255,255,255,0.16)';
+      const sing = pt.phase === 'sing';   // the box is solid orange then: the beat light is white on dark pills
+      if (lit > 0.01) { g.fillStyle = sing ? `rgba(255,255,255,${0.3 * lit})` : `rgba(255,85,0,${0.22 * lit})`; rr(x0 - 5, yc - bh / 2 - 5, w + 10, bh + 10, 10); g.fill(); }
+      g.fillStyle = lit > 0.01 ? (sing ? `rgba(255,255,255,${0.35 + 0.65 * lit})` : `rgba(255,${Math.round(85 + 100 * lit)},${Math.round(60 * lit)},1)`)
+        : (sing ? 'rgba(0,0,0,0.28)' : 'rgba(255,255,255,0.16)');
       rr(x0, yc - bh / 2, w, bh, 7); g.fill();
     }
   }
