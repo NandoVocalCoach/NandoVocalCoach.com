@@ -68,7 +68,8 @@
     .sentence.live { outline: 2px solid rgba(255,255,255,0.45); }   /* neutral on purpose: nothing on the speaking screen is a target to match */
 
     .graph { position: relative; flex: 2 1 150px; min-height: 130px; max-height: 300px; background: var(--card); border-radius: 14px; overflow: hidden; }
-    .graph.pitch { max-height: 230px; }
+    .graph.pitch { flex: 0 0 56px; min-height: 56px; }   /* a thin strip of time pills, not a graph */
+    .screen.pitch .coach { flex-grow: 4; max-height: 48vh; }   /* no graph on the pitch test: Coach is the picture, and shows whose turn it is */
     .graph.spec { flex: 2 1 90px; min-height: 70px; max-height: 190px; }   /* the long "ah": the sound of the voice under its pitch line, same time axis */
     .graph canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .legend { position: absolute; left: 12px; top: 8px; display: flex; gap: 12px; font-size: 11px; font-weight: 600; color: var(--muted); }
@@ -1248,7 +1249,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     abortLadder();
     if (exampleStop) { exampleStop(); exampleStop = null; }
     state.screen = n;
-    $screen.classList.remove('song');
+    $screen.classList.remove('song', 'pitch');
     renderChrome();
     if (n === 6) return showFormStage();
     [screenSpeech, () => screenTake('ah'), () => screenTake('glide'), screenPitch, screenDone, screenSong][n]();
@@ -1569,9 +1570,10 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   const PICK_ROOT_HZ = { lower: FALLBACK_LOW_HZ, higher: FALLBACK_HIGH_HZ };
 
   function screenPitch() {
-    pt.rungIndex = 0; pt.rung = RUNG_PATTERNS[0]; pt.phase = 'idle'; pt.t = -1; pt.verdict = null; pt.span = ptTotal() + 0.8;
+    pt.rungIndex = 0; pt.rung = RUNG_PATTERNS[0]; pt.phase = 'idle'; pt.t = -1; pt.span = ptTotal() + 0.8;
     const hz = state.rootHz || (state.pickedSide && PICK_ROOT_HZ[state.pickedSide]);
     pt.baseHz = hz || FALLBACK_LOW_HZ;
+    $screen.classList.add('pitch');
     $screen.innerHTML = `
       ${coachBox('turn-listen')}
       <h1>${esc(t('s3Title'))}</h1>
@@ -1607,7 +1609,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   }
   // A new round: the graph is cleared and shows this round's goal bars.
   function setRound(i) {
-    pt.rungIndex = i; pt.rung = RUNG_PATTERNS[i]; pt.phase = 'idle'; pt.t = -1; pt.verdict = null;
+    pt.rungIndex = i; pt.rung = RUNG_PATTERNS[i]; pt.phase = 'idle'; pt.t = -1;
     pt.span = Math.min(pt.rung.sing_sec, ptTotal() + 0.8);   // room for a late start after the last glow
     ptProgress(); drawPitch();
   }
@@ -1801,7 +1803,6 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       // The server's verdict, note by note: each goal bar turns green (landed) or red. If the server sent no per-note list that matches the
       // melody, the whole round is coloured by its stars.
       const notes = result.notes || [];
-      pt.verdict = RUNG_PATTERNS[i].semitones.map((_, n) => (notes.length === RUNG_PATTERNS[i].semitones.length ? !!notes[n].hit : stars >= 2));
       pt.phase = 'result'; drawPitch();
       setCoach(stars >= 2 ? 'good-thumbs' : 'miss-point');
       setTurn(exitReason ? vaT('allDone') : vaT('gotIt'), stars >= 2 ? 'ok' : '');
@@ -1858,6 +1859,9 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     if (run.pauseResolve) run.pauseResolve();
   }
 
+  // The pitch test shows no graph: it is an ear test, and bars at different heights would give the melody away to the eye.
+  // What is left is time only: one pill per note, all on one line and in one colour, lighting up in time on LISTEN and again
+  // on SING as the cue. Nothing on screen says how high a note is or whether it landed.
   function drawPitch() {
     const cv = document.getElementById('graph');
     if (!cv || state.screen !== 3) return;
@@ -1866,57 +1870,19 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const g = cv.getContext('2d');
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
-    const notes = ptNotes(), ns = ptNs(), total = ptTotal(), span = pt.span, padL = 36, padR = 12, padTop = 16, padBot = 16;
-    let stLo = Math.min(...notes) - 1.5, stHi = Math.max(...notes) + 1.5;
-    if (stHi - stLo < 8) { const m = (stHi + stLo) / 2; stLo = m - 4; stHi = m + 4; }
-    const x = (sec) => padL + Math.max(0, Math.min(1, sec / span)) * (W - padL - padR);
-    const yst = (st) => padTop + (1 - (st - stLo) / (stHi - stLo)) * (H - padTop - padBot);
-    const yhz = (hz) => yst(Math.max(stLo, Math.min(stHi, 12 * Math.log2(hz / pt.baseHz))));
-    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
-    // faint lane lines and the scale numbers in the side column, in the degree colours
-    g.font = '700 15px Montserrat, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    [...new Set(notes)].forEach((st) => {
-      g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 1;
-      g.beginPath(); g.moveTo(padL - 4, yst(st)); g.lineTo(W - padR, yst(st)); g.stroke();
-      g.fillStyle = rgba(degreeRgb(st), 1); g.fillText(stLabel(st), 16, yst(st));
-    });
-    // the road: a thin cream line joining each bar to the next
-    const gap = Math.min(0.08, ns * 0.12);
-    g.strokeStyle = 'rgba(255,240,200,0.45)'; g.lineWidth = 1.5; g.beginPath();
-    notes.forEach((st, i) => { if (i) { g.moveTo(x(i * ns - gap), yst(notes[i - 1])); g.lineTo(x(i * ns + gap), yst(st)); } });
-    g.stroke();
-    // the bars
-    const cueT = (pt.phase === 'listen' || pt.phase === 'sing') ? pt.t : -99;
-    const rm = reducedMotion();
-    notes.forEach((st, i) => {
-      const x0 = x(i * ns + gap), x1 = x(i * ns + ns - gap), yc = yst(st), c = degreeRgb(st), bh = PT_BAR_PX;
-      const on = i * ns, off = (i + 1) * ns;
+    const n = ptNotes().length, ns = ptNs(), pad = 16, gap = 8, bh = 14;
+    const w = Math.min(64, (W - 2 * pad - gap * (n - 1)) / n), left = (W - (n * w + gap * (n - 1))) / 2, yc = H / 2;
+    const cueT = (pt.phase === 'listen' || pt.phase === 'sing') ? pt.t : -99, rm = reducedMotion();
+    const rr = (x0, y0, ww, hh, r) => { g.beginPath(); g.roundRect ? g.roundRect(x0, y0, ww, hh, r) : g.rect(x0, y0, ww, hh); };
+    for (let i = 0; i < n; i++) {
+      const x0 = left + i * (w + gap), on = i * ns, off = (i + 1) * ns;
       let lit = 0;
       if (cueT >= on && cueT < off) lit = rm ? 1 : Math.min(1, (cueT - on) / PT_ON_SEC);
       else if (cueT >= off && !rm) lit = Math.max(0, 1 - (cueT - off) / PT_FADE_SEC);
-      const rr = (a, b, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(a, b, w, h, r) : g.rect(a, b, w, h); };
-      if (pt.verdict) {
-        const col = pt.verdict[i] ? [34, 197, 94] : [239, 68, 68];
-        g.fillStyle = rgba(col, 0.9); rr(x0, yc - bh / 2, x1 - x0, bh, 5); g.fill();
-        return;
-      }
-      if (lit > 0.01) {   // two wide halo strokes, the full colour bar, a white core
-        g.fillStyle = rgba(c, 0.12 * lit); rr(x0 - 9, yc - bh / 2 - 9, x1 - x0 + 18, bh + 18, 13); g.fill();
-        g.fillStyle = rgba(c, 0.24 * lit); rr(x0 - 4, yc - bh / 2 - 4, x1 - x0 + 8, bh + 8, 9); g.fill();
-      }
-      g.fillStyle = rgba(c, 0.5 + 0.5 * lit); rr(x0, yc - bh / 2, x1 - x0, bh, 5); g.fill();
-      if (lit > 0.01) { g.fillStyle = `rgba(255,255,255,${0.9 * lit})`; rr(x0 + 2, yc - 2, x1 - x0 - 4, 4, 2); g.fill(); }
-    });
-    // the example's voice (listen turn): orange line with a dot, one note after another, with its light vibrato
-    if (pt.phase === 'listen' && pt.t > 0) {
-      const endT = Math.min(pt.t, total), hzAt = (s) => ptHz(notes[Math.min(notes.length - 1, Math.floor(s / ns))]) * (1 + 0.008 * Math.sin(6.2832 * 5.5 * s));
-      g.strokeStyle = '#FF5500'; g.lineWidth = 4; g.lineCap = 'round'; g.lineJoin = 'round';
-      g.beginPath(); g.moveTo(x(0), yhz(hzAt(0)));
-      for (let s = 0.02; s < endT; s += 0.02) g.lineTo(x(s), yhz(hzAt(s)));
-      g.stroke();
-      g.fillStyle = '#FF5500'; g.beginPath(); g.arc(x(endT), yhz(hzAt(endT)), 6, 0, 6.2832); g.fill();
+      if (lit > 0.01) { g.fillStyle = `rgba(255,85,0,${0.22 * lit})`; rr(x0 - 5, yc - bh / 2 - 5, w + 10, bh + 10, 10); g.fill(); }
+      g.fillStyle = lit > 0.01 ? `rgba(255,${Math.round(85 + 100 * lit)},${Math.round(60 * lit)},1)` : 'rgba(255,255,255,0.16)';
+      rr(x0, yc - bh / 2, w, bh, 7); g.fill();
     }
-    // The person's own voice is never drawn here: the test is sung blind, a line would let them fix the pitch by eye.
   }
 
   // ── Screen 4: the pitch test is done. One main button; the song stays optional. ──
