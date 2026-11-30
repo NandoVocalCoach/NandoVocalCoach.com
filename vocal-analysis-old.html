@@ -1,0 +1,2876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Get a free Vocal Analysis. Record 4 short guided steps right in your browser and receive a full report: your pattern, pitch graph, skill tier, and a clear direction. From Nando Vocal Coach.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://nandovocalcoach.com/vocal-analysis">
+  <title>Free Vocal Analysis | Nando Vocal Coach</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1823893192119219');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1823893192119219&ev=PageView&noscript=1"/></noscript>
+
+  <style>
+    :root {
+      --bg: #fff;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --heading: #FF5500;
+      --navy: #1a1a1a;
+      --card-bg: #F9FAFB;
+      --border: #E5E7EB;
+      --header-bg: rgba(224,224,224,0.5);
+      --header-border: #FF5500;
+    }
+    .dark-mode {
+      --bg: #0D0D0D;
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --card-bg: #1A1A1A;
+      --border: #374151;
+      --header-bg: rgba(20,20,20,0.7);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Montserrat", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.7;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Header ── */
+    header {
+      position: fixed;
+      top: 0; width: 100%;
+      background: var(--header-bg);
+      border-bottom: 2px solid var(--header-border);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 24px;
+    }
+    .logo img { max-width: 180px; }
+    .header-right { display: flex; gap: 10px; align-items: center; }
+    .header-right a {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1rem;
+      color: var(--text);
+      letter-spacing: 0.05em;
+    }
+    /* the ES | EN switch (Spanish toggle): shown only while Spanish is public or the page is already in Spanish */
+    .lang-switch { display: flex; align-items: center; font-family: "Bebas Neue", sans-serif; font-size: 15px; letter-spacing: 0.05em; color: var(--muted); }
+    .lang-switch button { background: none; border: 0; padding: 4px 6px; font: inherit; letter-spacing: inherit; color: var(--muted); cursor: pointer; }
+    .lang-switch button[aria-pressed="true"] { color: #FF5500; }
+    @media (max-width: 480px) {   /* with the switch in the header, the logo and the link get a little smaller so the header stays one line at 360-390 px */
+      header.has-lang { padding: 10px 14px; }
+      header.has-lang .logo img { max-width: 130px; }
+      header.has-lang .header-right { gap: 4px; }
+      header.has-lang .header-right a { white-space: nowrap; font-size: 0.95rem; }
+    }
+    #mode-toggle {
+      padding: 5px 12px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 15px;
+      border: 2px solid #FF5500;
+      border-radius: 4px;
+      cursor: pointer;
+      background: #FF5500;
+      color: white;
+    }
+
+    /* ── Page ── */
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 120px 24px 80px;
+    }
+
+    /* ── Hero ── */
+    /* In-app browser notice (WhatsApp, Instagram, Facebook...): their browsers often block the mic */
+    .inapp-notice { display: none; border: 2px solid #FF5500; border-radius: 10px; background: var(--card-bg); padding: 16px; margin-bottom: 32px; text-align: center; }
+    .inapp-notice.visible { display: block; }
+    .inapp-notice p { color: var(--text); font-weight: 600; margin-bottom: 12px; line-height: 1.5; }
+    .inapp-notice .rec-btn { margin: 4px; }
+    .inapp-notice .inapp-msg { color: var(--muted); font-size: 0.9rem; font-weight: 500; margin: 8px 0 0; }
+    .hero { text-align: center; margin-bottom: 56px; }
+    .hero-label {
+      display: inline-block;
+      background: #FF5500;
+      color: white;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      padding: 4px 14px;
+      border-radius: 3px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: var(--navy);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .dark-mode .hero h1 { color: #fff; }
+    .hero h1 span { color: #FF5500; }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .pill {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .pill strong { color: var(--text); }
+
+    /* ── How it works ── */
+    .section-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.8rem;
+      color: var(--navy);
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+    }
+    .dark-mode .section-title { color: #fff; }
+    .section-title span { color: #FF5500; }
+
+    .steps { display: flex; flex-direction: column; gap: 14px; margin-bottom: 48px; }
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      background: #FF5500;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.1rem;
+    }
+    .step-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-body p { font-size: 0.9rem; color: var(--muted); }
+    .step-body code {
+      background: var(--border);
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 0.82rem;
+      font-family: monospace;
+    }
+
+    /* ── Record-in-place widgets (all 4 steps) ── */
+    .rec-widget-box { margin-top: 14px; }
+    .rec-btn {
+      display: inline-block;
+      background: #FF5500;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      text-decoration: none;
+      margin-right: 8px;
+      margin-bottom: 8px;
+    }
+    .rec-btn:disabled { opacity: 0.5; cursor: default; }
+    /* Example button while playing: same size (width/height locked in JS), orange, label STOP */
+    .rec-btn.example-stop { background: #FF5500; color: #fff; border-color: #FF5500; text-align: center; white-space: nowrap; box-sizing: border-box; }
+    .rec-btn-outline {
+      background: transparent;
+      color: #FF5500;
+      border: 2px solid #FF5500;
+      padding: 8px 16px;
+    }
+    .rec-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      min-height: 1.2em;
+    }
+    .dark-mode .rec-status { color: #fff; }
+    .rec-done-msg { font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .rec-hint { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+    .step-complete { border-color: #FF5500; }
+    .step-locked {
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+    .step-locked.unlocked {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* ── What you get ── */
+    .gets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 48px; }
+    .get {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .get-icon { font-size: 1.3rem; margin-bottom: 6px; }
+    .get h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .get p  { font-size: 0.83rem; color: var(--muted); }
+
+    @media (max-width: 520px) { .gets { grid-template-columns: 1fr; } }
+
+    /* ── Form section ── */
+    .form-section {
+      background: var(--navy);
+      border-top: 4px solid #FF5500;
+      border-radius: 14px;
+      padding: 40px 32px;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+    .form-section h2 {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 2rem;
+      color: white;
+      margin-bottom: 8px;
+    }
+    .form-section p { color: #9CA3AF; font-size: 0.92rem; margin-bottom: 24px; }
+
+    /* ── Patterns preview ── */
+    .patterns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 48px; }
+    .pattern-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .pattern-card h4 {
+      font-family: "Bebas Neue", sans-serif;
+      color: #FF5500;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .pattern-card p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+    @media (max-width: 560px) { .patterns { grid-template-columns: 1fr 1fr; } }
+
+    /* ── FAQ ── */
+    .faqs { margin-bottom: 56px; }
+    .faq { border-bottom: 1px solid var(--border); padding: 18px 0; }
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-q::after { content: "+"; color: #FF5500; font-size: 1.2rem; }
+    .faq-q.open::after { content: "−"; }
+    .faq-a { display: none; font-size: 0.9rem; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+    .faq-a.open { display: block; }
+
+    /* ── Footer ── */
+    footer {
+      background: #FF5500;
+      color: black;
+      text-align: center;
+      padding: 24px;
+      font-size: 0.85rem;
+    }
+    footer a { color: black; font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <a href="/" class="logo">
+    <img id="logo" src="logolight.png" alt="Nando Vocal Coach" />
+  </a>
+  <div class="header-right">
+    <a href="/" data-phrase-key="backToSite">← Back to site</a>
+    <div class="lang-switch" id="langSwitch" role="group" style="display:none;"><button type="button" id="langEs" onclick="setVaLang('es')">ES</button><span aria-hidden="true">|</span><button type="button" id="langEn" onclick="setVaLang('en')">EN</button></div>
+    <button id="mode-toggle">🌙</button>
+  </div>
+</header>
+
+<!-- ── Page ── -->
+<div class="page">
+
+  <!-- Shown inside app browsers, and when the mic can't be reached -->
+  <div class="inapp-notice" id="inappNotice">
+    <p id="inappTitle">🎤 Mic not working?</p>
+    <a class="rec-btn" id="inappChromeBtn" style="display:none;">Open in Chrome</a>
+    <button class="rec-btn" id="inappCopyBtn" type="button">Copy link</button>
+    <p class="inapp-msg" id="inappMsg"></p>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label" data-phrase-key="heroLabel">FREE · NO STRINGS</div>
+    <h1 data-phrase-key="heroH1">Find out <span>exactly</span> what's<br>holding your voice back.</h1>
+    <p data-phrase-key="heroP">4 short steps, about 5 minutes. Hear an example, record, done.</p>
+    <div class="pill-row">
+      <span class="pill" data-phrase-key="pill2"><strong>Free</strong> forever</span>
+      <span class="pill" data-phrase-key="pill3"><strong>PDF</strong> in your inbox</span>
+      <span class="pill" data-phrase-key="pill4">No account needed</span>
+    </div>
+  </div>
+
+  <!-- Recording steps -->
+  <div style="margin-bottom: 48px;">
+    <div class="section-title" data-phrase-key="recTitle">Recording <span>Steps</span></div>
+
+    <!-- Progress indicator -->
+    <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+      <div style="flex:1; background:var(--border); border-radius:100px; height:6px; overflow:hidden;">
+        <div id="stepsProgressFill" style="width:0%; height:100%; background:#FF5500; border-radius:100px; transition:width 0.4s ease;"></div>
+      </div>
+      <span id="stepsProgressText" style="font-size:0.82rem; color:var(--muted); white-space:nowrap; min-width:68px; text-align:right;" data-phrase-key="progressZero">0 of 3 required steps done</span>
+    </div>
+
+    <div class="steps">
+
+      <div class="step" id="stepSustained">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3 data-phrase-key="step1Title">Sustained "ah"</h3>
+          <p data-phrase-key="step1Text">Pick a comfortable note and hold a steady "ah" for 5 seconds. Normal singing volume: not a whisper, not louder than usual. Mic at arm's length, not up close.</p>
+
+          <div class="rec-widget-box">
+            <p class="rec-hint" style="margin:0 0 10px;" data-phrase-key="stopHint">Press Stop as soon as you finish. Extra sound at the end can blur your results.</p>
+            <button id="sustainedAhExampleBtnA" class="rec-btn rec-btn-outline" type="button" data-phrase-key="exampleA">▶ Example A (lower voice)</button>
+            <button id="sustainedAhExampleBtnB" class="rec-btn rec-btn-outline" type="button" data-phrase-key="exampleB">▶ Example B (higher voice)</button>
+            <button id="sustainedAhStartBtn" class="rec-btn" type="button" data-phrase-key="startRec">🎤 Start Recording</button>
+            <button id="sustainedAhStopBtn" class="rec-btn" type="button" style="display:none;" data-phrase-key="stopBtn">⏹ Stop</button>
+            <div id="sustainedAhStatus" class="rec-status"></div>
+            <div id="sustainedAhResult" style="display:none;">
+              <p class="rec-done-msg" data-phrase-key="captured">✓ Recording captured</p>
+              <audio id="sustainedAhPreview" controls style="width:100%; margin: 10px 0;"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step step-locked" id="stepGlide">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3 data-phrase-key="step2Title">Glide: an easy slide up and back down</h3>
+          <p data-phrase-key="step2Text">Soft "ooh". From a comfortable low note, slide up past where your voice gets lighter, then back down. Easy, no pushing. This isn't a range test.</p>
+
+          <div class="rec-widget-box">
+            <p class="rec-hint" style="margin:0 0 10px;" data-phrase-key="stopHint">Press Stop as soon as you finish. Extra sound at the end can blur your results.</p>
+            <button id="glideExampleBtn" class="rec-btn rec-btn-outline" type="button" data-phrase-key="hearExample">▶ Hear an example</button>
+            <button id="glideStartBtn" class="rec-btn" type="button" data-phrase-key="startRec">🎤 Start Recording</button>
+            <button id="glideStopBtn" class="rec-btn" type="button" style="display:none;" data-phrase-key="stopBtn">⏹ Stop</button>
+            <div id="glideStatus" class="rec-status"></div>
+            <div id="glideResult" style="display:none;">
+              <p class="rec-done-msg" data-phrase-key="captured">✓ Recording captured</p>
+              <audio id="glidePreview" controls style="width:100%; margin: 10px 0;"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step step-locked" id="stepPitch">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3 data-phrase-key="step3Title">Pitch Matching</h3>
+          <p data-phrase-key="step3Text">Best with just your phone, no Bluetooth earbuds. First, read one sentence aloud so we can find your starting note. Then you'll hear a short melody. Sing it back when you see the green cue.</p>
+
+          <div class="rec-widget-box">
+            <button id="pitchStartBtn" class="rec-btn" type="button" data-phrase-key="pitchStart">🎤 Start Pitch Test</button>
+            <div id="pitchStatus" class="rec-status"></div>
+            <div id="pitchResult" style="display:none;">
+              <p class="rec-done-msg" data-phrase-key="captured">✓ Recording captured</p>
+              <audio id="pitchPreview" controls style="width:100%; margin: 10px 0;"></audio>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step step-locked" id="stepSong" style="display:none;">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h3 data-phrase-key="step4Title">A bit of a song <span style="font-size:0.75rem; font-weight:500; color:var(--muted); font-family:'Montserrat',sans-serif;">(optional)</span></h3>
+          <p data-phrase-key="step4Text">Any song, the part where you struggle most. Up to a minute. Skip this if you don't have one ready.</p>
+
+          <div class="rec-widget-box">
+            <button id="songClipStartBtn" class="rec-btn" type="button" data-phrase-key="startRec">🎤 Start Recording</button>
+            <button id="songClipStopBtn" class="rec-btn" type="button" style="display:none;" data-phrase-key="stopBtn">⏹ Stop</button>
+            <div id="songClipStatus" class="rec-status"></div>
+            <div id="songClipResult" style="display:none;">
+              <p class="rec-done-msg" data-phrase-key="captured">✓ Recording captured</p>
+              <audio id="songClipPreview" controls style="width:100%; margin: 10px 0;"></audio>
+            </div>
+            <p class="rec-hint"><span data-phrase-key="haveRec">Have a recording already?</span> <label for="songClipUpload" style="color:#FF5500; cursor:pointer; font-weight:700;"><span data-phrase-key="uploadFile">Upload a file</span></label>.
+              <input type="file" id="songClipUpload" accept="audio/*,video/*" style="display:none;">
+            </p>
+          </div>
+
+          <div style="margin-top: 14px;">
+            <input type="text" id="songField" name="song" placeholder="What song did you just sing? (optional)"
+              style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem;" data-phrase-attr="placeholder:songPlaceholder">
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Ready banner — shown when all three required steps are done. The optional song step opens from its link. -->
+    <div id="readyBanner" style="display:none; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.35); border-radius:10px; padding:18px 20px; margin-top:12px; text-align:center;">
+      <p style="color:var(--text); font-weight:700; font-size:1rem; margin:0 0 12px;" data-phrase-key="readyBanner">Test done! Your recordings are ready.</p>
+      <button onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'}); setTimeout(()=>document.getElementById('nameField').focus(),400);"
+              style="background:#FF5500; color:white; border:none; padding:11px 28px; border-radius:6px; font-weight:700; font-size:0.95rem; cursor:pointer;" data-phrase-key="readyBtn">
+        Get my results →
+      </button>
+      <p id="songLinkWrap" style="margin:14px 0 0; font-size:0.88rem;"><a href="#" id="songLink" style="color:var(--muted); text-decoration:underline;" data-phrase-key="songLink">Add a bit of a song first (optional)</a></p>
+    </div>
+  </div>
+
+  <!-- Form -->
+  <div class="form-section" id="form">
+    <div style="font-size:1.8rem; margin-bottom:10px;">🎙</div>
+    <h2 data-phrase-key="formTitle">One last step</h2>
+    <p id="submitIntro" data-phrase-key="submitIntro">Enter your name and email to receive your results right here and in your inbox.</p>
+
+    <form id="vocalAnalysisForm" style="text-align: left; max-width: 420px; margin: 0 auto;">
+      <div style="margin-bottom: 14px;">
+        <input type="text" id="nameField" name="name" placeholder="Your name" required
+          style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem;" data-phrase-attr="placeholder:namePlaceholder">
+      </div>
+      <div style="margin-bottom: 14px;">
+        <input type="email" id="emailField" name="email" placeholder="Your email" required
+          style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem;" data-phrase-attr="placeholder:emailPlaceholder">
+        <p style="font-size:0.78rem; margin:6px 0 0;"><a class="va-privacy-link" href="https://gym.nandovocalcoach.com/privacy" target="_blank" rel="noopener" style="color:var(--muted);" data-phrase-key="privacyLink">Privacy</a></p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <div style="font-size:0.85rem; color:white; font-weight:600; margin-bottom:8px;" data-phrase-key="bookedQ">Have you already booked a session with me?</div>
+        <div style="display:flex; gap:20px; color:white; font-size:0.95rem;">
+          <label style="cursor:pointer;"><input type="radio" name="booked" id="isClientYes" value="yes"> <span data-phrase-key="yes">Yes</span></label>
+          <label style="cursor:pointer;"><input type="radio" name="booked" id="isClientNo" value="no"> <span data-phrase-key="no">No</span></label>
+        </div>
+        <p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;" data-phrase-key="bookedNote">Optional. It just changes what I show you at the end.</p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <textarea id="vocalDifficultyField" name="vocal_difficulty" placeholder="What happens in your voice when it goes wrong? Describe the feeling, not just 'I go off-key.' (optional)" rows="3"
+          style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem; resize:vertical; line-height:1.5;" data-phrase-attr="placeholder:difficultyPlaceholder"></textarea>
+        <p style="font-size: 0.8rem; color: var(--muted); margin: 6px 0 0;" data-phrase-key="difficultyNote">You don't need to be a good singer. You need to be an honest one. The analysis works on what's actually happening, not on how polished you sound.</p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <input type="text" id="selfReportField" name="self_report" placeholder="How's your voice today? Sick, tired, tense, normal... (optional)"
+          style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem;" data-phrase-attr="placeholder:selfPlaceholder">
+        <p style="font-size: 0.8rem; color: var(--muted); margin: 6px 0 0;" data-phrase-key="selfNote">This helps the analysis account for an off day, so it doesn't read a bad night's sleep as a technique problem.</p>
+      </div>
+      <div style="margin-bottom: 20px;">
+        <label for="throatFeelSelect" style="display:block; font-size:0.85rem; color:white; font-weight:600; margin-bottom:8px;" data-phrase-key="throatLabel">How does your throat feel today? (optional)</label>
+        <select id="throatFeelSelect" style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem; background:white; color:#1F2937;">
+          <option value="0" data-phrase-key="throat0">Normal, nothing unusual</option>
+          <option value="2" data-phrase-key="throat2">A little tight or dry</option>
+          <option value="4" data-phrase-key="throat4">Noticeably uncomfortable</option>
+          <option value="6" data-phrase-key="throat6">Sore or strained</option>
+        </select>
+        <p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;" data-phrase-key="throatNote">Helps the analysis tell an off day apart from a technique pattern.</p>
+      </div>
+      <button type="submit" id="submitBtn" class="rec-btn" style="width:100%; padding: 14px; font-size: 1.1rem;" disabled data-phrase-key="submitWait">
+        Complete the 3 required steps above first
+      </button>
+      <div id="submitStatus" class="rec-status" style="color: white; text-align: center;"></div>
+    </form>
+  </div>
+
+  <!-- What you get -->
+  <div style="margin-bottom: 48px;">
+    <div class="section-title" data-phrase-key="getsTitle">What You <span>Get</span></div>
+    <div class="gets">
+      <div class="get">
+        <div class="get-icon">📈</div>
+        <h4 data-phrase-key="get1Title">Your Glide</h4>
+        <p data-phrase-key="get1Text">Your glide drawn as a line, so you can see how your voice moved from low to high.</p>
+      </div>
+      <div class="get">
+        <div class="get-icon">🎵</div>
+        <h4 data-phrase-key="get2Title">Every Pitch Round</h4>
+        <p data-phrase-key="get2Text">Each melody you sang, drawn next to the notes you heard.</p>
+      </div>
+      <div class="get">
+        <div class="get-icon">🔍</div>
+        <h4 data-phrase-key="get3Title">Your Pattern</h4>
+        <p data-phrase-key="get3Text">Named and explained: Tense Voice, Chest Lock, Airy Voice, and more. What it means and why it happens.</p>
+      </div>
+      <div class="get">
+        <div class="get-icon">🎯</div>
+        <h4 data-phrase-key="get4Title">3 Specific Tips</h4>
+        <p data-phrase-key="get4Text">Not generic advice. Exercises and cues targeted to your exact pattern. Start using them today.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Patterns preview -->
+  <div style="margin-bottom: 48px;">
+    <div class="section-title" data-phrase-key="patternsTitle">The <span>Patterns</span> We Detect</div>
+    <div class="patterns">
+      <div class="pattern-card">
+        <h4 data-phrase-key="pat1Title">Tense Voice</h4>
+        <p data-phrase-key="pat1Text">The muscles around the larynx are working harder than they need to. Very common, and very fixable.</p>
+      </div>
+      <div class="pattern-card">
+        <h4 data-phrase-key="pat2Title">Chest Lock</h4>
+        <p data-phrase-key="pat2Text">Singing entirely in chest voice. The upper register is there, it just hasn't been trained yet.</p>
+      </div>
+      <div class="pattern-card">
+        <h4 data-phrase-key="pat3Title">Airy Voice</h4>
+        <p data-phrase-key="pat3Text">Air escaping on every note. Limits projection, dynamics, and endurance.</p>
+      </div>
+      <div class="pattern-card">
+        <h4 data-phrase-key="pat4Title">Pitch Drift</h4>
+        <p data-phrase-key="pat4Text">Pitch moves around on sustained notes, a coordination issue, not an ear problem.</p>
+      </div>
+      <div class="pattern-card">
+        <h4 data-phrase-key="pat5Title">Solid Foundation</h4>
+        <p data-phrase-key="pat5Text">Strong base. The next level is about refinement, consistency, and upper-range expansion.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="faqs">
+    <div class="section-title" data-phrase-key="faqTitle">Questions</div>
+
+    <div class="faq">
+      <div class="faq-q" data-phrase-key="faq1q">Is this actually free?</div>
+      <div class="faq-a" data-phrase-key="faq1a">Yes. No credit card, no account, no trial. You send the clips, you get your Vocal Analysis. The only thing I ask is that you give it an honest shot, the better the recording, the better the analysis.</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q" data-phrase-key="faq2q">How long until I get my Vocal Analysis?</div>
+      <div class="faq-a" data-phrase-key="faq2a">The test itself takes about 5 minutes. The analysis runs automatically after you submit (real audio processing, not a quiz). Your results show up on the page within about 20 seconds of submitting (your recordings are analyzed as you go), and the PDF lands in your inbox right after.</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q" data-phrase-key="faq3q">What if my recording quality isn't great?</div>
+      <div class="faq-a" data-phrase-key="faq3a">Your laptop or phone's built-in mic in a reasonably quiet room is enough. No need for studio equipment. The analysis works on the pitch and phonation data, not production quality.</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q" data-phrase-key="faq4q">What happens after I get my Vocal Analysis?</div>
+      <div class="faq-a" data-phrase-key="faq4a">Nothing you have to do. Your results come with a free Gym workout matched to your level, and a link to book a first session if you want to go deeper. Over the next week I'll send you 3 short emails with ideas to practice. One click unsubscribes.</div>
+    </div>
+    <div class="faq">
+      <div class="faq-q" data-phrase-key="faq5q">I've had lessons before and nothing worked. Will this be different?</div>
+      <div class="faq-a" data-phrase-key="faq5a">It's built for exactly that. The Vocal Analysis listens to what your voice does today, holding a note, gliding, and matching pitch, so you know what to train first.</div>
+    </div>
+  </div>
+
+</div><!-- .page -->
+
+<!-- Footer -->
+<footer>
+  <p>
+    <a href="/">nandovocalcoach.com</a> &nbsp;·&nbsp;
+    <a href="https://www.instagram.com/nandovocalcoach/" target="_blank">Instagram</a> &nbsp;·&nbsp;
+    <a class="va-privacy-link" href="https://gym.nandovocalcoach.com/privacy" target="_blank" rel="noopener" data-phrase-key="privacyLink">Privacy</a>
+  </p>
+  <p style="margin-top: 8px; opacity: 0.7;" data-phrase-key="footerRights">© 2026 Nando Vocal Coach. All rights reserved.</p>
+</footer>
+
+<script>
+  const modeToggle = document.getElementById('mode-toggle');
+  const logo = document.getElementById('logo');
+
+  if (localStorage.getItem('mode') === 'dark') {
+    document.body.classList.add('dark-mode');
+    modeToggle.innerText = '☀️';
+    logo.src = 'logodark.png';
+  }
+
+  modeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+    const isDark = document.body.classList.contains('dark-mode');
+    modeToggle.innerText = isDark ? '☀️' : '🌙';
+    logo.src = isDark ? 'logodark.png' : 'logolight.png';
+    localStorage.setItem('mode', isDark ? 'dark' : 'light');
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(q => {
+    q.addEventListener('click', () => {
+      q.classList.toggle('open');
+      q.nextElementSibling.classList.toggle('open');
+    });
+  });
+</script>
+
+<script>
+// ── Language (Spanish toggle, docs/superpowers/specs/2026-11-18-spanish-toggle-design.md) ────────────────────────────────
+// The site's own mechanism: text in the HTML carries data-phrase-key (data-phrase-attr="attribute:key" for placeholders and aria-labels) and
+// `translations` holds both languages, keys the same in each. The English page is the HTML itself: nothing is rewritten for 'en'. The script
+// below reads the same table through vaT(key, {vars}) for every word it builds.
+// ES_PUBLIC is the gate, true since Nando approved the Spanish (2026-11-20). While false, Spanish showed only on a device that opened a link with
+// ?lang=es (it stays in localStorage 'nvc_lang' and sets the site language 'language' to match). Setting it to true turns on the browser
+// language and the site language alone, and the ES | EN switch in the header, for everyone.
+const ES_PUBLIC = true;
+const translations = {
+  en: {
+      pageTitle: "Free Vocal Analysis | Nando Vocal Coach",
+      pageDescription: "Get a free Vocal Analysis. Record 4 short guided steps right in your browser and receive a full report: your pattern, pitch graph, skill tier, and a clear direction. From Nando Vocal Coach.",
+      backToSite: "← Back to site",
+      heroLabel: "FREE · NO STRINGS",
+      heroH1: "Find out <span>exactly</span> what's<br>holding your voice back.",
+      heroP: "4 short steps, about 5 minutes. Hear an example, record, done.",
+      pill2: "<strong>Free</strong> forever",
+      pill3: "<strong>PDF</strong> in your inbox",
+      pill4: "No account needed",
+      recTitle: "Recording <span>Steps</span>",
+      progressZero: "0 of 3 required steps done",
+      step1Title: "Sustained \"ah\"",
+      step1Text: "Pick a comfortable note and hold a steady \"ah\" for 5 seconds. Normal singing volume: not a whisper, not louder than usual. Mic at arm's length, not up close.",
+      stopHint: "Press Stop as soon as you finish. Extra sound at the end can blur your results.",
+      exampleA: "▶ Example A (lower voice)",
+      exampleB: "▶ Example B (higher voice)",
+      startRec: "🎤 Start Recording",
+      stopBtn: "⏹ Stop",
+      captured: "✓ Recording captured",
+      step2Title: "Glide: an easy slide up and back down",
+      step2Text: "Soft \"ooh\". From a comfortable low note, slide up past where your voice gets lighter, then back down. Easy, no pushing. This isn't a range test.",
+      hearExample: "▶ Hear an example",
+      step3Title: "Pitch Matching",
+      step3Text: "Best with just your phone, no Bluetooth earbuds. First, read one sentence aloud so we can find your starting note. Then you'll hear a short melody. Sing it back when you see the green cue.",
+      pitchStart: "🎤 Start Pitch Test",
+      step4Title: "A bit of a song <span style=\"font-size:0.75rem; font-weight:500; color:var(--muted); font-family:'Montserrat',sans-serif;\">(optional)</span>",
+      step4Text: "Any song, the part where you struggle most. Up to a minute. Skip this if you don't have one ready.",
+      haveRec: "Have a recording already?",
+      uploadFile: "Upload a file",
+      songPlaceholder: "What song did you just sing? (optional)",
+      readyBanner: "Test done! Your recordings are ready.",
+      readyBtn: "Get my results →",
+      songLink: "Add a bit of a song first (optional)",
+      getsTitle: "What You <span>Get</span>",
+      get1Title: "Your Glide",
+      get1Text: "Your glide drawn as a line, so you can see how your voice moved from low to high.",
+      get2Title: "Every Pitch Round",
+      get2Text: "Each melody you sang, drawn next to the notes you heard.",
+      get3Title: "Your Pattern",
+      get3Text: "Named and explained: Tense Voice, Chest Lock, Airy Voice, and more. What it means and why it happens.",
+      get4Title: "3 Specific Tips",
+      get4Text: "Not generic advice. Exercises and cues targeted to your exact pattern. Start using them today.",
+      patternsTitle: "The <span>Patterns</span> We Detect",
+      pat1Title: "Tense Voice",
+      pat1Text: "The muscles around the larynx are working harder than they need to. Very common, and very fixable.",
+      pat2Title: "Chest Lock",
+      pat2Text: "Singing entirely in chest voice. The upper register is there, it just hasn't been trained yet.",
+      pat3Title: "Airy Voice",
+      pat3Text: "Air escaping on every note. Limits projection, dynamics, and endurance.",
+      pat4Title: "Pitch Drift",
+      pat4Text: "Pitch moves around on sustained notes, a coordination issue, not an ear problem.",
+      pat5Title: "Solid Foundation",
+      pat5Text: "Strong base. The next level is about refinement, consistency, and upper-range expansion.",
+      formTitle: "One last step",
+      submitIntro: "Enter your name and email to receive your results right here and in your inbox.",
+      namePlaceholder: "Your name",
+      emailPlaceholder: "Your email",
+      bookedQ: "Have you already booked a session with me?",
+      yes: "Yes",
+      no: "No",
+      bookedNote: "Optional. It just changes what I show you at the end.",
+      difficultyPlaceholder: "What happens in your voice when it goes wrong? Describe the feeling, not just 'I go off-key.' (optional)",
+      difficultyNote: "You don't need to be a good singer. You need to be an honest one. The analysis works on what's actually happening, not on how polished you sound.",
+      selfPlaceholder: "How's your voice today? Sick, tired, tense, normal... (optional)",
+      selfNote: "This helps the analysis account for an off day, so it doesn't read a bad night's sleep as a technique problem.",
+      throatLabel: "How does your throat feel today? (optional)",
+      throat0: "Normal, nothing unusual",
+      throat2: "A little tight or dry",
+      throat4: "Noticeably uncomfortable",
+      throat6: "Sore or strained",
+      throatNote: "Helps the analysis tell an off day apart from a technique pattern.",
+      submitWait: "Complete the 3 required steps above first",
+      faqTitle: "Questions",
+      faq1q: "Is this actually free?",
+      faq1a: "Yes. No credit card, no account, no trial. You send the clips, you get your Vocal Analysis. The only thing I ask is that you give it an honest shot, the better the recording, the better the analysis.",
+      faq2q: "How long until I get my Vocal Analysis?",
+      faq2a: "The test itself takes about 5 minutes. The analysis runs automatically after you submit (real audio processing, not a quiz). Your results show up on the page within about 20 seconds of submitting (your recordings are analyzed as you go), and the PDF lands in your inbox right after.",
+      faq3q: "What if my recording quality isn't great?",
+      faq3a: "Your laptop or phone's built-in mic in a reasonably quiet room is enough. No need for studio equipment. The analysis works on the pitch and phonation data, not production quality.",
+      faq4q: "What happens after I get my Vocal Analysis?",
+      faq4a: "Nothing you have to do. Your results come with a free Gym workout matched to your level, and a link to book a first session if you want to go deeper. Over the next week I'll send you 3 short emails with ideas to practice. One click unsubscribes.",
+      faq5q: "I've had lessons before and nothing worked. Will this be different?",
+      faq5a: "It's built for exactly that. The Vocal Analysis listens to what your voice does today, holding a note, gliding, and matching pitch, so you know what to train first.",
+      footerRights: "© 2026 Nando Vocal Coach. All rights reserved.",
+      privacyLink: "Privacy",
+      waLabel: "Ask me anything",
+      waAria: "Ask me anything on WhatsApp",
+      bookFab: "Book a Session · $40",
+      ready: "✓ Ready",
+      progress: "{n} of 3 required steps done",
+      missAh: "sustained \"ah\"",
+      missGlide: "glide",
+      missPitch: "pitch test",
+      submitReady: "Get My Free Vocal Analysis →",
+      submitMissing: "Complete: {list}",
+      clipOff: "Something was off with that recording. Tap Retake to try again.",
+      clipCheckFail: "Couldn't check that recording. Tap Retake to try again.",
+      micAsk: "Requesting microphone…",
+      recording: "Recording… {t}",
+      checking: "Checking your recording…",
+      retake: "🔁 Retake",
+      stop: "STOP",
+      rung1: "3-note melody",
+      rung2: "Major triad",
+      rung3: "5-note major scale",
+      rung4: "Octave arpeggio",
+      rung5: "5-note minor scale up/down",
+      rung6: "Minor arpeggio",
+      rung7: "Leaping melody",
+      listenThenSing: "Listen, then sing it back.",
+      roundOf: "Round {n} of {total}",
+      listen: "Listen…",
+      singBack: "Sing it back",
+      rangeBefore: "Using your range from before. Starting…",
+      readAloud: "Read this sentence aloud, at the volume you'd normally speak:",
+      sentence: "I sing because it makes me feel alive, and I'm here to find out what's holding me back.",
+      recStarts: "Recording starts in <strong id=\"speechCountNum\">3</strong>…",
+      recNow: "Recording now: read the sentence above",
+      findingNote: "Finding your starting note…",
+      noPitch: "Couldn't detect your speaking pitch. Try again in a quieter room, or speak a bit louder.",
+      noNote: "<strong>Starting note not detected.</strong> Make sure your microphone is working and you're in a quiet room, then try again.",
+      tryAgainMic: "🎤 Try Again",
+      rangeFound: "Range found. Starting pitch test…",
+      checkingShort: "Checking…",
+      connProblem: "Connection problem.",
+      retryRound: "Retry this round",
+      silent: "We didn't hear you that time.",
+      silentHint: "Check that your mic is on and sing a little louder.",
+      timingEarly: "You started a little before the beep. Wait for the beep, then sing.",
+      timingCut: "We cut you off before you finished. Start right after the beep and sing it a little faster.",
+      allDone: "All done! We've got everything we need.",
+      gotIt: "Got it. Next one…",
+      roundsOne: "Pitch test complete: {n} round recorded.",
+      roundsMany: "Pitch test complete: {n} rounds recorded.",
+      retakePitch: "Retake",
+      submitting: "Submitting…",
+      serverResponded: "Server responded {n}",
+      analyzing: "Analyzing your voice...",
+      didYouKnow: "Did you know...",
+      reportLands: "A full report will also land in",
+      longWait: "Taking longer than usual, still working...",
+      redoTitle: "Let's redo one step",
+      retakeDefault: "We could not measure your recording reliably. Please retake it.",
+      tryAgain: "Try again",
+      detailsStay: "Your details stay filled in.",
+      wentWrong: "Something went wrong",
+      tryOrEmail: "Please try again or email nando@nandovocalcoach.com",
+      stillProcessing: "Still processing...",
+      stillBody: "This is taking longer than usual. Check your inbox at <strong style=\"color:white;\">{email}</strong>. Your results will arrive there once the analysis completes.",
+      questions: "Questions?",
+      submitFail: "Something went wrong, try again, or email nando@nandovocalcoach.com directly.",
+      waitStatus: "Your full Vocal Analysis is on its way. This usually takes 10 to 20 seconds. The page is working, please don't close it.",
+      facts: [
+        "Your voice doesn't come from your chest or your head. It all starts at your vocal folds, and your throat and mouth shape the sound on its way out.",
+        "On a note around middle C, your vocal folds open and close about 260 times every second.",
+        "Your recorded voice sounds \"off\" because when you sing, you also hear yourself through the bones of your head, which adds bass. The recording is closer to what everyone else hears.",
+        "You can't really feel or control your diaphragm while you sing. It pulls air in, then gently releases as you sing. What singers call \"support\" is mostly your belly and rib muscles.",
+        "Getting louder isn't about pushing more air. It's pressure under the vocal folds plus how cleanly they close. More air through loosely closed folds just sounds breathy.",
+        "A voice crack is a quick hand-off between two muscles: one stretches the folds, the other thickens them. It's coordination, not weakness, and coordination is trainable.",
+        "Chest voice and head voice aren't separate boxes. Two muscles trade the work gradually, which is why a \"mix\" is possible.",
+        "True tone deafness is rare. Many people who think they're tone-deaf simply never practiced matching pitch, and that's a trainable skill.",
+        "Lifting your chin to reach a high note usually makes it harder. It pulls on the muscles around your larynx and narrows the space the sound travels through.",
+        "Short practice sessions spread over several days stick better than one long session.",
+        "Vibrato usually shows up on its own once tension lets go. After that, singers learn to shape its speed and width.",
+        "Your brain doesn't time each vibration. Air pressure and elastic tissue keep your folds vibrating on their own, like a flag flapping in the wind.",
+        "When you get louder, your pitch naturally drifts up a little. Your muscles quietly adjust to keep you in tune.",
+        "A rich, full sound comes from the vocal folds getting thicker, not from squeezing them together harder.",
+      ],
+      pitchMsg_perfect: "You climbed the whole ladder without missing a step. That last melody is fast, it leaps around, and it doesn't follow familiar patterns, so it trips up trained singers. Your ear and your voice are working together really well. 🎉",
+      pitchMsg_top: "You made it to the top of the ladder. The last rounds are built to stretch even experienced singers: fast, jumpy, unfamiliar. A few slips up there is normal. Your ear is in great shape.",
+      pitchMsg_mid: "You climbed into the advanced rounds. Short patterns are solid for you. The faster, jumpier ones are where your ear and voice are still syncing up, and that's very trainable.",
+      pitchMsg_low: "Simple melodies came through clearly. As the patterns got longer and faster, keeping every note on target got harder. That's exactly the skill pitch training builds, one step at a time.",
+      pitchMsg_start: "This part finds where your ear and your voice meet. Matching a note you just heard is a skill, not a talent, and many people simply never got to practice it. Now we know your starting point, and it's very trainable.",
+      ladderAria: "Pitch ladder, {reached} of {n} rungs climbed",
+      roundAria: "Target notes and what you sang, round {n}",
+      roundN: "Round {n}: {name}",
+      yourPitch: "Your Pitch Matching",
+      hideRounds: "Hide rounds ▴",
+      barsCaption: "Bars are the notes you heard (green = you landed it, amber = it slipped). The orange line is your voice.",
+      seeRounds: "See each round ▾",
+      earLevel: "Ear Level: {name}",
+      yourVoicePattern: "Your Voice Pattern",
+      resultKicker: "Your result",
+      longNote: "Your long note",
+      meansForYou: "What this means for you:",
+      yourRange: "Your pitch range:",
+      rangeAlt: "Pitch range graph",
+      thanks: "Thank you!",
+      thanksBody: "Your recordings help me understand your voice and keep improving this tool. I really appreciate you taking the time.",
+      startWorkout: "Start your free workout",
+      orBook: "Or book a 1-on-1 session · $40",
+      detailsStayRedo: "Your details stay filled in. You'll redo the recordings.",
+      pdfSent: "A full PDF report was also sent to",
+      switchWarn: "Changing the language restarts the test. Continue?",
+  },
+  es: {
+// draft, Nando approves (docs/i18n/review/va.md)
+      pageTitle: "Análisis vocal gratis | Nando Vocal Coach",
+      pageDescription: "Recibe un análisis vocal gratis. Graba 4 ejercicios cortos y guiados en tu navegador y recibe un informe completo: tu patrón, tu gráfica de afinación, tu nivel y una dirección clara. De Nando Vocal Coach.",
+      backToSite: "← Inicio",
+      heroLabel: "GRATIS · SIN COMPROMISO",
+      heroH1: "Descubre <span>exactamente</span><br>qué frena tu voz.",
+      heroP: "4 ejercicios cortos, unos 5 minutos. Escucha un ejemplo, graba y listo.",
+      pill2: "<strong>Gratis</strong> para siempre",
+      pill3: "<strong>PDF</strong> en tu correo",
+      pill4: "Sin crear cuenta",
+      recTitle: "Ejercicios de <span>grabación</span>",
+      progressZero: "0 de 3 ejercicios obligatorios listos",
+      step1Title: "\"A\" sostenida",
+      step1Text: "Elige una nota cómoda y sostén una \"A\" estable durante 5 segundos. Con tu volumen normal de canto: ni un susurro ni más fuerte de lo habitual. Micrófono a un brazo de distancia, no pegado a la boca.",
+      stopHint: "Detén la grabación apenas termines. El sonido extra al final puede afectar tus resultados.",
+      exampleA: "▶ Ejemplo A (voz más grave)",
+      exampleB: "▶ Ejemplo B (voz más aguda)",
+      startRec: "🎤 Empezar a grabar",
+      stopBtn: "⏹ Detener",
+      captured: "✓ Grabación capturada",
+      step2Title: "Glissando (como una sirena): una subida y bajada suave",
+      step2Text: "Una \"U\" suave. Desde una nota grave cómoda, sube pasando por donde tu voz se vuelve más ligera, y luego baja. Con facilidad, sin empujar. No es una prueba de rango.",
+      hearExample: "▶ Escucha un ejemplo",
+      step3Title: "Afinación",
+      step3Text: "Mejor solo con tu teléfono, sin audífonos Bluetooth. Primero, lee una frase en voz alta para encontrar tu nota de partida. Después oirás una melodía corta. Cántala cuando veas la señal verde.",
+      pitchStart: "🎤 Empezar la prueba de afinación",
+      step4Title: "Un fragmento de canción <span style=\"font-size:0.75rem; font-weight:500; color:var(--muted); font-family:'Montserrat',sans-serif;\">(opcional)</span>",
+      step4Text: "Cualquier canción, la parte donde más te cuesta. Hasta un minuto. Sáltalo si no tienes una a la mano.",
+      haveRec: "¿Ya tienes una grabación?",
+      uploadFile: "Sube un archivo",
+      songPlaceholder: "¿Qué canción acabas de cantar? (opcional)",
+      readyBanner: "¡Prueba terminada! Tus grabaciones están listas.",
+      readyBtn: "Ver mis resultados →",
+      songLink: "Agregar antes un fragmento de canción (opcional)",
+      getsTitle: "Lo que <span>recibes</span>",
+      get1Title: "Tu glissando",
+      get1Text: "Tu glissando dibujado como una línea, para que veas cómo se movió tu voz de grave a agudo.",
+      get2Title: "Cada ronda de afinación",
+      get2Text: "Cada melodía que cantaste, dibujada junto a las notas que oíste.",
+      get3Title: "Tu patrón",
+      get3Text: "Con nombre y explicación: voz tensa, voz de pecho atrapada, voz aireada y más. Qué significa y por qué pasa.",
+      get4Title: "3 consejos concretos",
+      get4Text: "Nada de consejos genéricos. Ejercicios e indicaciones para tu patrón exacto. Empieza a usarlos hoy.",
+      patternsTitle: "Los <span>patrones</span> que detectamos",
+      pat1Title: "Voz tensa",
+      pat1Text: "Los músculos alrededor de la laringe trabajan más de lo necesario. Muy común y muy corregible.",
+      pat2Title: "Voz de pecho atrapada",
+      pat2Text: "Cantar todo en voz de pecho. El registro superior está ahí, solo que todavía no se ha entrenado.",
+      pat3Title: "Voz aireada",
+      pat3Text: "Aire que se escapa en cada nota. Limita la proyección, los matices y la resistencia.",
+      pat4Title: "Afinación inestable",
+      pat4Text: "La afinación se mueve en las notas largas. Es un tema de coordinación, no de oído.",
+      pat5Title: "Base sólida",
+      pat5Text: "Base fuerte. El siguiente nivel es refinar, ganar constancia y ampliar el rango agudo.",
+      formTitle: "Un último detalle",
+      submitIntro: "Escribe tu nombre y tu correo para recibir tus resultados aquí mismo y en tu bandeja de entrada.",
+      namePlaceholder: "Tu nombre",
+      emailPlaceholder: "Tu correo",
+      bookedQ: "¿Ya reservaste una sesión conmigo?",
+      yes: "Sí",
+      no: "No",
+      bookedNote: "Opcional. Solo cambia lo que te muestro al final.",
+      difficultyPlaceholder: "¿Qué pasa en tu voz cuando algo sale mal? Describe la sensación, no solo \"me desafino\". (opcional)",
+      difficultyNote: "No necesitas cantar bien. Necesitas decir la verdad sobre tu voz. El análisis trabaja con lo que realmente está pasando, no con qué tan pulido suenas.",
+      selfPlaceholder: "¿Cómo está tu voz hoy? Enferma, cansada, tensa, normal… (opcional)",
+      selfNote: "Esto ayuda a que el análisis tenga en cuenta un mal día, para que no confunda una mala noche de sueño con un problema de técnica.",
+      throatLabel: "¿Cómo se siente tu garganta hoy? (opcional)",
+      throat0: "Normal, nada raro",
+      throat2: "Un poco apretada o seca",
+      throat4: "Claramente incómoda",
+      throat6: "Adolorida o forzada",
+      throatNote: "Ayuda al análisis a distinguir un mal día de un patrón de técnica.",
+      submitWait: "Primero completa los 3 ejercicios de arriba",
+      faqTitle: "Preguntas",
+      faq1q: "¿De verdad es gratis?",
+      faq1a: "Sí. Sin tarjeta de crédito, sin cuenta y sin prueba. Envías las grabaciones y recibes tu análisis vocal. Lo único que pido es que lo hagas en serio: cuanto mejor la grabación, mejor el análisis.",
+      faq2q: "¿Cuánto tarda mi análisis vocal?",
+      faq2a: "La prueba dura unos 5 minutos. El análisis corre solo después de que envías (es procesamiento de audio real, no un cuestionario). Tus resultados aparecen en la página unos 20 segundos después de enviar (tus grabaciones se analizan sobre la marcha), y el PDF llega a tu correo enseguida.",
+      faq3q: "¿Y si la calidad de mi grabación no es buena?",
+      faq3a: "Basta con el micrófono de tu laptop o de tu celular en un lugar razonablemente tranquilo. No necesitas equipo de estudio. El análisis trabaja con los datos de afinación y de la voz, no con la calidad de producción.",
+      faq4q: "¿Qué pasa después de recibir mi análisis vocal?",
+      faq4a: "No tienes que hacer nada. Tus resultados incluyen un entrenamiento vocal gratis en el Gym, a tu nivel, y un enlace para reservar una primera sesión si quieres ir más a fondo. Durante la próxima semana te enviaré 3 correos cortos con ideas para practicar. Con un clic te das de baja.",
+      faq5q: "Ya he tenido profesores de canto y nada funcionó. ¿Esto será diferente?",
+      faq5a: "Está hecho justo para eso. El análisis vocal escucha lo que hace tu voz hoy, al sostener una nota, hacer un glissando y cantar la nota que oye, para que sepas qué entrenar primero.",
+      footerRights: "© 2026 Nando Vocal Coach. Todos los derechos reservados.",
+      privacyLink: "Privacidad",
+      waLabel: "Pregúntame lo que quieras",
+      waAria: "Pregúntame lo que quieras por WhatsApp",
+      bookFab: "Reserva una sesión · $40",
+      ready: "✓ Todo listo",
+      progress: "{n} de 3 ejercicios obligatorios listos",
+      missAh: "\"A\" sostenida",
+      missGlide: "glissando",
+      missPitch: "prueba de afinación",
+      submitReady: "Recibir mi análisis vocal gratis →",
+      submitMissing: "Falta: {list}",
+      clipOff: "Algo falló con esa grabación. Inténtalo otra vez con el botón Repetir.",
+      clipCheckFail: "No pudimos revisar esa grabación. Inténtalo otra vez con el botón Repetir.",
+      micAsk: "Pidiendo acceso al micrófono…",
+      recording: "Grabando… {t}",
+      checking: "Revisando tu grabación…",
+      retake: "🔁 Repetir",
+      stop: "DETENER",
+      rung1: "Melodía de 3 notas",
+      rung2: "Tríada mayor",
+      rung3: "Escala mayor de 5 notas",
+      rung4: "Arpegio de octava",
+      rung5: "Escala menor de 5 notas, subiendo y bajando",
+      rung6: "Arpegio menor",
+      rung7: "Melodía con saltos",
+      listenThenSing: "Escucha y luego cántala tú.",
+      roundOf: "Ronda {n} de {total}",
+      listen: "Escucha…",
+      singBack: "Cántala tú",
+      rangeBefore: "Usando tu rango de antes. Empezando…",
+      readAloud: "Lee esta frase en voz alta, con el volumen con el que hablas normalmente:",
+      sentence: "Canto porque me llena de vida, y estoy aquí para descubrir qué me frena.",
+      recStarts: "La grabación empieza en <strong id=\"speechCountNum\">3</strong>…",
+      recNow: "Grabando ahora: lee la frase de arriba",
+      findingNote: "Buscando tu nota de partida…",
+      noPitch: "No pudimos detectar tu voz hablada. Inténtalo en un lugar más tranquilo o habla con un poco más de volumen.",
+      noNote: "<strong>No detectamos tu nota de partida.</strong> Revisa que tu micrófono funcione y que estés en un lugar tranquilo, y vuelve a intentarlo.",
+      tryAgainMic: "🎤 Intentar de nuevo",
+      rangeFound: "Rango encontrado. Empezando la prueba de afinación…",
+      checkingShort: "Revisando…",
+      connProblem: "Problema de conexión.",
+      retryRound: "Repetir esta ronda",
+      silent: "Esta vez no te oímos.",
+      silentHint: "Revisa que tu micrófono esté encendido y canta con un poco más de volumen.",
+      timingEarly: "Empezaste un poco antes del pitido. Espera el pitido y luego canta.",
+      timingCut: "Te cortamos antes de que terminaras. Empieza justo después del pitido y cántala un poco más rápido.",
+      allDone: "¡Terminamos! Ya tenemos todo lo que necesitamos.",
+      gotIt: "Recibido. Vamos con la siguiente…",
+      roundsOne: "Prueba de afinación completa: {n} ronda grabada.",
+      roundsMany: "Prueba de afinación completa: {n} rondas grabadas.",
+      retakePitch: "Repetir",
+      submitting: "Enviando…",
+      serverResponded: "El servidor respondió {n}",
+      analyzing: "Analizando tu voz...",
+      didYouKnow: "¿Sabías que...?",
+      reportLands: "Un informe completo también llegará a",
+      longWait: "Está tardando más de lo normal, seguimos trabajando...",
+      redoTitle: "Repitamos un ejercicio",
+      retakeDefault: "No pudimos medir tu grabación con seguridad. Repítela, por favor.",
+      tryAgain: "Intentar de nuevo",
+      detailsStay: "Tus datos se quedan escritos.",
+      wentWrong: "Algo salió mal",
+      tryOrEmail: "Inténtalo otra vez o escribe a nando@nandovocalcoach.com",
+      stillProcessing: "Seguimos procesando...",
+      stillBody: "Está tardando más de lo normal. Revisa tu bandeja de entrada en <strong style=\"color:white;\">{email}</strong>. Ahí llegarán tus resultados cuando termine el análisis.",
+      questions: "¿Preguntas?",
+      submitFail: "Algo salió mal. Inténtalo otra vez o escribe directo a nando@nandovocalcoach.com.",
+      waitStatus: "Tu análisis vocal completo ya viene en camino. Normalmente tarda de 10 a 20 segundos. La página está trabajando, por favor no la cierres.",
+      facts: [
+        "Tu voz no viene del pecho ni de la cabeza. Todo empieza en tus pliegues vocales, y la garganta y la boca le dan forma al sonido en su camino hacia afuera.",
+        "En una nota cerca del Do central, tus pliegues vocales se abren y se cierran unas 260 veces por segundo.",
+        "Tu voz grabada suena \"rara\" porque cuando cantas también te oyes a través de los huesos de la cabeza, que le agregan graves. La grabación se parece más a lo que oyen los demás.",
+        "En realidad no puedes sentir ni controlar tu diafragma mientras cantas. El diafragma jala el aire hacia adentro y luego se suelta con suavidad mientras cantas. Lo que los cantantes llaman \"apoyo\" son sobre todo los músculos del abdomen y de las costillas.",
+        "Cantar más fuerte no es empujar más aire. Es la presión debajo de los pliegues vocales y qué tan bien se cierran. Más aire por unos pliegues mal cerrados solo suena aireado.",
+        "Un gallo en la voz es un relevo rápido entre dos músculos: uno estira los pliegues y el otro los engrosa. Es coordinación, no debilidad, y la coordinación se entrena.",
+        "La voz de pecho y la voz de cabeza no son cajas separadas. Dos músculos se pasan el trabajo poco a poco, y por eso existe la voz mixta.",
+        "La verdadera sordera musical es rara. Mucha gente que cree que no tiene oído simplemente nunca practicó cantar la misma nota que oye, y eso se entrena.",
+        "Levantar la barbilla para llegar a una nota aguda casi siempre la hace más difícil. Tensa los músculos alrededor de la laringe y estrecha el espacio por donde pasa el sonido.",
+        "Las sesiones cortas de práctica repartidas en varios días se quedan mejor que una sola sesión larga.",
+        "El vibrato suele aparecer solo cuando la tensión se suelta. Después, los cantantes aprenden a darle forma a su velocidad y a su amplitud.",
+        "Tu cerebro no cuenta cada vibración. La presión del aire y el tejido elástico mantienen tus pliegues vibrando solos, como una bandera que ondea con el viento.",
+        "Cuando subes el volumen, tu afinación se va un poco para arriba de forma natural. Tus músculos se ajustan en silencio para mantenerte afinado.",
+        "Un sonido rico y lleno viene de que los pliegues vocales se engrosen, no de apretarlos más fuerte.",
+      ],
+      pitchMsg_perfect: "Subiste toda la escalera sin fallar un solo peldaño. Esa última melodía es rápida, da saltos y no sigue patrones conocidos, así que hace tropezar incluso a cantantes entrenados. Tu oído y tu voz están trabajando muy bien juntos. 🎉",
+      pitchMsg_top: "Llegaste a lo más alto de la escalera. Las últimas rondas están hechas para exigir incluso a cantantes con experiencia: rápidas, con saltos, poco familiares. Algunos tropiezos ahí arriba son normales. Tu oído está en muy buena forma.",
+      pitchMsg_mid: "Llegaste a las rondas avanzadas. Los patrones cortos los dominas bien. En los más rápidos y con más saltos tu oído y tu voz todavía se están sincronizando, y eso se entrena muy bien.",
+      pitchMsg_low: "Las melodías simples salieron con claridad. Cuando los patrones se hicieron más largos y rápidos, llegar a cada nota se volvió más difícil. Justo esa es la habilidad que construye el entrenamiento de afinación, poco a poco.",
+      pitchMsg_start: "Esta parte busca el punto donde tu oído y tu voz se encuentran. Cantar la misma nota que acabas de oír es una habilidad, no un talento, y mucha gente simplemente nunca tuvo la oportunidad de practicarla. Ahora conocemos tu punto de partida, y se entrena muy bien.",
+      ladderAria: "Escalera de afinación, {reached} de {n} peldaños subidos",
+      roundAria: "Notas que oíste y lo que cantaste, ronda {n}",
+      roundN: "Ronda {n}: {name}",
+      yourPitch: "Tu prueba de afinación",
+      hideRounds: "Ocultar rondas ▴",
+      barsCaption: "Las barras son las notas que oíste (verde = la lograste, ámbar = se escapó). La línea naranja es tu voz.",
+      seeRounds: "Ver cada ronda ▾",
+      earLevel: "Nivel de oído: {name}",
+      yourVoicePattern: "Tu patrón de voz",
+      resultKicker: "Tu resultado",
+      longNote: "Tu \"A\" sostenida",
+      meansForYou: "Lo que esto significa para ti:",
+      yourRange: "Tu rango vocal:",
+      rangeAlt: "Gráfica de tu rango vocal",
+      thanks: "¡Gracias!",
+      thanksBody: "Tus grabaciones me ayudan a entender tu voz y a seguir mejorando esta herramienta. Te agradezco de verdad que te tomes el tiempo.",
+      startWorkout: "Empieza tu entrenamiento vocal gratis",
+      orBook: "O reserva una sesión individual · $40",
+      detailsStayRedo: "Tus datos se quedan escritos. Repetirás las grabaciones.",
+      pdfSent: "También enviamos un informe completo en PDF a",
+      switchWarn: "Cambiar el idioma reinicia la prueba. ¿Continuar?",
+  },
+};
+
+function resolveVaLang({ site, stored, browser, esPublic }) {
+  if (site === 'es') return (esPublic || stored === 'es') ? 'es' : 'en';
+  if (site === 'en') return 'en';
+  return (esPublic && /^es/i.test(browser || '')) ? 'es' : 'en';   // the site language was never chosen: the browser's, once Spanish is public
+}
+const VA_LANG = (function () {
+  const known = (v) => (v === 'en' || v === 'es' ? v : null);
+  let site = null, stored = null, browser = '';
+  try { browser = navigator.language; } catch (_) {}
+  let fromUrl = null;
+  try { fromUrl = known(new URLSearchParams(location.search).get('lang')); } catch (_) {}
+  if (fromUrl) {      // a link that names the language wins, and sticks on this device
+    try { localStorage.setItem('language', fromUrl); localStorage.setItem('nvc_lang', fromUrl); } catch (_) {}
+    site = stored = fromUrl;
+  } else {
+    try { site = known(localStorage.getItem('language')); } catch (_) {}
+    try { stored = known(localStorage.getItem('nvc_lang')); } catch (_) {}
+  }
+  return resolveVaLang({ site, stored, browser, esPublic: ES_PUBLIC });
+})();
+
+function vaT(key, vars) {
+  const own = translations[VA_LANG] || {};
+  let v = own[key] !== undefined ? own[key] : translations.en[key];
+  if (typeof v === 'string' && vars) v = v.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+  return v;
+}
+
+function vaApplyDom() {       // fills the HTML text from the Spanish table; the English page is left exactly as written
+  document.querySelectorAll('[data-phrase-key]').forEach((el) => {
+    const v = translations.es[el.getAttribute('data-phrase-key')];
+    if (typeof v === 'string') el.innerHTML = v;
+  });
+  document.querySelectorAll('[data-phrase-attr]').forEach((el) => {
+    el.getAttribute('data-phrase-attr').split(';').forEach((pair) => {
+      const [attr, key] = pair.split(':');
+      const v = translations.es[key];
+      if (attr && typeof v === 'string') el.setAttribute(attr, v);
+    });
+  });
+}
+if (VA_LANG === 'es') {
+  document.documentElement.lang = 'es';
+  document.title = translations.es.pageTitle;
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', translations.es.pageDescription);
+  vaApplyDom();
+  document.querySelectorAll('.va-privacy-link').forEach((a) => { a.href += '?lang=es'; });   // the Gym's privacy page in Spanish
+  document.addEventListener('DOMContentLoaded', vaApplyDom);   // the floating buttons sit below this script
+}
+
+// The ES | EN switch in the header: it saves the choice as the site language and reloads. A reload throws away recordings, so it asks first.
+function setVaLang(lang) {
+  if (lang !== 'en' && lang !== 'es') return;
+  if (lang === VA_LANG) return;
+  if (window.vaHasWork && window.vaHasWork() && !window.confirm(vaT('switchWarn'))) return;
+  try { localStorage.setItem('language', lang); localStorage.setItem('nvc_lang', lang); } catch (_) {}
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.has('lang')) { q.delete('lang'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash); }
+  } catch (_) {}
+  location.reload();
+}
+if (ES_PUBLIC || VA_LANG === 'es') {
+  document.getElementById('langSwitch').style.display = '';
+  document.querySelector('header').classList.add('has-lang');
+  document.getElementById('langEs').setAttribute('aria-pressed', String(VA_LANG === 'es'));
+  document.getElementById('langEn').setAttribute('aria-pressed', String(VA_LANG === 'en'));
+}
+</script>
+
+<!-- Guided in-browser recording, all 4 steps + direct submit -->
+<!-- Step 4 timing constants MUST match build_assessment_track() in pitch_test.py
+     (ASSESSMENT_TONE_SEC, ASSESSMENT_PRE_SING_PAUSE_SEC, GO_BEEP_HZ/SEC,
+     ASSESSMENT_SING_SEC, ASSESSMENT_POST_SING_PAUSE_SEC, PHRASE_* constants),
+     the server regenerates the same manifest from
+     that function rather than trusting one sent by the browser, so client and
+     server must independently derive identical note timings. -->
+<script>
+(function () {
+  const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ? 'http://localhost:5055'
+    : 'https://api.nandovocalcoach.com';
+  const SUBMIT_URL = `${API_BASE}/submit`;
+  const DETECT_PITCH_URL = `${API_BASE}/detect-pitch`;
+  const PITCH_RUNG_CHECK_URL = `${API_BASE}/pitch-rung-check`;
+  const VALIDATE_CLIP_URL = `${API_BASE}/validate-clip`;
+
+  const recordings = {}; // key -> Blob, filled in as each step completes
+  window.vaHasWork = () => Object.keys(recordings).length > 0;   // the language switch asks before it reloads over a test in progress
+
+  // One id per page load. Each clip that passes /validate-clip is analyzed in
+  // the background under this id, so /submit finds the heavy work already done.
+  const SESSION_ID = (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = Math.random() * 16 | 0; return (c === 'x' ? r : (r & 3 | 8)).toString(16); });
+  const clipIds = {}; // kind -> clip_id returned by /validate-clip
+  let stopActiveRecording = null; // set while a record-in-place step is recording
+
+  // One recording at a time. Starting any recording cancels the one in
+  // progress: its audio is discarded (not stored, validated or sent) and that
+  // step goes back to how it looked before the take.
+  let activeCapture = null;
+  function beginCapture(cancelFn) {
+    if (activeCapture) { try { activeCapture.cancel(); } catch (_) {} }
+    const cap = { cancel: cancelFn };
+    activeCapture = cap;
+    return cap;
+  }
+  function endCapture(cap) { if (activeCapture === cap) activeCapture = null; }
+  let ladderRun = null; // the pitch test in progress, if any (see runLadderTest)
+
+  // Client vs lead: paying clients are sent here before session 1 (?client=1)
+  // and shouldn't be pitched a booking again. 'yes' | 'no' | 'unknown'.
+  function getIsClient() {
+    if (document.getElementById('isClientYes')?.checked) return 'yes';
+    if (document.getElementById('isClientNo')?.checked) return 'no';
+    return 'unknown';
+  }
+  function applyClientMode() {
+    const fab = document.getElementById('va-book-fab');
+    if (fab) fab.style.display = getIsClient() === 'yes' ? 'none' : '';
+  }
+  try {
+    if (new URLSearchParams(location.search).get('client') === '1') {
+      const yes = document.getElementById('isClientYes');
+      if (yes) yes.checked = true;
+    }
+  } catch (_) {}
+  document.querySelectorAll('input[name="booked"]').forEach((r) => r.addEventListener('change', applyClientMode));
+  applyClientMode();
+  document.addEventListener('DOMContentLoaded', applyClientMode);   // the FAB is below this script
+
+  // ── Shared mic stream, requested once, reused by every step, so the
+  // user only sees one permission prompt no matter which step they start
+  // with. Tracks are only stopped after a successful final submit.
+  // The stream can die mid-test (another app takes the mic, headphones connect, a call comes in). A dead or muted
+  // stream records empty clips the server cannot read, on every retake, so it is checked before each use and reopened.
+  let micStream = null;
+  function micStreamAlive() {
+    const tracks = micStream ? micStream.getAudioTracks() : [];
+    return tracks.length > 0 && tracks.every((t) => t.readyState === 'live' && !t.muted && t.enabled);
+  }
+  async function getMicStream() {
+    if (micStreamAlive()) return micStream;
+    if (micStream) { try { micStream.getTracks().forEach((t) => t.stop()); } catch (_) {} micStream = null; }
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    return micStream;
+  }
+
+  // ── In-app browsers (WhatsApp, Instagram, Facebook, TikTok...) often block
+  // the mic. Show the notice on load when the browser looks like one, and
+  // again whenever the mic can't be reached.
+  // Few words, and Spanish when the phone is set to Spanish (the rest of the page is English only for now).
+  const INAPP_ES = VA_LANG === 'es' || /^es/i.test(navigator.language || '');
+  const INAPP_TEXT = INAPP_ES
+    ? { title: '🎤 ¿El micrófono no funciona?', chrome: 'Abrir en Chrome', copy: 'Copiar link',
+        copied: 'Copiado ✓ Pégalo en Chrome o Safari', copyThis: 'Copia este link en Chrome o Safari: ',
+        micFail: 'Micrófono bloqueado. Abre esta página en Chrome o Safari.' }
+    : { title: '🎤 Mic not working?', chrome: 'Open in Chrome', copy: 'Copy link',
+        copied: 'Copied ✓ Paste it in Chrome or Safari', copyThis: 'Copy this link into Chrome or Safari: ',
+        micFail: 'Mic blocked. Open this page in Chrome or Safari.' };
+  const MIC_FAIL_TEXT = INAPP_TEXT.micFail;
+  function isInAppBrowser() {
+    const ua = navigator.userAgent || '';
+    if (/FBAN|FBAV|FB_IAB|FBIOS|Instagram|WhatsApp|Line\/|Snapchat|musical_ly|BytedanceWebview|TikTok|LinkedInApp|Twitter/i.test(ua)) return true;
+    if (/Android/i.test(ua) && /; wv\)/.test(ua)) return true;               // Android WebView
+    if (/iPhone|iPad|iPod/i.test(ua) && !/Safari\//.test(ua)) return true;    // iOS WebView
+    return false;
+  }
+  function showInAppNotice() {
+    document.getElementById('inappNotice').classList.add('visible');
+  }
+  (function setupInAppNotice() {
+    const chromeBtn = document.getElementById('inappChromeBtn');
+    document.getElementById('inappTitle').textContent = INAPP_TEXT.title;
+    chromeBtn.textContent = INAPP_TEXT.chrome;
+    document.getElementById('inappCopyBtn').textContent = INAPP_TEXT.copy;
+    if (/Android/i.test(navigator.userAgent || '')) {
+      chromeBtn.href = 'intent://' + location.host + location.pathname + location.search
+        + '#Intent;scheme=https;package=com.android.chrome;end';
+      chromeBtn.style.display = 'inline-block';
+    }
+    document.getElementById('inappCopyBtn').addEventListener('click', async () => {
+      const msg = document.getElementById('inappMsg');
+      try {
+        await navigator.clipboard.writeText(location.href);
+        msg.textContent = INAPP_TEXT.copied;
+      } catch (_) {
+        msg.textContent = INAPP_TEXT.copyThis + location.href;
+      }
+    });
+    if (isInAppBrowser() || !(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) showInAppNotice();
+  })();
+
+  function pickMimeType() {
+    return (window.MediaRecorder && MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))
+      ? 'audio/webm;codecs=opus' : '';
+  }
+
+  function updateSubmitState() {
+    const submitBtn = document.getElementById('submitBtn');
+    if (!submitBtn) return;
+
+    const doneRequired = (recordings.sustained_ah ? 1 : 0) + (recordings.glide ? 1 : 0) + (recordings.pitch_ladder_results ? 1 : 0);
+
+    // Progress bar
+    const fill = document.getElementById('stepsProgressFill');
+    const text = document.getElementById('stepsProgressText');
+    if (fill && text) {
+      fill.style.width = Math.round((doneRequired / 3) * 100) + '%';
+      if (doneRequired === 3) {
+        text.textContent = vaT('ready');
+        text.style.color = '#FF5500';
+      } else {
+        text.textContent = vaT('progress', { n: doneRequired });
+        text.style.color = '';
+      }
+    }
+
+    // Mark completed steps with orange border
+    if (recordings.sustained_ah)        document.getElementById('stepSustained')?.classList.add('step-complete');
+    if (recordings.glide)               document.getElementById('stepGlide')?.classList.add('step-complete');
+    if (recordings.pitch_ladder_results) document.getElementById('stepPitch')?.classList.add('step-complete');
+    if (recordings.song_clip)           document.getElementById('stepSong')?.classList.add('step-complete');
+
+    const missing = [];
+    if (!recordings.sustained_ah) missing.push(vaT('missAh'));
+    if (!recordings.glide) missing.push(vaT('missGlide'));
+    if (!recordings.pitch_ladder_results) missing.push(vaT('missPitch'));
+
+    if (missing.length === 0) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = vaT('submitReady');
+
+      // Show ready banner the first time both required steps are done
+      const banner = document.getElementById('readyBanner');
+      if (banner && banner.style.display === 'none') {
+        banner.style.display = 'block';
+        setTimeout(() => banner.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150);
+      }
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.textContent = vaT('submitMissing', { list: missing.join(', ') });
+    }
+  }
+
+  // ── Fast server-side sanity check of a fresh recording (about 1 s). A clip
+  // that doesn't look like what the step asks for is never stored, so the
+  // person can't continue with it. Network/server errors also block (never
+  // pass silently): they get a Retake prompt.
+  const CHECKED_KEYS = ['sustained_ah', 'glide'];
+  async function validateClip(blob, kind) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const fd = new FormData();
+      fd.append('audio', blob, kind + '.webm');
+      fd.append('kind', kind);
+      fd.append('session_id', SESSION_ID);
+      fd.append('lang', VA_LANG);   // the server's messages come back in the page's language
+      const resp = await fetch(VALIDATE_CLIP_URL, { method: 'POST', body: fd, signal: ctl.signal });
+      if (!resp.ok) throw new Error('validate-clip responded ' + resp.status);
+      const data = await resp.json();
+      return { ok: data.ok === true, clipId: data.clip_id || null, message: data.message || vaT('clipOff') };
+    } catch (err) {
+      return { ok: false, message: vaT('clipCheckFail') };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // ── Generic record-in-place controller for steps 1-3. Manual start/stop
+  // with a safety auto-stop cap, since each step's natural length varies
+  // (a glide runs until the singer runs out of range, a song clip is
+  // whatever length feels right), unlike step 4, which is driven by a
+  // fixed cued sequence.
+  function setupRecordStep({ key, startBtn, stopBtn, statusEl, resultEl, previewEl, maxSec, onComplete }) {
+    let recorder = null;
+    let chunks = [];
+    let timerInterval = null;
+    let elapsed = 0;
+    let cancelled = false;
+
+    function stop() {
+      if (recorder && recorder.state === 'recording') recorder.stop();
+    }
+
+    async function start() {
+      stopExample();  // kill any playing example tone immediately
+      const prevLabel = startBtn.textContent;   // Record or Retake, restored if this take is cancelled
+      cancelled = false;
+      startBtn.disabled = true;
+      resultEl.style.display = 'none';
+      statusEl.style.color = '';
+      statusEl.textContent = vaT('micAsk');
+
+      let stream;
+      try {
+        stream = await getMicStream();
+      } catch (err) {
+        statusEl.textContent = MIC_FAIL_TEXT;
+        showInAppNotice();
+        startBtn.disabled = false;
+        return;
+      }
+
+      const mimeType = pickMimeType();
+      recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      const stopped = new Promise((resolve) => { recorder.onstop = resolve; });
+
+      const cap = beginCapture(() => {
+        cancelled = true;
+        clearInterval(timerInterval);
+        if (recorder && recorder.state === 'recording') recorder.stop();
+      });
+      recorder.start();
+      stopActiveRecording = stop;
+      elapsed = 0;
+      statusEl.textContent = vaT('recording', { t: '0:00' });
+      startBtn.style.display = 'none';
+      stopBtn.style.display = 'inline-block';
+
+      timerInterval = setInterval(() => {
+        elapsed += 1;
+        const m = Math.floor(elapsed / 60);
+        const s = String(elapsed % 60).padStart(2, '0');
+        statusEl.textContent = vaT('recording', { t: `${m}:${s}` });
+        if (elapsed >= maxSec) stop();
+      }, 1000);
+
+      await stopped;
+      clearInterval(timerInterval);
+      if (stopActiveRecording === stop) stopActiveRecording = null;
+      endCapture(cap);
+
+      if (cancelled) {
+        // Another recording started: drop this take, put the step back as it was
+        statusEl.textContent = '';
+        statusEl.style.color = '';
+        stopBtn.style.display = 'none';
+        startBtn.style.display = 'inline-block';
+        startBtn.textContent = prevLabel;
+        startBtn.disabled = false;
+        resultEl.style.display = recordings[key] ? 'block' : 'none';
+        return;
+      }
+
+      const blob = new Blob(chunks, { type: mimeType || 'audio/webm' });
+
+      let check = null;
+      if (CHECKED_KEYS.includes(key)) {
+        stopBtn.style.display = 'none';
+        statusEl.textContent = vaT('checking');
+        check = await validateClip(blob, key);
+        if (!check.ok) {
+          // Not good enough to continue with: drop any earlier take too, so
+          // the submit button can't go live on stale or bad audio.
+          delete recordings[key];
+          delete clipIds[key];
+          document.getElementById(key === 'glide' ? 'stepGlide' : 'stepSustained')?.classList.remove('step-complete');
+          statusEl.style.color = '#FF5500';
+          statusEl.textContent = check.message;
+          startBtn.style.display = 'inline-block';
+          startBtn.textContent = vaT('retake');
+          startBtn.disabled = false;
+          updateSubmitState();
+          return;
+        }
+      }
+
+      recordings[key] = blob;
+      if (CHECKED_KEYS.includes(key)) clipIds[key] = check.clipId;
+      previewEl.src = URL.createObjectURL(blob);
+
+      statusEl.textContent = '';
+      resultEl.style.display = 'block';
+      stopBtn.style.display = 'none';
+      startBtn.style.display = 'inline-block';
+      startBtn.textContent = vaT('retake');
+      startBtn.disabled = false;
+
+      updateSubmitState();
+      if (onComplete) onComplete();
+    }
+
+    startBtn.addEventListener('click', start);
+    stopBtn.addEventListener('click', stop);
+  }
+
+  document.getElementById('songLink')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const song = document.getElementById('stepSong');
+    if (!song) return;
+    song.style.display = '';
+    document.getElementById('songLinkWrap').style.display = 'none';
+    setTimeout(() => song.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50);
+  });
+
+  function unlockStep(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.classList.add('unlocked');
+      // Smooth scroll so the new step comes into view
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+
+  setupRecordStep({
+    key: 'sustained_ah',
+    startBtn: document.getElementById('sustainedAhStartBtn'),
+    stopBtn:  document.getElementById('sustainedAhStopBtn'),
+    statusEl: document.getElementById('sustainedAhStatus'),
+    resultEl: document.getElementById('sustainedAhResult'),
+    previewEl: document.getElementById('sustainedAhPreview'),
+    maxSec: 8,
+    onComplete: () => unlockStep('stepGlide'),
+  });
+  setupRecordStep({
+    key: 'glide',
+    startBtn: document.getElementById('glideStartBtn'),
+    stopBtn:  document.getElementById('glideStopBtn'),
+    statusEl: document.getElementById('glideStatus'),
+    resultEl: document.getElementById('glideResult'),
+    previewEl: document.getElementById('glidePreview'),
+    maxSec: 20,
+    onComplete: () => { unlockStep('stepPitch'); },
+  });
+  setupRecordStep({
+    key: 'song_clip',
+    startBtn: document.getElementById('songClipStartBtn'),
+    stopBtn:  document.getElementById('songClipStopBtn'),
+    statusEl: document.getElementById('songClipStatus'),
+    resultEl: document.getElementById('songClipResult'),
+    previewEl: document.getElementById('songClipPreview'),
+    maxSec: 75,
+  });
+
+  // ── Song clip alternative: upload an existing recording instead of
+  // singing live (some people just prefer this, or already have a take
+  // they like from a karaoke app on another device).
+  const songClipUpload = document.getElementById('songClipUpload');
+  if (songClipUpload) {
+    songClipUpload.addEventListener('change', () => {
+      const file = songClipUpload.files[0];
+      if (!file) return;
+      recordings.song_clip = file;
+      document.getElementById('songClipPreview').src = URL.createObjectURL(file);
+      document.getElementById('songClipStatus').textContent = '';
+      document.getElementById('songClipResult').style.display = 'block';
+      updateSubmitState();
+    });
+  }
+
+  // ── Tone synthesis for examples and pitch test.
+  // Voice-like formant synth (sawtooth + bandpass filters + vibrato)
+  // for singable reference tones. _scheduleToneRaw = plain sine+harmonics (utility).
+  function _scheduleToneRaw(ctx, hz, startTime, duration) {
+    const fade = Math.min(0.04, duration * 0.1);
+
+    function addPartial(freq, gainVal) {
+      const osc = ctx.createOscillator();
+      const g   = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      g.gain.value = gainVal;
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start(startTime);
+      osc.stop(startTime + duration);
+      return osc;
+    }
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0, startTime);
+    masterGain.gain.linearRampToValueAtTime(0.55, startTime + fade);
+    masterGain.gain.setValueAtTime(0.55, startTime + duration - fade);
+    masterGain.gain.linearRampToValueAtTime(0, startTime + duration);
+    masterGain.connect(ctx.destination);
+
+    addPartial(hz,     1.00);
+    addPartial(hz * 2, 0.25);
+    addPartial(hz * 3, 0.10);
+  }
+
+  // ── Example playback with stop/cancel support ──
+  let _exampleCtx = null;
+  let _exampleResolve = null;
+  let _exampleTimeout = null;
+  let _exampleBtn = null;   // button that started current playback
+
+  // Playing: lock the button's exact size, turn it orange, label STOP.
+  // Not playing: back to its normal look and text. No layout jump either way.
+  function setExampleBtnState(btn, playing) {
+    if (playing) {
+      const r = btn.getBoundingClientRect();
+      btn.style.width = r.width + 'px';
+      btn.style.height = r.height + 'px';
+      btn.classList.add('example-stop');
+      btn.textContent = vaT('stop');
+      btn.dataset.playing = 'true';
+    } else {
+      btn.style.width = '';
+      btn.style.height = '';
+      btn.classList.remove('example-stop');
+      btn.textContent = btn.dataset.label;
+      btn.dataset.playing = '';
+    }
+  }
+
+  function stopExample() {
+    if (_exampleCtx) {
+      try { _exampleCtx.close(); } catch (_) {}
+      _exampleCtx = null;
+    }
+    if (_exampleTimeout) { clearTimeout(_exampleTimeout); _exampleTimeout = null; }
+    if (_exampleResolve) { _exampleResolve(); _exampleResolve = null; }
+    // Restore all example buttons
+    document.querySelectorAll('.example-play-btn').forEach(b => setExampleBtnState(b, false));
+    _exampleBtn = null;
+  }
+
+  function playVowelExample({ vowel, duration, sustainedHz, glideFrom, glideTo }) {
+    // Caller (wireExampleBtn) already calls stopExample() before this
+    return new Promise((resolve) => {
+      _exampleResolve = resolve;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      _exampleCtx = ctx;
+      const now = ctx.currentTime + 0.05;
+
+      if (glideFrom != null) {
+        const preset = VOWEL_FORMANTS[vowel || 'ah'];
+        const fade = Math.min(0.05, duration * 0.15);
+
+        const source = ctx.createOscillator();
+        source.type = 'sawtooth';
+        source.frequency.setValueAtTime(glideFrom, now);
+        source.frequency.linearRampToValueAtTime(glideTo, now + duration / 2);
+        source.frequency.linearRampToValueAtTime(glideFrom, now + duration);
+
+        const lfo = ctx.createOscillator();
+        lfo.type = 'sine'; lfo.frequency.value = 5.5;
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.value = glideFrom * 0.008;
+        lfo.connect(lfoGain);
+        lfoGain.connect(source.frequency);
+        lfo.start(now); lfo.stop(now + duration);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0, now);
+        masterGain.gain.linearRampToValueAtTime(0.5, now + fade);
+        masterGain.gain.setValueAtTime(0.5, now + duration - fade);
+        masterGain.gain.linearRampToValueAtTime(0, now + duration);
+        masterGain.connect(ctx.destination);
+
+        preset.f.forEach((freq, i) => {
+          const bp = ctx.createBiquadFilter();
+          bp.type = 'bandpass'; bp.frequency.value = freq; bp.Q.value = preset.q[i];
+          const g = ctx.createGain(); g.gain.value = preset.gain[i];
+          source.connect(bp); bp.connect(g); g.connect(masterGain);
+        });
+
+        source.start(now); source.stop(now + duration);
+      } else {
+        scheduleTone(ctx, sustainedHz, duration, now, vowel || 'ah');
+      }
+
+      _exampleTimeout = setTimeout(() => {
+        _exampleCtx = null; _exampleResolve = null; _exampleTimeout = null;
+        try { ctx.close(); } catch (_) {}
+        if (_exampleBtn) {
+          setExampleBtnState(_exampleBtn, false);
+          _exampleBtn = null;
+        }
+        resolve();
+      }, duration * 1000 + 100);
+    });
+  }
+
+  function wireExampleBtn(btn, opts) {
+    if (!btn) return;
+    btn.classList.add('example-play-btn');
+    btn.dataset.label = btn.textContent;
+    btn.addEventListener('click', async () => {
+      // Pressing any example while recording ends the recording right away
+      // (a normal stop: the step shows Retake and the clip is still validated).
+      if (stopActiveRecording) stopActiveRecording();
+      if (btn.dataset.playing === 'true') {
+        stopExample();
+        return;
+      }
+      stopExample();  // stop any other example
+      setExampleBtnState(btn, true);
+      _exampleBtn = btn;
+      await playVowelExample(opts);
+      setExampleBtnState(btn, false);
+    });
+  }
+
+  // Same for any audio preview play button: playing something stops a live recording.
+  document.addEventListener('play', (e) => {
+    if (e.target && e.target.tagName === 'AUDIO' && stopActiveRecording) stopActiveRecording();
+  }, true);
+
+  wireExampleBtn(document.getElementById('glideExampleBtn'),
+    { vowel: 'oo', duration: 6, glideFrom: 146.8, glideTo: 392.0 });  // D3 → G4, soft "ooh" like the step asks
+  wireExampleBtn(document.getElementById('sustainedAhExampleBtnA'),
+    { vowel: 'ah', duration: 3, sustainedHz: 146.8 });  // D3, lower voice
+  wireExampleBtn(document.getElementById('sustainedAhExampleBtnB'),
+    { vowel: 'ah', duration: 3, sustainedHz: 293.7 });  // D4, higher voice
+
+  // ── Step 3, pitch matching. Progressive 2-stage test.
+  // Stage 1: melodic echo (3-note ascending phrase sung back as one melody).
+  // Server checks Stage 1 → advance to Stage 2 or early exit.
+  // Stage 2: 4-note triad call-response (unchanged from original).
+  // Timing constants MUST match pitch_test.py — server regenerates manifests.
+  const SPEECH_CHECK_SEC = 8;
+  const DEFAULT_ROOT_HZ = 220.0; // matches DIAGNOSTIC_ROOT_HZ in pitch_test.py
+
+  // Formant presets for voice-like synthesis
+  const VOWEL_FORMANTS = {
+    oo: { f: [310, 870, 2250],  q: [12, 14, 16], gain: [1.0, 0.32, 0.15] },
+    ah: { f: [730, 1090, 2440], q: [12, 14, 16], gain: [1.0, 0.50, 0.30] },
+  };
+
+  // Shared timing — MUST match LADDER_* constants in pitch_test.py
+  const BEEP_HZ = 880;
+  const BEEP_SEC = 0.07;             // GO_BEEP_SEC
+  const LEAD_IN_SEC = 0.3;           // LADDER_LEAD_IN_SEC — headroom before first tone (reference audio only)
+  const REC_PRE_BEEP_SEC = 0.3;      // recording starts this long before the go-beep (piano is skipped)
+  const REC_TAIL_SEC = 1.5;          // LADDER_TAIL_SEC — keep recording this long after the sing window ends
+  const PRE_SING_PAUSE_SEC = 0.8;    // LADDER_PRE_SING_PAUSE_SEC
+
+  // RUNG_PATTERNS — mirrors LADDER_RUNGS in pitch_test.py exactly (7 rungs)
+  // Notes get progressively faster. No "same pattern but longer" pairs.
+  // `name` stays English: it is data the server stores and the coach email prints. The page shows rungName(r) instead.
+  const RUNG_PATTERNS = [
+    { num: 1, name: "3-note melody",       semitones: [0, 2, 4],                         note_sec: 1.00, sing_sec: 4.5 },
+    { num: 2, name: "Major triad",          semitones: [0, 4, 7],                         note_sec: 0.90, sing_sec: 4.5 },
+    { num: 3, name: "5-note major scale",   semitones: [0, 2, 4, 5, 7],                   note_sec: 0.80, sing_sec: 5.5 },
+    { num: 4, name: "Octave arpeggio",      semitones: [0, 4, 7, 12],                     note_sec: 0.75, sing_sec: 5.0 },
+    { num: 5, name: "5-note minor scale up/down", semitones: [0, 2, 3, 5, 7, 5, 3, 2, 0],  note_sec: 0.50, sing_sec: 7.5 },
+    { num: 6, name: "Minor arpeggio",       semitones: [0, 3, 7, 12, 7, 3, 0],            note_sec: 0.55, sing_sec: 6.0 },
+    { num: 7, name: "Leaping melody",       semitones: [0, 5, 9, 2, 7, 12],              note_sec: 0.85, sing_sec: 7.5 },
+  ];
+
+  function rungName(r) { return VA_LANG === 'es' ? vaT('rung' + r.rung) : r.rung_name; }
+
+  // Client-side tier from ladder results (mirrors LADDER_TIER_MAP in server.py)
+  function computeTierFromRung(rungReached) {
+    if (rungReached >= 5) return 'working_range';
+    if (rungReached >= 3) return 'training_range';
+    return 'calibration';
+  }
+
+  const ladderState = {
+    currentRung: 0,
+    twoStarCount: 0,
+    rungResults: [],
+    rootHz: null,
+    exited: false,
+  };
+
+  const startBtn   = document.getElementById('pitchStartBtn');
+  const statusEl   = document.getElementById('pitchStatus');
+  const resultEl   = document.getElementById('pitchResult');
+  const previewEl  = document.getElementById('pitchPreview');
+
+  // vowel = 'oo'|'ah' → formant synthesis (voice-like); null → plain sine (beep)
+  function scheduleTone(ctx, hz, durationSec, startTime, vowel) {
+    const fade = Math.min(0.05, durationSec * 0.15);
+
+    if (!vowel) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = hz;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      gain.gain.setValueAtTime(0, startTime);
+      gain.gain.linearRampToValueAtTime(0.5, startTime + fade);
+      gain.gain.setValueAtTime(0.5, startTime + durationSec - fade);
+      gain.gain.linearRampToValueAtTime(0, startTime + durationSec);
+      osc.start(startTime);
+      osc.stop(startTime + durationSec);
+      return;
+    }
+
+    const preset = VOWEL_FORMANTS[vowel];
+    const source = ctx.createOscillator();
+    source.type = 'sawtooth';
+    source.frequency.setValueAtTime(hz, startTime);
+
+    if (durationSec > 0.4) {
+      const lfo = ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 5.5;
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.value = hz * 0.008;
+      lfo.connect(lfoGain);
+      lfoGain.connect(source.frequency);
+      lfo.start(startTime);
+      lfo.stop(startTime + durationSec);
+    }
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0, startTime);
+    masterGain.gain.linearRampToValueAtTime(0.5, startTime + fade);
+    masterGain.gain.setValueAtTime(0.5, startTime + durationSec - fade);
+    masterGain.gain.linearRampToValueAtTime(0, startTime + durationSec);
+    masterGain.connect(ctx.destination);
+
+    preset.f.forEach((freq, i) => {
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = freq;
+      bp.Q.value = preset.q[i];
+      const g = ctx.createGain();
+      g.gain.value = preset.gain[i];
+      source.connect(bp);
+      bp.connect(g);
+      g.connect(masterGain);
+    });
+
+    const noiseBuffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * durationSec), ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for (let j = 0; j < data.length; j++) data[j] = Math.random() * 2 - 1;
+    const noiseSource = ctx.createBufferSource();
+    noiseSource.buffer = noiseBuffer;
+    const noiseFilter = ctx.createBiquadFilter();
+    noiseFilter.type = 'bandpass';
+    noiseFilter.frequency.value = 4000;
+    noiseFilter.Q.value = 0.7;
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.value = 0.02;
+    noiseSource.connect(noiseFilter);
+    noiseFilter.connect(noiseGain);
+    noiseGain.connect(masterGain);
+
+    source.start(startTime);
+    source.stop(startTime + durationSec);
+    noiseSource.start(startTime);
+    noiseSource.stop(startTime + durationSec);
+  }
+
+  // Plays all notes as one connected phrase.
+  // Single oscillator per melody phrase.
+  // Pitch held steady each note, then brief exponential portamento at the tail into the next note.
+  // This is what makes it sound sung rather than robotic.
+  function scheduleConnectedMelody(ctx, hzArray, noteSec, startTime, vowel) {
+    // Portamento is a fixed TIME, not a share of the note, so fast and slow
+    // melodies slide at the same speed (clamped for very short notes).
+    const PORT_SEC  = 0.040;
+    const FADE_IN   = 0.04;
+    const FADE_OUT  = 0.07;
+    const PEAK      = 0.5;
+    const preset    = VOWEL_FORMANTS[vowel || 'ah'];
+    const n         = hzArray.length;
+    const endTime   = startTime + n * noteSec;
+
+    const source = ctx.createOscillator();
+    source.type = 'sawtooth';
+
+    // Schedule frequency: steady hold → brief portamento at tail of each note
+    source.frequency.setValueAtTime(hzArray[0], startTime);
+    for (let i = 0; i < n; i++) {
+      const hz        = hzArray[i];
+      const noteStart = startTime + i * noteSec;
+      const noteEnd   = startTime + (i + 1) * noteSec;
+      const portStart = noteEnd - Math.min(PORT_SEC, noteSec * 0.3);
+
+      source.frequency.setValueAtTime(hz, noteStart);       // hold pitch here
+      if (i < n - 1) {
+        source.frequency.setValueAtTime(hz, portStart);     // anchor before ramp
+        source.frequency.exponentialRampToValueAtTime(hzArray[i + 1], noteEnd); // slide to next
+      }
+    }
+
+    // Amplitude envelope: fade in → sustain → fade out
+    const masterGain = ctx.createGain();
+    masterGain.gain.setValueAtTime(0, startTime);
+    masterGain.gain.linearRampToValueAtTime(PEAK, startTime + FADE_IN);
+    masterGain.gain.setValueAtTime(PEAK, endTime - FADE_OUT);
+    masterGain.gain.linearRampToValueAtTime(0, endTime);
+
+    // Formant filters
+    preset.f.forEach((freq, fi) => {
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = freq;
+      bp.Q.value = preset.q[fi];
+      const g = ctx.createGain();
+      g.gain.value = preset.gain[fi];
+      source.connect(bp);
+      bp.connect(g);
+      g.connect(masterGain);
+    });
+
+    masterGain.connect(ctx.destination);
+    source.start(startTime);
+    source.stop(endTime);
+  }
+
+  // ── Guide melody clips: the same human voice as the Gym, rendered once per rung and
+  // semitone key (render_va_guide.py in the VocalApp repo). Keys C3-C5 = the range the speech
+  // detector can return. The clip is sped up or slowed down by under half a semitone to hit the
+  // exact Hz. If a clip is missing the old browser synth plays, so the test never breaks.
+  const GUIDE_CLIP_DIR  = 'audio/va-guide/';
+  const GUIDE_CLIP_GAIN = 0.4;     // matches the loudness of the old synth (measured offline)
+  const GUIDE_KEY_MIN = 48, GUIDE_KEY_MAX = 72;
+  const guideClips = {};           // rung number -> { buffer, rate }
+
+  function guideKeyFor(rootHz) {
+    const midi = 69 + 12 * Math.log2(rootHz / 440);
+    const key = Math.min(GUIDE_KEY_MAX, Math.max(GUIDE_KEY_MIN, Math.round(midi)));
+    return { key, rate: rootHz / (440 * Math.pow(2, (key - 69) / 12)) };
+  }
+
+  async function preloadGuideClips(ctx, rootHz) {
+    const { key, rate } = guideKeyFor(rootHz);
+    if (rate < 0.95 || rate > 1.05) return;     // root outside the rendered range: use the synth
+    const load = async (rung) => {
+      try {
+        const resp = await fetch(`${GUIDE_CLIP_DIR}r${rung.num}_k${key}.mp3`);
+        if (!resp.ok) return;
+        const buffer = await ctx.decodeAudioData(await resp.arrayBuffer());
+        guideClips[rung.num] = { buffer, rate };
+      } catch (_) { /* fall back to the synth for this rung */ }
+    };
+    // Never hold up the test for more than a few seconds on a slow connection.
+    await Promise.race([Promise.all(RUNG_PATTERNS.map(load)), new Promise(r => setTimeout(r, 4000))]);
+  }
+
+  function playGuideMelody(ctx, rung, noteHz, startTime) {
+    const clip = guideClips[rung.num];
+    if (!clip) { scheduleConnectedMelody(ctx, noteHz, rung.note_sec, startTime, 'ah'); return; }
+    const source = ctx.createBufferSource();
+    source.buffer = clip.buffer;
+    source.playbackRate.value = clip.rate;
+    const gain = ctx.createGain();
+    gain.gain.value = GUIDE_CLIP_GAIN;
+    source.connect(gain);
+    gain.connect(ctx.destination);
+    source.start(startTime);
+  }
+
+  function recordFixedClip(stream, durationSec) {
+    return new Promise((resolve) => {
+      const mimeType = pickMimeType();
+      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      const chunks = [];
+      recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+      recorder.onstop = () => resolve(new Blob(chunks, { type: mimeType || 'audio/webm' }));
+      if (ladderRun) ladderRun.recorder = recorder;
+      recorder.start();
+      setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, durationSec * 1000);
+    });
+  }
+
+  async function detectRootHz(speechBlob) {
+    try {
+      const formData = new FormData();
+      formData.append('speech', speechBlob, 'speech.webm');
+      const resp = await fetch(DETECT_PITCH_URL, { method: 'POST', body: formData });
+      if (!resp.ok) throw new Error(`detect-pitch responded ${resp.status}`);
+      const data = await resp.json();
+      return { rootHz: data.root_hz || DEFAULT_ROOT_HZ, detected: data.detected !== false };
+    } catch (err) {
+      return { rootHz: DEFAULT_ROOT_HZ, detected: false };
+    }
+  }
+
+  // Returns the server's scoring JSON, or null if the check failed twice
+  // (one automatic retry). Never invents a score: a failure pauses the ladder.
+  async function checkRung(blob, rungNum, rootHz) {
+    const rungDef = RUNG_PATTERNS[rungNum - 1];
+    // Recording starts REC_PRE_BEEP_SEC before the go-beep, so the first tone sits at a negative offset.
+    const recOffset = REC_PRE_BEEP_SEC - PRE_SING_PAUSE_SEC - rungDef.semitones.length * rungDef.note_sec;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const formData = new FormData();
+        formData.append('audio', blob, 'rung.webm');
+        formData.append('rung_num', String(rungNum));
+        formData.append('root_hz', String(rootHz));
+        formData.append('recording_offset', String(recOffset));
+        const resp = await fetch(PITCH_RUNG_CHECK_URL, { method: 'POST', body: formData });
+        if (!resp.ok) throw new Error(`rung-check responded ${resp.status}`);
+        const data = await resp.json();
+        if (typeof data.stars !== 'number') throw new Error('bad rung-check payload');
+        return data;
+      } catch (err) {
+        if (attempt === 0) await new Promise(r => setTimeout(r, 800));
+      }
+    }
+    return null;
+  }
+
+  // Shows a message with a button and resolves when the person taps it.
+  function pauseWithRetry(message, buttonLabel) {
+    return new Promise((resolve) => {
+      statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:14px 16px; border-radius:8px; text-align:center;">
+        <div style="margin-bottom:10px;">${message}</div>
+        <button type="button" id="ladderRetryBtn" class="rec-btn">${buttonLabel}</button></div>`;
+      if (ladderRun) ladderRun.pauseResolve = resolve;
+      document.getElementById('ladderRetryBtn').addEventListener('click', () => resolve(), { once: true });
+    });
+  }
+
+  // ── Record + play one ladder rung ──
+  async function runRung(ctx, stream, rootHz, rungIndex) {
+    const run = ladderRun;   // so late timers can tell the test was cancelled
+    const rung = RUNG_PATTERNS[rungIndex];
+    const noteHz = rung.semitones.map(s => rootHz * Math.pow(2, s / 12));
+
+    statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">
+      <div style="font-size:0.75rem; color:var(--muted); margin-bottom:4px;">${vaT('roundOf', { n: rungIndex + 1, total: RUNG_PATTERNS.length })}</div>
+      ${vaT('listenThenSing')}</div>`;
+    await new Promise(r => setTimeout(r, 1500));
+
+    // Resume AudioContext if browser suspended it between rounds
+    if (ctx.state === 'suspended') await ctx.resume();
+
+    const mimeType = pickMimeType();
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+    const chunks = [];
+    recorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+    let resolveStopped;
+    const stopped = new Promise((resolve) => { resolveStopped = resolve; recorder.onstop = resolve; });
+
+    if (run) run.recorder = recorder;
+
+    let t = ctx.currentTime + LEAD_IN_SEC;
+    let statusCursorSec = LEAD_IN_SEC;
+
+    // Play connected melody (portamento between notes)
+    setTimeout(() => {
+      if (run && run.aborted) return;
+      statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">
+        <div style="font-size:0.75rem; color:var(--muted); margin-bottom:4px;">${vaT('roundOf', { n: rungIndex + 1, total: RUNG_PATTERNS.length })}</div>
+        ${vaT('listen')}</div>`;
+    }, statusCursorSec * 1000);
+
+    playGuideMelody(ctx, rung, noteHz, t);
+    t += noteHz.length * rung.note_sec;
+    statusCursorSec += noteHz.length * rung.note_sec;
+
+    // Pre-sing pause
+    t += PRE_SING_PAUSE_SEC;
+    statusCursorSec += PRE_SING_PAUSE_SEC;
+
+    // Start recording just before the go-beep: the piano part is not needed for scoring
+    setTimeout(() => {
+      if (run && run.aborted) return;
+      if (recorder.state === 'inactive') recorder.start();
+    }, Math.max(0, (statusCursorSec - REC_PRE_BEEP_SEC) * 1000));
+
+    // Go beep
+    scheduleTone(ctx, BEEP_HZ, BEEP_SEC, t);
+    t += BEEP_SEC;
+    statusCursorSec += BEEP_SEC;
+
+    // Show sing prompt when sing window starts
+    const singAtSec = statusCursorSec;
+    setTimeout(() => {
+      if (run && run.aborted) return;
+      statusEl.innerHTML = `<div style="background:#22c55e; color:white; font-size:1.1rem; font-weight:700; padding:12px 16px; border-radius:8px; text-align:center; letter-spacing:0.05em;">
+        <div style="font-size:0.75rem; opacity:0.85; margin-bottom:2px; font-weight:500; letter-spacing:0;">${vaT('roundOf', { n: rungIndex + 1, total: RUNG_PATTERNS.length })}</div>
+        ${vaT('singBack')}</div>`;
+    }, singAtSec * 1000);
+
+    t += rung.sing_sec;
+    statusCursorSec += rung.sing_sec;
+
+    // Keep listening after the sing window: people often finish their last note late
+    setTimeout(() => {
+      if (recorder.state === 'recording') recorder.stop();
+      else resolveStopped();   // never started (test cancelled): don't hang
+    }, statusCursorSec * 1000 + REC_TAIL_SEC * 1000);
+    await stopped;
+    return new Blob(chunks, { type: mimeType || 'audio/webm' });
+  }
+
+  const LADDER_ABORT = { ladderAborted: true };
+
+  async function runLadderTestInner(run) {
+    stopExample();
+    startBtn.disabled = true;
+    resultEl.style.display = 'none';
+
+    // Reset ladder state (keep rootHz if already detected — retake skips speech step)
+    const savedRootHz = ladderState.rootHz;
+    ladderState.currentRung = 0;
+    ladderState.twoStarCount = 0;
+    ladderState.rungResults = [];
+    ladderState.exited = false;
+
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    run.ctx = ctx;
+
+    statusEl.textContent = vaT('micAsk');
+    let stream;
+    try {
+      stream = await getMicStream();
+      if (run.aborted) throw LADDER_ABORT;
+    } catch (err) {
+      if (err === LADDER_ABORT || run.aborted) throw LADDER_ABORT;
+      statusEl.textContent = MIC_FAIL_TEXT;
+      showInAppNotice();
+      startBtn.disabled = false;
+      return;
+    }
+    if (ctx.state === 'suspended') await ctx.resume();
+    if (run.aborted) throw LADDER_ABORT;
+
+    // ── Speech check: detect user's range (skip on retake) ──
+    let rootHz;
+    if (savedRootHz) {
+      rootHz = savedRootHz;
+      statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">${vaT('rangeBefore')}</div>`;
+      await new Promise(r => setTimeout(r, 1000));
+      if (run.aborted) throw LADDER_ABORT;
+    } else {
+      statusEl.innerHTML = `
+        <div style="background: rgba(255,85,0,0.12); border: 1px solid #FF5500; border-radius: 8px; padding: 14px 16px; margin-top: 8px; text-align: left;">
+          <div style="font-size: 0.95rem; color: var(--text); margin-bottom: 8px;">${vaT('readAloud')}</div>
+          <div style="font-size: 1.05rem; font-style: italic; color: var(--text); font-weight: 600; margin-bottom: 10px;">"${vaT('sentence')}"</div>
+          <div id="speechCountdown" style="font-size: 0.85rem; color: var(--muted);">${vaT('recStarts')}</div>
+        </div>`;
+
+      for (let i = 3; i >= 1; i--) {
+        const el = document.getElementById('speechCountNum');
+        if (el) el.textContent = i;
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        if (run.aborted) throw LADDER_ABORT;
+      }
+
+      const countdownBox = statusEl.querySelector('div');
+      if (countdownBox) countdownBox.style.borderColor = '#22c55e';
+      const countdownLabel = document.getElementById('speechCountdown');
+      if (countdownLabel) countdownLabel.innerHTML = '<strong style="color:#22c55e;">' + vaT('recNow') + '</strong>';
+
+      let speechBlob = await recordFixedClip(stream, SPEECH_CHECK_SEC);
+      if (run.aborted) throw LADDER_ABORT;
+      statusEl.textContent = vaT('findingNote');
+      let detection = await detectRootHz(speechBlob);
+      if (run.aborted) throw LADDER_ABORT;
+
+      if (!detection.detected) {
+        statusEl.innerHTML = `
+          <div style="background: rgba(255,85,0,0.12); border: 1px solid #FF5500; border-radius: 8px; padding: 14px 16px; margin-top: 8px; text-align: left;">
+            <div style="font-size: 0.95rem; color: var(--text); margin-bottom: 8px;">${vaT('noPitch')}</div>
+            <div style="font-size: 1.05rem; font-style: italic; color: var(--text); font-weight: 600; margin-bottom: 10px;">"${vaT('sentence')}"</div>
+            <div id="speechCountdown" style="font-size: 0.85rem; color: var(--muted);">${vaT('recStarts')}</div>
+          </div>`;
+
+        for (let i = 3; i >= 1; i--) {
+          const el = document.getElementById('speechCountNum');
+          if (el) el.textContent = i;
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          if (run.aborted) throw LADDER_ABORT;
+        }
+
+        const retryBox = statusEl.querySelector('div');
+        if (retryBox) retryBox.style.borderColor = '#22c55e';
+        const retryLabel = document.getElementById('speechCountdown');
+        if (retryLabel) retryLabel.innerHTML = '<strong style="color:#22c55e;">' + vaT('recNow') + '</strong>';
+
+        try { stream = await getMicStream(); } catch (_) {}   // the first try may have failed because the mic died
+        speechBlob = await recordFixedClip(stream, SPEECH_CHECK_SEC);
+        if (run.aborted) throw LADDER_ABORT;
+        statusEl.textContent = vaT('findingNote');
+        detection = await detectRootHz(speechBlob);
+        if (run.aborted) throw LADDER_ABORT;
+
+        if (!detection.detected) {
+          statusEl.innerHTML = `<div style="background:rgba(220,38,38,0.12); border:1px solid #dc2626; color:var(--text); font-size:0.95rem; padding:14px 16px; border-radius:8px;">
+            ${vaT('noNote')}
+          </div>`;
+          startBtn.textContent = vaT('tryAgainMic');
+          startBtn.disabled = false;
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+      }
+
+      rootHz = detection.rootHz;
+      recordings.speech_clip = speechBlob;   // attached to the coach email, labeled "speaking voice"
+    }
+
+    ladderState.rootHz = rootHz;
+    recordings.pitch_root_hz = rootHz;
+    await preloadGuideClips(ctx, rootHz);
+
+    statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">${vaT('rangeFound')}</div>`;
+    await new Promise(r => setTimeout(r, 1000));
+    if (run.aborted) throw LADDER_ABORT;
+
+    // ── Ladder: run rungs until exit condition ──
+    const pitchBlobs = [];  // one accepted take per round, for the coach email
+    for (let i = 0; i < RUNG_PATTERNS.length; i++) {
+      ladderState.currentRung = i;
+
+      // Run the round until we get a real, scoreable attempt. A silent round
+      // ("we didn't hear you") and a failed check (network/server) are NOT
+      // scores: they never count toward stars or ending the test, the round
+      // is simply repeated.
+      let blob, result;
+      let silentTries = 0;
+      let timingTries = 0;   // one timing retry per round, then we score what we heard
+      while (true) {
+        blob = await runRung(ctx, stream, rootHz, i);
+        if (run.aborted) throw LADDER_ABORT;
+
+        statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">${vaT('checkingShort')}</div>`;
+
+        result = await checkRung(blob, i + 1, rootHz);
+        if (run.aborted) throw LADDER_ABORT;
+        if (!result) {
+          await pauseWithRetry(vaT('connProblem'), vaT('retryRound'));
+          if (run.aborted) throw LADDER_ABORT;
+          continue;
+        }
+        if (result.silent) {
+          silentTries++;
+          const hint = silentTries >= 2 ? ' ' + vaT('silentHint') : '';
+          await pauseWithRetry(`${vaT('silent')}${hint}`, vaT('retryRound'));
+          if (run.aborted) throw LADDER_ABORT;
+          continue;
+        }
+        if (result.timing_issue && timingTries < 1) {
+          timingTries++;
+          const timingMsg = result.timing_issue === 'early' ? vaT('timingEarly') : vaT('timingCut');
+          await pauseWithRetry(timingMsg, vaT('retryRound'));
+          if (run.aborted) throw LADDER_ABORT;
+          continue;
+        }
+        break;
+      }
+      pitchBlobs.push(blob);
+      recordings.pitch_rounds = pitchBlobs.slice();
+      const stars = result.stars;
+
+      ladderState.rungResults.push({
+        rung: i + 1,
+        rung_name: RUNG_PATTERNS[i].name,
+        stars,
+        notes_hit:              result.notes_hit              || 0,
+        notes_total:            result.notes_total            || 0,
+        hit_ratio:              result.hit_ratio              || 0,
+        mean_error_cents:       result.mean_error_cents       || 0,
+        ascending_mean_cents:   result.ascending_mean_cents   || 0,
+        descending_mean_cents:  result.descending_mean_cents  || 0,
+        octave_errors:          result.octave_errors          || 0,
+        // Evidence for the per-round graphs, on screen and in the PDF
+        notes:               result.notes                  || [],
+        contour:                result.contour                || [],
+        sing_sec:               result.sing_sec               || RUNG_PATTERNS[i].sing_sec,
+      });
+
+      if (stars === 2) ladderState.twoStarCount++;
+
+      const exitReason = stars <= 1 ? 'exit-low' : (ladderState.twoStarCount >= 3 ? 'exit-twos' : null);
+
+      if (exitReason) {
+        ladderState.exited = true;
+        statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">${vaT('allDone')}</div>`;
+        await new Promise(r => setTimeout(r, 1500));
+        if (run.aborted) throw LADDER_ABORT;
+        break;
+      }
+
+      // Brief neutral transition
+      statusEl.innerHTML = `<div style="background:rgba(255,85,0,0.12); border:1px solid #FF5500; color:var(--text); font-size:0.95rem; font-weight:600; padding:12px 16px; border-radius:8px; text-align:center;">${vaT('gotIt')}</div>`;
+      await new Promise(r => setTimeout(r, 900));
+      if (run.aborted) throw LADDER_ABORT;
+    }
+
+    // Save ladder results for submit
+    recordings.pitch_ladder_results = JSON.stringify(ladderState.rungResults);
+
+    // Concatenate all rung audio blobs → single file for coach email
+    if (pitchBlobs.length > 0) {
+      const mimeType = pitchBlobs[0].type || 'audio/webm';
+      recordings.pitch_test_audio = new Blob(pitchBlobs, { type: mimeType });
+    }
+
+    resultEl.style.display = 'block';
+    resultEl.innerHTML = `<div style="font-size:0.9rem; color:var(--muted); margin-top:6px;">${vaT(ladderState.rungResults.length === 1 ? 'roundsOne' : 'roundsMany', { n: ladderState.rungResults.length })}</div>`;
+
+    statusEl.textContent = '';
+    startBtn.textContent = vaT('retakePitch');
+    startBtn.disabled = false;
+    updateSubmitState();
+    unlockStep('stepSong');
+  }
+
+
+  // Wrapper: registers the pitch test as the active recording, so starting any
+  // other recording aborts it cleanly (and it can simply be started again).
+  async function runLadderTest() {
+    const prev = {
+      results: ladderState.rungResults.slice(), twoStarCount: ladderState.twoStarCount,
+      exited: ladderState.exited, currentRung: ladderState.currentRung,
+    };
+    const hadResult = !!recordings.pitch_ladder_results;
+    const run = { aborted: false, recorder: null, ctx: null, pauseResolve: null };
+    ladderRun = run;
+    const cap = beginCapture(() => {
+      run.aborted = true;
+      try { if (run.recorder && run.recorder.state === 'recording') run.recorder.stop(); } catch (_) {}
+      try { if (run.ctx) run.ctx.close(); } catch (_) {}
+      if (run.pauseResolve) run.pauseResolve();
+    });
+    try {
+      await runLadderTestInner(run);
+    } catch (err) {
+      if (!run.aborted) throw err;   // real error, not a cancel
+    } finally {
+      endCapture(cap);
+      if (ladderRun === run) ladderRun = null;
+      if (run.aborted) {
+        // Back to how the step looked before: keep any earlier finished test
+        ladderState.rungResults = prev.results;
+        ladderState.twoStarCount = prev.twoStarCount;
+        ladderState.exited = prev.exited;
+        ladderState.currentRung = prev.currentRung;
+        statusEl.textContent = '';
+        resultEl.style.display = hadResult ? 'block' : 'none';
+        startBtn.textContent = hadResult ? vaT('retakePitch') : vaT('pitchStart');
+        startBtn.disabled = false;
+      }
+    }
+  }
+
+  if (startBtn) startBtn.addEventListener('click', runLadderTest);
+
+  // ── Final submit, direct multipart POST, no Tally involved ──
+  const diagForm = document.getElementById('vocalAnalysisForm');
+  if (diagForm) {
+    diagForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('submitBtn');
+      const submitStatus = document.getElementById('submitStatus');
+      submitBtn.disabled = true;
+      submitStatus.textContent = vaT('submitting');
+
+      fieldSnapshot = snapshotFields();
+      const formData = new FormData();
+      formData.append('name', document.getElementById('nameField').value.trim());
+      formData.append('email', document.getElementById('emailField').value.trim());
+      formData.append('song', document.getElementById('songField').value.trim());
+      formData.append('self_report', document.getElementById('selfReportField').value.trim());
+      formData.append('vocal_difficulty', document.getElementById('vocalDifficultyField').value.trim());
+      // Map single dropdown to vtd_scores (spread the selected level across
+      // representative symptoms so the server receives the expected format)
+      const throatLevel = +document.getElementById('throatFeelSelect').value;
+      if (throatLevel > 0) {
+        const vtdScores = {
+          tightness:        throatLevel,
+          dryness:          throatLevel,
+          burning:          Math.max(0, throatLevel - 2),
+          soreness:         Math.max(0, throatLevel - 1),
+          itchiness:        Math.max(0, throatLevel - 2),
+          sensitive_throat: Math.max(0, throatLevel - 1),
+          irritation:       throatLevel,
+          globus:           Math.max(0, throatLevel - 2),
+        };
+        formData.append('vtd_scores', JSON.stringify(vtdScores));
+      }
+      formData.append('session_id', SESSION_ID);
+      formData.append('lang', VA_LANG);   // the result text, the PDF and the email come back in the page's language
+      formData.append('is_client', getIsClient());
+      if (clipIds.glide)        formData.append('clip_id_glide', clipIds.glide);
+      if (clipIds.sustained_ah) formData.append('clip_id_sustained_ah', clipIds.sustained_ah);
+      if (recordings.glide)        formData.append('glide', recordings.glide, 'glide.webm');
+      if (recordings.sustained_ah) formData.append('sustained_ah', recordings.sustained_ah, 'sustained_ah.webm');
+      if (recordings.song_clip) {
+        const songName = recordings.song_clip instanceof File ? recordings.song_clip.name : 'song_clip.webm';
+        formData.append('song_clip', recordings.song_clip, songName);
+      }
+      if (recordings.pitch_root_hz)       formData.append('pitch_root_hz', String(recordings.pitch_root_hz));
+      if (recordings.pitch_ladder_results) formData.append('pitch_ladder_results', recordings.pitch_ladder_results);
+      if (recordings.pitch_test_audio)    formData.append('pitch_test_audio', recordings.pitch_test_audio, 'pitch_test.webm');
+      if (recordings.speech_clip)         formData.append('speech_clip', recordings.speech_clip, 'speech_clip.webm');
+      // One file per round: WebM takes glued into one blob only play the first round
+      (recordings.pitch_rounds || []).forEach((b, i) => formData.append(`pitch_round_${i + 1}`, b, `pitch_round_${i + 1}.webm`));
+
+      try {
+        const resp = await fetch(SUBMIT_URL, { method: 'POST', body: formData });
+        if (!resp.ok) {
+          let message = null;
+          try { message = (await resp.json()).message; } catch (_) {}
+          throw new Error(message || vaT('serverResponded', { n: resp.status }));
+        }
+        const respData = await resp.json();
+        const runId = respData.run_id;
+
+        if (micStream) micStream.getTracks().forEach((track) => track.stop());
+        if (typeof fbq === 'function') fbq('track', 'Lead');
+
+        const formSection = document.getElementById('form');
+        const submittedEmail = document.getElementById('emailField').value.trim();
+        const rungReached = ladderState.rungResults.reduce((max, r) => r.stars >= 2 ? Math.max(max, r.rung) : max, 0);
+        const tier = computeTierFromRung(rungReached);
+        // Placement rung = the highest rung landed with 3 stars: the Gym starts a first-time singer by it (Nando 2026-11-27). rungReached keeps its meaning.
+        const placementRung = ladderState.rungResults.reduce((max, r) => r.stars >= 3 ? Math.max(max, r.rung) : max, 0);
+        const exerciseUrl = { tier, rungReached, placementRung, rootHz: ladderState.rootHz };
+
+        // Waiting screen: pitch result first (already scored in the browser),
+        // then a status line with a live timer, then rotating facts.
+        formSection.innerHTML = `
+          <div id="pitchSummary"></div>
+          <div id="analysisWaiting" style="padding: 10px 0; text-align: center;">
+            <h2 style="margin-bottom: 12px;">${vaT('analyzing')}</h2>
+            <div id="analysisDots" style="display:flex; justify-content:center; gap:8px; margin-bottom: 14px;">
+              <span class="dot" style="width:10px;height:10px;border-radius:50%;background:#FF5500;opacity:1;display:inline-block;"></span>
+              <span class="dot" style="width:10px;height:10px;border-radius:50%;background:#FF5500;opacity:0.4;display:inline-block;"></span>
+              <span class="dot" style="width:10px;height:10px;border-radius:50%;background:#FF5500;opacity:0.4;display:inline-block;"></span>
+            </div>
+            <p id="analysisStatusLine" style="color: #9CA3AF; font-size: 0.98rem; margin: 0 0 6px;">${WAIT_STATUS_TEXT}</p>
+            <p style="font-size:1.05rem; font-weight:700; color:#FF5500; margin: 0 0 22px; font-variant-numeric: tabular-nums;">
+              <span id="analysisTimer">0:00</span>
+            </p>
+            <div id="factCard" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:16px 18px; margin: 0 auto 22px; max-width:480px; text-align:left; transition: opacity 0.5s ease;">
+              <div style="font-size:0.72rem; font-weight:700; letter-spacing:0.1em; color:#FF5500; text-transform:uppercase; margin-bottom:6px;">${vaT('didYouKnow')}</div>
+              <div id="factText" style="font-size:0.95rem; line-height:1.6; color:#D1D5DB;"></div>
+            </div>
+            <p style="font-size: 0.82rem; color: #6B7280;">
+              ${vaT('reportLands')} <strong style="color:#9CA3AF;">${submittedEmail}</strong>
+            </p>
+          </div>
+          <div id="analysisResults" style="display:none;"></div>
+        `;
+
+        renderPitchSummary(document.getElementById('pitchSummary'));
+
+        // Animate the dots
+        let dotFrame = 0;
+        const dots = formSection.querySelectorAll('.dot');
+        const dotTimer = setInterval(() => {
+          dotFrame = (dotFrame + 1) % dots.length;
+          dots.forEach((d, i) => d.style.opacity = i === dotFrame ? '1' : '0.4');
+        }, 400);
+
+        // Live elapsed timer + rotating facts
+        const waitStart = Date.now();
+        let longWaitShown = false;
+        const timerEl = document.getElementById('analysisTimer');
+        const clockTimer = setInterval(() => {
+          const sec = Math.floor((Date.now() - waitStart) / 1000);
+          if (timerEl) timerEl.textContent = Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+          if (!rotating && sec >= WAIT_ROTATE_AFTER_SEC) {
+            rotating = true;
+            stopFacts = startFactRotation(document.getElementById('factCard'), document.getElementById('factText'));
+          }
+          if (!longWaitShown && sec >= WAIT_LONG_AFTER_SEC) {
+            longWaitShown = true;
+            const line = document.getElementById('analysisStatusLine');
+            if (line) line.textContent = vaT('longWait');
+          }
+        }, 1000);
+        // Normally the wait is only seconds: one fact is plenty. If it drags
+        // on, start rotating them.
+        let stopFacts = startFactRotation(document.getElementById('factCard'), document.getElementById('factText'), { single: true });
+        let rotating = false;
+        const stopWaitingUi = () => {
+          clearInterval(pollTimer); clearInterval(dotTimer); clearInterval(clockTimer); stopFacts();
+        };
+
+        // Poll /status/<run_id>
+        const STATUS_URL = `${API_BASE}/status/${runId}`;
+        const pollTimer = setInterval(async () => {
+          try {
+            const sr = await fetch(STATUS_URL);
+            if (!sr.ok) return;
+            const data = await sr.json();
+
+            if (data.status === 'done') {
+              stopWaitingUi();
+              showAnalysisResults(data, submittedEmail, exerciseUrl, formSection);
+            } else if (data.status === 'needs_retake') {
+              // The server could not measure something reliably: no pattern is shown
+              stopWaitingUi();
+              const waiting = document.getElementById('analysisWaiting');
+              if (waiting) {
+                waiting.innerHTML = `
+                  <h2 style="margin-bottom:12px;">${vaT('redoTitle')}</h2>
+                  <p style="color:#D1D5DB;font-size:0.98rem;margin-bottom:18px;">${data.message || vaT('retakeDefault')}</p>
+                  <button type="button" id="retakeStepBtn" style="background:#FF5500;color:white;border:none;padding:11px 28px;border-radius:6px;font-weight:700;font-size:0.95rem;cursor:pointer;font-family:inherit;">${vaT('tryAgain')}</button>
+                  <div style="font-size:0.78rem;color:#6B7280;margin-top:8px;">${vaT('detailsStay')}</div>`;
+                document.getElementById('retakeStepBtn').addEventListener('click', tryAgain);
+              }
+            } else if (data.status === 'error') {
+              stopWaitingUi();
+              const waiting = document.getElementById('analysisWaiting');
+              if (waiting) waiting.innerHTML = `
+                <h2 style="margin-bottom:12px;">${vaT('wentWrong')}</h2>
+                <p style="color:#9CA3AF;">${data.message || vaT('tryOrEmail')}</p>
+              `;
+            }
+          } catch (_) { /* network blip, keep polling */ }
+        }, 2000);
+
+        // Fallback: if still processing after 8 min, show email message
+        setTimeout(() => {
+          stopWaitingUi();
+          const waiting = document.getElementById('analysisWaiting');
+          if (waiting && waiting.style.display !== 'none') {
+            waiting.innerHTML = `
+              <h2 style="margin-bottom:12px;">${vaT('stillProcessing')}</h2>
+              <p style="color:#9CA3AF;font-size:0.98rem;margin-bottom:16px;">
+                ${vaT('stillBody', { email: submittedEmail })}
+              </p>
+              <p style="font-size:0.82rem;color:#6B7280;">
+                ${vaT('questions')} <a href="mailto:nando@nandovocalcoach.com" style="color:#FF5500;">nando@nandovocalcoach.com</a>
+              </p>
+            `;
+          }
+        }, 8 * 60 * 1000);
+
+      } catch (err) {
+        submitStatus.textContent = err.message && err.message !== 'Failed to fetch'
+          ? err.message
+          : vaT('submitFail');
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+
+  // ── Waiting screen: pitch result, facts, timer ────────────────────────────
+  const WAIT_STATUS_TEXT = vaT('waitStatus');
+  const WAIT_ROTATE_AFTER_SEC = 30;   // before this, a single fact; after, rotate
+  const WAIT_LONG_AFTER_SEC = 4 * 60;
+  const FACT_INTERVAL_MS = 8000;
+
+  // Edit freely: one fact per line. Shown in random order, no repeats until all are seen.
+  const DID_YOU_KNOW = vaT('facts');   // the 14 facts of the waiting screen: an array in the translations
+
+  // Rotates facts with a fade, shuffled, no repeats until the deck is used up.
+  // Returns a stop function. Shows only one fact if WAIT is expected to be short.
+  function startFactRotation(cardEl, textEl, { single = false } = {}) {
+    if (!cardEl || !textEl) return () => {};
+    let deck = [];
+    let last = -1;
+    function nextFact() {
+      if (deck.length === 0) {
+        deck = DID_YOU_KNOW.map((_, i) => i);
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        // don't repeat the previous fact across the deck boundary
+        if (deck.length > 1 && deck[deck.length - 1] === last) {
+          [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+        }
+      }
+      last = deck.pop();
+      return DID_YOU_KNOW[last];
+    }
+    textEl.textContent = nextFact();
+    if (single) return () => {};
+    const iv = setInterval(() => {
+      cardEl.style.opacity = '0';
+      setTimeout(() => { textEl.textContent = nextFact(); cardEl.style.opacity = '1'; }, 520);
+    }, FACT_INTERVAL_MS);
+    return () => clearInterval(iv);
+  }
+
+  // ── Pitch matching result messages (approved copy) ──
+  const PITCH_MESSAGES = {
+    perfect: vaT('pitchMsg_perfect'),
+    top: vaT('pitchMsg_top'),
+    mid: vaT('pitchMsg_mid'),
+    low: vaT('pitchMsg_low'),
+    start: vaT('pitchMsg_start'),
+  };
+
+  function pitchMessageKey(results) {
+    const reached = results.reduce((max, r) => r.stars >= 2 ? Math.max(max, r.rung) : max, 0);
+    const perfect = results.length === RUNG_PATTERNS.length && results.every(r => r.stars === 3);
+    if (perfect) return 'perfect';
+    if (reached >= 7) return 'top';
+    if (reached >= 5) return 'mid';
+    if (reached >= 3) return 'low';
+    return 'start';
+  }
+
+  // Ladder graphic: 7 rungs, climbed ones filled. No numbers, stars or percentages.
+  function ladderSvg(reached) {
+    const n = RUNG_PATTERNS.length;
+    const W = 96, H = 190, top = 10, gap = (H - top - 12) / (n - 1);
+    let rungs = '';
+    for (let k = 1; k <= n; k++) {
+      const y = H - 12 - (k - 1) * gap;
+      const on = k <= reached;
+      rungs += `<rect x="16" y="${(y - 6).toFixed(1)}" width="64" height="12" rx="6" fill="${on ? '#FF5500' : 'rgba(255,255,255,0.12)'}" stroke="${on ? '#FF5500' : 'rgba(255,255,255,0.25)'}" stroke-width="1"/>`;
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" width="96" height="190" role="img" aria-label="${vaT('ladderAria', { reached, n })}" style="flex-shrink:0;">
+      <rect x="10" y="2" width="5" height="${H - 4}" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+      <rect x="81" y="2" width="5" height="${H - 4}" rx="2.5" fill="rgba(255,255,255,0.3)"/>
+      ${rungs}
+    </svg>`;
+  }
+
+  // Small graph for one round: target notes as horizontal bars, the singer's voice as a line.
+  function roundGraphSvg(r) {
+    const W = 300, H = 150, padX = 6, padY = 8;
+    const notes = r.notes || [];
+    const contour = r.contour || [];
+    if (!notes.length) return '';
+    const sing = r.sing_sec || 6;
+    const toSt = (hz) => 12 * Math.log2(hz / 220);
+    let lo = Math.min(...notes.map(n => toSt(n.target_hz)));
+    let hi = Math.max(...notes.map(n => toSt(n.target_hz)));
+    contour.forEach(c => { if (c.hz) { const st = toSt(c.hz); lo = Math.min(lo, st); hi = Math.max(hi, st); } });
+    lo -= 1.5; hi += 1.5;
+    const x = (t) => padX + Math.max(0, Math.min(1, t / sing)) * (W - 2 * padX);
+    const y = (st) => H - padY - ((st - lo) / (hi - lo)) * (H - 2 * padY);
+    const seg = sing / notes.length;
+    const bars = notes.map((n, i) => {
+      const t0 = n.t_start != null ? n.t_start : i * seg;
+      const t1 = n.t_end   != null ? n.t_end   : (i + 1) * seg;
+      const col = n.hit ? '#22c55e' : '#f59e0b';
+      return `<rect x="${x(t0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 4).toFixed(1)}" width="${Math.max(3, x(t1) - x(t0) - 1).toFixed(1)}" height="8" rx="3" fill="${col}" fill-opacity="0.55"/>`;
+    }).join('');
+    let d = '', pen = false;
+    contour.forEach(c => {
+      if (!c.hz) { pen = false; return; }
+      d += `${pen ? 'L' : 'M'}${x(c.t).toFixed(1)} ${y(toSt(c.hz)).toFixed(1)} `;
+      pen = true;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${vaT('roundAria', { n: r.rung })}" style="display:block; background:rgba(255,255,255,0.04); border-radius:8px;">
+      ${bars}
+      <path d="${d}" fill="none" stroke="#FF5500" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function launchConfetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const cv = document.createElement('canvas');
+    cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2000;';
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
+    document.body.appendChild(cv);
+    const g = cv.getContext('2d');
+    const colors = ['#FF5500', '#22c55e', '#fbbf24', '#60a5fa', '#f472b6', '#ffffff'];
+    const bits = Array.from({ length: 140 }, () => ({
+      x: Math.random() * cv.width, y: -Math.random() * cv.height * 0.5,
+      w: (6 + Math.random() * 6) * dpr, h: (8 + Math.random() * 8) * dpr,
+      vx: (Math.random() - 0.5) * 2 * dpr, vy: (2 + Math.random() * 4) * dpr,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
+      c: colors[Math.floor(Math.random() * colors.length)],
+    }));
+    const t0 = performance.now();
+    (function frame(now) {
+      const age = now - t0;
+      g.clearRect(0, 0, cv.width, cv.height);
+      bits.forEach(b => {
+        b.x += b.vx; b.y += b.vy; b.rot += b.vr;
+        g.save(); g.translate(b.x, b.y); g.rotate(b.rot);
+        g.globalAlpha = Math.max(0, Math.min(1, (3800 - age) / 800));
+        g.fillStyle = b.c; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore();
+      });
+      if (age < 3800) requestAnimationFrame(frame); else cv.remove();
+    })(t0);
+  }
+
+  function renderPitchSummary(container) {
+    if (!container) return;
+    const results = ladderState.rungResults;
+    if (!results.length) return;
+    const reached = results.reduce((max, r) => r.stars >= 2 ? Math.max(max, r.rung) : max, 0);
+    const key = pitchMessageKey(results);
+    const rounds = results.map(r => `
+      <div style="margin-bottom:14px;">
+        <div style="font-size:0.8rem; color:#9CA3AF; margin-bottom:5px;">${vaT('roundN', { n: r.rung, name: rungName(r) })}</div>
+        ${roundGraphSvg(r)}
+      </div>`).join('');
+    container.innerHTML = `
+      <div style="text-align:left; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:20px; margin-bottom:24px;">
+        <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#FF5500;text-transform:uppercase;margin-bottom:12px;">${vaT('yourPitch')}</div>
+        <div style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
+          ${ladderSvg(reached)}
+          <p style="flex:1; min-width:220px; margin:0; color:#E5E7EB; font-size:1rem; line-height:1.65;">${PITCH_MESSAGES[key]}</p>
+        </div>
+        <button type="button" id="seeRoundsBtn" aria-expanded="true"
+                style="margin-top:14px; background:none; border:none; padding:0; color:#FF5500; font-weight:700; font-size:0.88rem; cursor:pointer; font-family:inherit;">${vaT('hideRounds')}</button>
+        <div id="roundsDetail" style="margin-top:14px;">
+          <p style="font-size:0.78rem; color:#9CA3AF; margin:0 0 12px;">${vaT('barsCaption')}</p>
+          ${rounds}
+        </div>
+      </div>`;
+    const btn = document.getElementById('seeRoundsBtn');
+    const detail = document.getElementById('roundsDetail');
+    btn.addEventListener('click', () => {
+      const open = detail.style.display === 'none';
+      detail.style.display = open ? 'block' : 'none';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? vaT('hideRounds') : vaT('seeRounds');
+    });
+    if (key === 'perfect') launchConfetti();
+  }
+
+  // ── Try again: keep what was typed, redo the recordings ──
+  const SAVED_FIELDS_KEY = 'va_saved_fields';
+  const savedFieldsSelector = 'input[type="text"][id], input[type="email"][id], textarea[id], select[id]';
+  let fieldSnapshot = {};
+  function snapshotFields() {
+    const out = {};
+    document.querySelectorAll(savedFieldsSelector).forEach((el) => { out[el.id] = el.value; });
+    out.__is_client = getIsClient();
+    return out;
+  }
+  function restoreSavedFields() {
+    try {
+      const raw = sessionStorage.getItem(SAVED_FIELDS_KEY);
+      if (!raw) return;
+      sessionStorage.removeItem(SAVED_FIELDS_KEY);
+      const saved = JSON.parse(raw);
+      if (saved.__is_client === 'yes') document.getElementById('isClientYes').checked = true;
+      if (saved.__is_client === 'no') document.getElementById('isClientNo').checked = true;
+      applyClientMode();
+      Object.entries(saved).forEach(([id, value]) => {
+        if (id === '__is_client') return;
+        const el = document.getElementById(id);
+        if (el && typeof value === 'string') el.value = value;
+      });
+    } catch (_) { /* storage blocked or bad data: just start with an empty form */ }
+  }
+  restoreSavedFields();
+
+  function tryAgain() {
+    try { sessionStorage.setItem(SAVED_FIELDS_KEY, JSON.stringify(fieldSnapshot)); } catch (_) {}
+    location.reload();
+  }
+
+  // Server colors are made for white paper (PDF); lighten them for the dark results panel.
+  const PROFILE_COLORS_ON_DARK = { '#166534': '#4ade80', '#92400E': '#fbbf24', '#991B1B': '#f87171', '#6B7280': '#9CA3AF' };
+
+  function showAnalysisResults(data, submittedEmail, exerciseUrl, formSection) {
+    const waiting = document.getElementById('analysisWaiting');
+    if (waiting) waiting.style.display = 'none';
+
+    const tierLabel = data.ear_level ? vaT('earLevel', { name: data.ear_level }) : '';
+
+    // Voice profile grid
+    let profileHtml = '';
+    if (data.profile) {
+      const entries = Object.entries(data.profile);
+      profileHtml = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;">
+          ${entries.map(([key, val]) => `
+            <div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px;">
+              <div style="font-size:0.78rem;color:#9CA3AF;margin-bottom:4px;">${key}</div>
+              <div style="font-weight:700;font-size:1rem;color:${PROFILE_COLORS_ON_DARK[(val.color || '').toUpperCase()] || val.color};">${val.value}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // Tips list
+    let tipsHtml = '';
+    if (data.tips && data.tips.length) {
+      tipsHtml = `
+        <div style="margin-bottom:24px;">
+          <p style="font-weight:700;color:white;margin-bottom:10px;">${vaT('meansForYou')}</p>
+          <ul style="margin:0;padding-left:18px;color:#D1D5DB;font-size:0.93rem;line-height:1.7;">
+            ${data.tips.slice(0, 3).map(t => `<li>${t}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    // Pitch graph
+    let graphHtml = '';
+    if (data.pitch_graph_b64) {
+      graphHtml = `
+        <div style="margin-bottom:24px;">
+          <p style="font-weight:700;color:white;margin-bottom:10px;">${vaT('yourRange')}</p>
+          <img src="data:image/png;base64,${data.pitch_graph_b64}"
+               style="width:100%;border-radius:8px;display:block;" alt="${vaT('rangeAlt')}" />
+        </div>
+      `;
+    }
+
+    const isClientMode = (data.is_client || fieldSnapshot.__is_client) === 'yes';
+    // Gym link: pattern + level + the person's own starting note (MIDI from the speech root)
+    const GYM_PATTERN_CODES = { tense_voice: 'tv', chest_lock: 'cc', airy_voice: 'av', pitch_drift: 'pd', solid_foundation: 'sf', mixed_pattern: 'mx' };
+    const gymParams = new URLSearchParams({ p: GYM_PATTERN_CODES[data.pattern] || 'sf', tier: exerciseUrl.tier, rung: String(exerciseUrl.rungReached), place: String(exerciseUrl.placementRung) });   // the Gym starts by `place` (the 3-star rung); rung and tier are its fallbacks
+    if (exerciseUrl.rootHz) gymParams.set('root', String(Math.round(69 + 12 * Math.log2(exerciseUrl.rootHz / 440))));
+    if (VA_LANG === 'es') gymParams.set('lang', 'es');   // the Gym starts in Spanish on a fresh device
+    const gymUrl = `https://app.nandovocalcoach.com/exercise?${gymParams}`;
+    const resultsEl = document.getElementById('analysisResults');
+    resultsEl.style.display = 'block';
+
+    // The workout button and the booking link: at the top when the server sent a headline, and always at the bottom
+    const ctaHtml = (margin) => `
+        <div style="text-align:center;margin-bottom:${margin}px;">
+          <a href="${gymUrl}"
+             style="background:#FF5500;color:white;padding:13px 28px;border-radius:6px;font-weight:700;font-size:1rem;text-decoration:none;display:inline-block;">
+            ${vaT('startWorkout')}
+          </a>
+          ${isClientMode ? '' : `
+          <p style="font-size:0.88rem;margin:14px 0 0;">
+            <a href="https://nandovocalcoach.com/#booking" style="color:#9CA3AF;">${vaT('orBook')}</a>
+          </p>`}
+        </div>`;
+
+    // Headline from the pitch rounds (data.title). Old cached results have none: the page then renders as it always did.
+    const escText = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const hasHeadline = !!data.title;
+    const voiceText = data.voice_line ? `${data.voice_line} ${data.voice_note || ''}`.trim() : '';
+    const headerHtml = hasHeadline ? `
+        <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#FF5500;text-transform:uppercase;margin-bottom:6px;">
+          ${vaT('resultKicker')}
+        </div>
+        <h2 style="font-size:1.8rem;margin-bottom:8px;color:white;">${escText(data.title)}</h2>
+        ${data.moment ? `<p style="color:#D1D5DB;font-size:1.05rem;line-height:1.6;margin:0 0 14px;">${escText(data.moment)}</p>` : ''}
+        ${tierLabel ? `<div style="display:inline-block;background:rgba(255,85,0,0.15);border:1px solid rgba(255,85,0,0.3);border-radius:20px;padding:4px 14px;font-size:0.82rem;color:#FF5500;font-weight:700;margin-bottom:20px;">${tierLabel}</div>` : ''}
+        ${ctaHtml(20)}
+        ${data.told_us ? `<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px 14px;margin-bottom:20px;color:#9CA3AF;font-size:0.88rem;line-height:1.6;">${escText(data.told_us)}</div>` : ''}
+        <p style="font-weight:700;color:white;margin:0 0 6px;font-size:0.95rem;">${data.voice_line ? vaT('longNote') : (data.label || data.pattern)}</p>
+        ${data.voice_line ? `<p style="color:#D1D5DB;font-size:0.95rem;line-height:1.7;margin-bottom:24px;">${escText(voiceText)}</p>` : ''}
+    ` : `
+        <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#FF5500;text-transform:uppercase;margin-bottom:6px;">
+          ${vaT('yourVoicePattern')}
+        </div>
+        <h2 style="font-size:1.8rem;margin-bottom:8px;color:white;">${data.label || data.pattern}</h2>
+        ${tierLabel ? `<div style="display:inline-block;background:rgba(255,85,0,0.15);border:1px solid rgba(255,85,0,0.3);border-radius:20px;padding:4px 14px;font-size:0.82rem;color:#FF5500;font-weight:700;margin-bottom:20px;">${tierLabel}</div>` : ''}
+    `;
+    // With the headline, the explanation is not shown twice when it is only the long-note text (no model text came back)
+    const showExplanation = !(hasHeadline && voiceText && (data.explanation || '').trim() === voiceText);
+    resultsEl.innerHTML = `
+      <div style="padding:10px 0;">
+        <div style="font-size:2.2rem;margin-bottom:12px;">🎙</div>
+        ${headerHtml}
+        ${showExplanation ? `<p style="color:#D1D5DB;font-size:0.95rem;line-height:1.7;margin-bottom:24px;">${data.explanation || ''}</p>` : ''}
+
+        ${profileHtml}
+        ${graphHtml}
+        ${tipsHtml}
+
+        <div style="background:rgba(255,85,0,0.1);border:1px solid rgba(255,85,0,0.25);border-radius:8px;padding:20px;margin-bottom:20px;">
+          <p style="color:white;font-weight:700;margin:0 0 8px;font-size:1rem;">${vaT('thanks')}</p>
+          <p style="color:#9CA3AF;font-size:0.88rem;margin:0;">
+            ${vaT('thanksBody')}
+          </p>
+          <p style="color:white;font-size:0.9rem;margin:10px 0 0;">Nando</p>
+        </div>
+
+        ${ctaHtml(24)}
+
+        <div style="margin-bottom:20px;">
+          <button type="button" id="tryAgainBtn"
+                  style="background:none;border:1px solid rgba(255,255,255,0.35);color:white;padding:10px 22px;border-radius:6px;font-weight:700;font-size:0.9rem;cursor:pointer;font-family:inherit;">
+            ${vaT('tryAgain')}
+          </button>
+          <div style="font-size:0.78rem;color:#6B7280;margin-top:6px;">${vaT('detailsStayRedo')}</div>
+        </div>
+
+        <p style="font-size:0.82rem;color:#6B7280;margin-bottom:6px;">
+          ${vaT('pdfSent')} <strong style="color:#9CA3AF;">${submittedEmail}</strong>.
+        </p>
+        <p style="font-size:0.82rem;color:#6B7280;">
+          ${vaT('questions')} <a href="mailto:nando@nandovocalcoach.com" style="color:#FF5500;">nando@nandovocalcoach.com</a>
+        </p>
+      </div>
+    `;
+    document.getElementById('tryAgainBtn')?.addEventListener('click', tryAgain);
+    resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+})();
+</script>
+
+<style>
+  /* WhatsApp FAB */
+  #va-whatsapp-fab {
+    position: fixed; left: 20px; bottom: 20px; z-index: 1100;
+    display: flex; align-items: center; gap: 10px;
+    background: #25D366; color: #fff;
+    border-radius: 50px; padding: 12px 20px 12px 16px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap; text-decoration: none;
+  }
+  #va-whatsapp-fab:hover { transform: scale(1.05); box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
+  #va-whatsapp-fab svg { flex-shrink: 0; width: 24px; height: 24px; }
+  /* Book a Session FAB */
+  #va-book-fab {
+    position: fixed; right: 20px; bottom: 20px; z-index: 1100;
+    background: #FF5500; color: #fff;
+    border-radius: 50px; padding: 12px 20px;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    transition: transform 0.2s, box-shadow 0.2s;
+    white-space: nowrap; text-decoration: none;
+  }
+  #va-book-fab:hover { transform: scale(1.05); box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
+  @media (max-width: 480px) {
+    #va-whatsapp-fab span { display: none; }
+    #va-whatsapp-fab { padding: 14px; border-radius: 50%; }
+    #va-book-fab { font-size: 0.8rem; padding: 10px 14px; }
+  }
+</style>
+
+<a id="va-whatsapp-fab" href="https://wa.me/573008630815" target="_blank" rel="noopener" aria-label="Ask me anything on WhatsApp" data-phrase-attr="aria-label:waAria">
+  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span data-phrase-key="waLabel">Ask me anything</span>
+</a>
+
+<a id="va-book-fab" href="https://nandovocalcoach.com/#booking" target="_blank" rel="noopener" data-phrase-key="bookFab">
+  Book a Session · $40
+</a>
+</body>
+</html>
