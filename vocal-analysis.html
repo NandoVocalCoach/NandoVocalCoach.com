@@ -2670,7 +2670,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const rounds = (ladderState.rungResults || []).slice().sort((a, b) => a.rung - b.rung);
     const roundsBox = rounds.length ? `<div class="rs-box"><b>${esc(vaT('yourRounds'))}</b>
         <div class="rs-rounds">${rounds.map((r) => `<i class="${r.stars === 3 ? '' : 'miss'}">${r.rung}</i>`).join('')}</div></div>` : '';
-    const wroteBox = data.told_us ? `<div class="rs-box"><b>${esc(vaT('whatYouWrote'))}</b><p>${escText(data.told_us)}</p></div>` : '';
+    const wroteBox = data.told_us ? `<div class="rs-box"><b>${esc(vaT('whatYouWrote'))}</b><p>${escText(String(data.told_us).replace(/^(You wrote|Escribiste):\s*/, ''))}</p></div>` : '';
     // One note, or (for the patterns other than solid_foundation) the pattern's name with its explanation
     let noteBox = '';
     if (data.voice_line) {
@@ -2705,10 +2705,6 @@ if (ES_PUBLIC || VA_LANG === 'es') {
             ${head}
             <div class="rs-details">
               ${roundsBox}${wroteBox}${noteBox}
-              <div class="rs-foot">
-                <div class="rs-tiny">${esc(vaT('pdfSent'))} <strong style="color:#9CA3AF;">${escText(submittedEmail)}</strong>.</div>
-                <div class="rs-tiny">${esc(vaT('questions'))} <a href="mailto:nando@nandovocalcoach.com">nando@nandovocalcoach.com</a></div>
-              </div>
             </div>
             <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
             <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
