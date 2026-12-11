@@ -151,6 +151,7 @@
     .rs-one { font-size: clamp(15px, 2.4vh, 19px); font-weight: 600; line-height: 1.35; color: #E5E7EB; }
     .rs-btn { display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 14px; border: 2px solid var(--orange); background: var(--orange); color: #fff;
       font-family: 'Bebas Neue', sans-serif; font-size: 27px; letter-spacing: 0.05em; flex: none; cursor: pointer; text-align: center; padding: 0 12px; }
+    .rs-btn.ghost { background: transparent; color: #D1D5DB; border: 2px solid #4B5563; min-height: 46px; font-size: 22px; }
     .rs-quiet { background: none; border: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-align: center; flex: none; padding: 4px; cursor: pointer; align-self: center; }
     .rs-tiny { font-size: 12px; font-weight: 500; color: #6B7280; text-align: center; flex: none; }
     .rs-s1 { gap: 12px; }
@@ -170,7 +171,7 @@
     .rs-s2 .rs-logo { flex: none; height: clamp(54px, 10.5vh, 92px); display: flex; justify-content: center; }
     .rs-s2 .rs-logo img { height: 100%; width: auto; }
     .rs-s2 .rs-shot { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
-    .rs-s2 .rs-shot div { height: 100%; aspect-ratio: 1080 / 1500; max-width: 100%; border: 2px solid #3a3a3a; border-radius: 18px; overflow: hidden; background: #111; }
+    .rs-s2 .rs-shot div { height: 100%; aspect-ratio: 412 / 915; max-width: 100%; border: 2px solid #3a3a3a; border-radius: 18px; overflow: hidden; background: #111; }
     .rs-s2 .rs-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
     .rs-s2 .rs-one { flex: none; }
     .rs-s2 .rs-one small { display: block; margin-top: 6px; font-size: clamp(12px, 1.8vh, 14px); font-weight: 600; color: var(--muted); }
@@ -442,6 +443,7 @@ const translations = {
       whatYouWrote: "What you wrote",
       fullReport: "The full report is in your email.",
       backAria: "Back to your result",
+      redoTest: "Redo the test",
       gymAlt: "The Voicebuilding Gym",
       detailsStayRedo: "Your details stay filled in. You'll redo the recordings.",
       pdfSent: "A full PDF report was also sent to",
@@ -616,6 +618,7 @@ const translations = {
       whatYouWrote: "Lo que escribiste",
       fullReport: "El informe completo está en tu correo.",
       backAria: "Volver a tu resultado",
+      redoTest: "Repetir la prueba",
       gymAlt: "The Voicebuilding Gym",
       detailsStayRedo: "Tus datos se quedan escritos. Repetirás las grabaciones.",
       pdfSent: "También enviamos un informe completo en PDF a",
@@ -2703,17 +2706,16 @@ if (ES_PUBLIC || VA_LANG === 'es') {
             <div class="rs-details">
               ${roundsBox}${wroteBox}${noteBox}
               <div class="rs-foot">
-                <button type="button" class="rs-quiet" id="tryAgainBtn">${esc(vaT('tryAgain'))}</button>
-                <div class="rs-tiny">${esc(vaT('detailsStayRedo'))}</div>
                 <div class="rs-tiny">${esc(vaT('pdfSent'))} <strong style="color:#9CA3AF;">${escText(submittedEmail)}</strong>.</div>
                 <div class="rs-tiny">${esc(vaT('questions'))} <a href="mailto:nando@nandovocalcoach.com">nando@nandovocalcoach.com</a></div>
               </div>
             </div>
             <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
+            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
             <div class="rs-tiny">${esc(vaT('fullReport'))}</div>
             <button type="button" class="rs-quiet" id="rsDetails" style="margin-top:-6px;">${esc(vaT('hideDetails'))}</button>
           </div>`;
-        document.getElementById('tryAgainBtn').addEventListener('click', tryAgain);
+        document.getElementById('rsRedo').addEventListener('click', tryAgain);
         document.getElementById('rsDetails').addEventListener('click', () => { view = 'result'; draw(); });
         document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
       } else {
@@ -2723,9 +2725,11 @@ if (ES_PUBLIC || VA_LANG === 'es') {
             <div class="rs-coach"><img src="${COACH_URL}star-thumbs.webp" alt=""></div>
             ${head}
             <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
+            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
             <button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('seeDetails'))}</button>
           </div>`;
         document.getElementById('rsDetails').addEventListener('click', () => { view = 'details'; draw(); });
+        document.getElementById('rsRedo').addEventListener('click', tryAgain);
         document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
       }
     }
