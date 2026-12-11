@@ -718,6 +718,18 @@ if (VA_LANG === 'es') {
   document.addEventListener('DOMContentLoaded', vaApplyDom);   // the floating buttons sit below this script
 }
 
+// Where the visitor came from (?src=instagram-bio, or ?utm_source= when src is absent): kept for this browser session so it survives the ES | EN
+// switch and "Redo the test" (both reload), and sent with the form. Same rule as the server (coach_mail.clean_src): lowercase letters, digits,
+// dash, underscore, at most 40 characters, everything else dropped. No visible change on the page.
+const VA_SRC = (function () {
+  const clean = (v) => (typeof v === 'string' ? (v.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40) || null) : null);
+  let fromUrl = null;
+  try { const q = new URLSearchParams(location.search); fromUrl = clean(q.get('src')) || (q.has('src') ? null : clean(q.get('utm_source'))); } catch (_) {}
+  if (fromUrl) { try { sessionStorage.setItem('va_src', fromUrl); } catch (_) {} return fromUrl; }
+  try { return clean(sessionStorage.getItem('va_src')); } catch (_) { return null; }
+})();
+
+
 // The ES | EN switch in the header: it saves the choice as the site language and reloads. A reload throws away recordings, so it asks first.
 function setVaLang(lang) {
   if (lang !== 'en' && lang !== 'es') return;
@@ -2216,6 +2228,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       formData.append('session_id', SESSION_ID);
       formData.append('lang', VA_LANG);   // the result text, the PDF and the email come back in the page's language
       formData.append('is_client', getIsClient());
+      if (VA_SRC) formData.append('src', VA_SRC);   // where the link came from, for the coach's email
       if (clipIds.glide)        formData.append('clip_id_glide', clipIds.glide);
       if (clipIds.sustained_ah) formData.append('clip_id_sustained_ah', clipIds.sustained_ah);
       if (recordings.glide)        formData.append('glide', recordings.glide, 'glide.webm');
