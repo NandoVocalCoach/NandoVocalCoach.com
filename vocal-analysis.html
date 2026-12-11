@@ -135,6 +135,47 @@
     .form-stage footer { text-align: center; font-size: 0.82rem; color: var(--muted); }
     .form-stage footer a { color: var(--muted); font-weight: 600; text-decoration: underline; }
 
+    /* ── The result: two screens in the test's look (2026-12-11): the result, then the one next step (the Gym) ── */
+    .result-app { display: none; }
+    body.stage-result .app { display: none; }
+    body.stage-result .form-stage { display: none; }
+    body.stage-result .result-app { display: flex; }
+    body.stage-result #va-whatsapp-fab, body.stage-result #va-book-fab { display: none !important; }
+    .result-app .top { justify-content: flex-start; padding-bottom: 10px; min-height: 25px; }
+    .result-app .dots i { background: var(--line); }
+    .result-app .dots i.done { background: rgba(255,85,0,0.45); }
+    .result-app .dots i.on { background: var(--orange); }
+    .rs-back { background: none; border: none; color: var(--orange); font-size: 26px; line-height: 1; padding: 0 4px; cursor: pointer; font-family: inherit; }
+    .rs-kicker { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: var(--orange); text-transform: uppercase; }
+    .rs-h1 { font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: clamp(30px, 5.6vh, 44px); line-height: 1; letter-spacing: 0.02em; color: #fff; overflow-wrap: anywhere; }
+    .rs-one { font-size: clamp(15px, 2.4vh, 19px); font-weight: 600; line-height: 1.35; color: #E5E7EB; }
+    .rs-btn { display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 14px; border: 2px solid var(--orange); background: var(--orange); color: #fff;
+      font-family: 'Bebas Neue', sans-serif; font-size: 27px; letter-spacing: 0.05em; flex: none; cursor: pointer; text-align: center; padding: 0 12px; }
+    .rs-btn.ghost { background: transparent; color: #D1D5DB; border: 2px solid #4B5563; min-height: 46px; font-size: 22px; }
+    .rs-quiet { background: none; border: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-align: center; flex: none; padding: 4px; cursor: pointer; align-self: center; }
+    .rs-tiny { font-size: 12px; font-weight: 500; color: #6B7280; text-align: center; flex: none; }
+    .rs-s1 { gap: 12px; }
+    .rs-s1 .rs-coach { flex: 1 1 0; min-height: 60px; display: flex; align-items: flex-end; justify-content: center; }
+    .rs-s1 .rs-coach img { height: 100%; max-height: 300px; max-width: 100%; object-fit: contain; }
+    .rs-body { display: flex; flex-direction: column; gap: 8px; text-align: center; flex: none; }
+    .rs-details { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .rs-box { background: var(--card); border-radius: 12px; padding: 12px 14px; flex: none; }
+    .rs-box b { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .rs-box p { font-size: 14px; font-weight: 500; line-height: 1.5; color: #D1D5DB; }
+    .rs-rounds { display: flex; gap: 6px; margin-top: 6px; }
+    .rs-rounds i { flex: 1; height: 26px; border-radius: 6px; background: var(--orange); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 700; color: #0d0d0d; }
+    .rs-rounds i.miss { background: transparent; border: 2px solid #4B5563; color: var(--muted); }
+    .rs-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 2px; text-align: center; }
+    .rs-foot .rs-tiny a { color: #FF5500; }
+    .rs-s2 { gap: 10px; text-align: center; }
+    .rs-s2 .rs-logo { flex: none; height: clamp(54px, 10.5vh, 92px); display: flex; justify-content: center; }
+    .rs-s2 .rs-logo img { height: 100%; width: auto; }
+    .rs-s2 .rs-shot { flex: 1 1 0; min-height: 0; display: flex; justify-content: center; }
+    .rs-s2 .rs-shot div { height: 100%; aspect-ratio: 412 / 915; max-width: 100%; border: 2px solid #3a3a3a; border-radius: 18px; overflow: hidden; background: #111; }
+    .rs-s2 .rs-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .rs-s2 .rs-one { flex: none; }
+    .rs-s2 .rs-one small { display: block; margin-top: 6px; font-size: clamp(12px, 1.8vh, 14px); font-weight: 600; color: var(--muted); }
+
     /* Floating buttons: only once the test is over (they would sit on top of the steps) */
     body:not(.stage-form) #va-whatsapp-fab, body:not(.stage-form) #va-book-fab { display: none !important; }
     #va-whatsapp-fab {
@@ -185,6 +226,9 @@
 
   <div class="screen" id="screen" aria-live="polite"></div>
 </div>
+
+<!-- ── The result: two screens (result, next step), filled by renderResultScreens ── -->
+<div class="app result-app" id="resultApp" aria-live="polite"></div>
 
 <!-- ── Form, then the waiting screen and the results (the live page's own form) ── -->
 <div class="form-stage" id="formStage">
@@ -388,6 +432,19 @@ const translations = {
       thanksBody: "Your recordings help me understand your voice and keep improving this tool. I really appreciate you taking the time.",
       startWorkout: "Start your free workout",
       orBook: "Or book a 1-on-1 session · $40",
+      whatsNext: "What's next →",
+      seeDetails: "See the details",
+      hideDetails: "Hide the details",
+      nextUp: "Your next step",
+      gymLine: "A free app that trains your voice. You sing, and you see which notes you landed.",
+      gymSub: "Your first workout starts at your level. Nothing to download.",
+      startWorkoutShort: "Start my free workout",
+      yourRounds: "Your rounds",
+      whatYouWrote: "What you wrote",
+      fullReport: "The full report is in your email.",
+      backAria: "Back to your result",
+      redoTest: "Redo the test",
+      gymAlt: "The Voicebuilding Gym",
       detailsStayRedo: "Your details stay filled in. You'll redo the recordings.",
       pdfSent: "A full PDF report was also sent to",
       switchWarn: "Changing the language restarts the test. Continue?",
@@ -550,6 +607,19 @@ const translations = {
       thanksBody: "Tus grabaciones me ayudan a entender tu voz y a seguir mejorando esta herramienta. Te agradezco de verdad que te tomes el tiempo.",
       startWorkout: "Empieza tu entrenamiento vocal gratis",
       orBook: "O reserva una sesión individual · $40",
+      whatsNext: "¿Qué sigue? →",
+      seeDetails: "Ver los detalles",
+      hideDetails: "Ocultar los detalles",
+      nextUp: "Tu siguiente paso",
+      gymLine: "Una app gratis que entrena tu voz. Cantas y ves qué notas te salieron bien.",
+      gymSub: "Tu primer entrenamiento empieza en tu nivel. No hay que descargar nada.",
+      startWorkoutShort: "Empezar mi entrenamiento gratis",
+      yourRounds: "Tus rondas",
+      whatYouWrote: "Lo que escribiste",
+      fullReport: "El informe completo está en tu correo.",
+      backAria: "Volver a tu resultado",
+      redoTest: "Repetir la prueba",
+      gymAlt: "The Voicebuilding Gym",
       detailsStayRedo: "Tus datos se quedan escritos. Repetirás las grabaciones.",
       pdfSent: "También enviamos un informe completo en PDF a",
       switchWarn: "Cambiar el idioma reinicia la prueba. ¿Continuar?",
@@ -2513,10 +2583,12 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     if (data.gym_token) gymParams.set('t', data.gym_token);   // signs the person into the Gym when the account was created by this analysis (the Gym decides; the server made the token)
     if (VA_LANG === 'es') gymParams.set('lang', 'es');   // the Gym starts in Spanish on a fresh device
     const gymUrl = `https://app.nandovocalcoach.com/gym?${gymParams}`;
+    // New ending (2026-12-11): with a headline from the server the result is two screens (result, then the Gym). Old cached results have none and keep the long card below.
+    if (data.title) { renderResultScreens(data, submittedEmail, gymUrl, isClientMode); return; }
     const resultsEl = document.getElementById('analysisResults');
     resultsEl.style.display = 'block';
 
-    // The workout button and the booking link: at the top when the server sent a headline, and always at the bottom
+    // The workout button and the booking link at the bottom of the old long card
     const ctaHtml = (margin) => `
         <div style="text-align:center;margin-bottom:${margin}px;">
           <a href="${gymUrl}"
@@ -2529,30 +2601,15 @@ if (ES_PUBLIC || VA_LANG === 'es') {
           </p>`}
         </div>`;
 
-    // Headline from the pitch rounds (data.title). Old cached results have none: the page then renders as it always did.
-    const escText = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const hasHeadline = !!data.title;
-    const voiceText = data.voice_line ? `${data.voice_line} ${data.voice_note || ''}`.trim() : '';
-    const headerHtml = hasHeadline ? `
-        <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#FF5500;text-transform:uppercase;margin-bottom:6px;">
-          ${vaT('resultKicker')}
-        </div>
-        <h2 style="font-size:1.8rem;margin-bottom:8px;color:white;">${escText(data.title)}</h2>
-        ${data.moment ? `<p style="color:#D1D5DB;font-size:1.05rem;line-height:1.6;margin:0 0 14px;">${escText(data.moment)}</p>` : ''}
-        ${tierLabel ? `<div style="display:inline-block;background:rgba(255,85,0,0.15);border:1px solid rgba(255,85,0,0.3);border-radius:20px;padding:4px 14px;font-size:0.82rem;color:#FF5500;font-weight:700;margin-bottom:20px;">${tierLabel}</div>` : ''}
-        ${ctaHtml(20)}
-        ${data.told_us ? `<div style="background:rgba(255,255,255,0.05);border-radius:8px;padding:12px 14px;margin-bottom:20px;color:#9CA3AF;font-size:0.88rem;line-height:1.6;">${escText(data.told_us)}</div>` : ''}
-        <p style="font-weight:700;color:white;margin:0 0 6px;font-size:0.95rem;">${data.voice_line ? vaT('longNote') : (data.label || data.pattern)}</p>
-        ${data.voice_line ? `<p style="color:#D1D5DB;font-size:0.95rem;line-height:1.7;margin-bottom:24px;">${escText(voiceText)}</p>` : ''}
-    ` : `
+    // Old cached results (no data.title): the page renders as it always did.
+    const headerHtml = `
         <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;color:#FF5500;text-transform:uppercase;margin-bottom:6px;">
           ${vaT('yourVoicePattern')}
         </div>
         <h2 style="font-size:1.8rem;margin-bottom:8px;color:white;">${data.label || data.pattern}</h2>
         ${tierLabel ? `<div style="display:inline-block;background:rgba(255,85,0,0.15);border:1px solid rgba(255,85,0,0.3);border-radius:20px;padding:4px 14px;font-size:0.82rem;color:#FF5500;font-weight:700;margin-bottom:20px;">${tierLabel}</div>` : ''}
     `;
-    // With the headline, the explanation is not shown twice when it is only the long-note text (no model text came back)
-    const showExplanation = !(hasHeadline && voiceText && (data.explanation || '').trim() === voiceText);
+    const showExplanation = true;
     resultsEl.innerHTML = `
       <div style="padding:10px 0;">
         <div style="font-size:2.2rem;margin-bottom:12px;">🎙</div>
@@ -2593,12 +2650,124 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // ── The new ending: screen 1 (result, or the details), screen 2 (the Gym). Nothing here is measured again: it only shows what the server sent
+  // (title, moment, long-note and what-you-wrote texts) and the rounds the browser already scored (ladderState). ──
+  function renderResultScreens(data, submittedEmail, gymUrl, isClientMode) {
+    const waiting = document.getElementById('analysisWaiting');
+    if (waiting) waiting.style.display = 'none';
+    const escText = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const root = document.getElementById('resultApp');
+    document.body.classList.add('stage-result');
+    window.scrollTo(0, 0);
+    let view = 'result';   // 'result' | 'details' | 'next'
+
+    const dots = (n) => `<div class="dots" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => {
+      const cls = i === n ? 'on' : (i < n ? 'done' : '');
+      return `<i class="${cls}"></i>`;
+    }).join('')}</div>`;
+
+    // The rounds the person sang: clean = three stars (the same count as the headline). A round never reached is not drawn.
+    const rounds = (ladderState.rungResults || []).slice().sort((a, b) => a.rung - b.rung);
+    const roundsBox = rounds.length ? `<div class="rs-box"><b>${esc(vaT('yourRounds'))}</b>
+        <div class="rs-rounds">${rounds.map((r) => `<i class="${r.stars === 3 ? '' : 'miss'}">${r.rung}</i>`).join('')}</div></div>` : '';
+    const wroteBox = data.told_us ? `<div class="rs-box"><b>${esc(vaT('whatYouWrote'))}</b><p>${escText(String(data.told_us).replace(/^(You wrote|Escribiste):\s*/, ''))}</p></div>` : '';
+    // One note, or (for the patterns other than solid_foundation) the pattern's name with its explanation
+    let noteBox = '';
+    if (data.voice_line) {
+      noteBox = `<div class="rs-box"><b>${esc(vaT('longNote'))}</b><p>${escText(`${data.voice_line} ${data.voice_note || ''}`.trim())}</p></div>`;
+    } else if (data.pattern !== 'solid_foundation' && (data.label || data.explanation)) {
+      noteBox = `<div class="rs-box"><b>${escText(data.label || data.pattern)}</b>${data.explanation ? `<p>${escText(data.explanation).replace(/\n+/g, '<br><br>')}</p>` : ''}</div>`;
+    }
+
+    const head = `<div class="rs-body">
+        <div class="rs-kicker">${esc(vaT('resultKicker'))}</div>
+        <h1 class="rs-h1">${escText(data.title)}</h1>
+        ${data.moment ? `<p class="rs-one">${escText(data.moment)}</p>` : ''}
+      </div>`;
+
+    function draw() {
+      if (view === 'next') {
+        root.innerHTML = `
+          <div class="top"><button type="button" class="rs-back" id="rsBack" aria-label="${esc(vaT('backAria'))}">←</button>${dots(5)}</div>
+          <div class="rs-s2" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:10px;text-align:center;">
+            <div class="rs-kicker">${esc(vaT('nextUp'))}</div>
+            <div class="rs-logo"><img src="Media/va-ending/gym-logo.png" alt="${esc(vaT('gymAlt'))}"></div>
+            <div class="rs-shot"><div><img src="Media/va-ending/gym-shot-${VA_LANG === 'es' ? 'es' : 'en'}.webp" alt=""></div></div>
+            <p class="rs-one">${esc(vaT('gymLine'))}<small>${esc(vaT('gymSub'))}</small></p>
+            <a class="rs-btn" id="rsStart" href="${gymUrl}">${esc(vaT('startWorkoutShort'))}</a>
+            ${isClientMode ? '' : `<a class="rs-quiet" href="https://nandovocalcoach.com/#booking">${esc(vaT('orBook'))}</a>`}
+          </div>`;
+        document.getElementById('rsBack').addEventListener('click', () => { view = 'result'; draw(); });
+      } else if (view === 'details') {
+        root.innerHTML = `
+          <div class="top">${dots(4)}</div>
+          <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
+            ${head}
+            <div class="rs-details">
+              ${roundsBox}${wroteBox}${noteBox}
+            </div>
+            <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
+            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
+            <div class="rs-tiny">${esc(vaT('fullReport'))}</div>
+            <button type="button" class="rs-quiet" id="rsDetails" style="margin-top:-6px;">${esc(vaT('hideDetails'))}</button>
+          </div>`;
+        document.getElementById('rsRedo').addEventListener('click', tryAgain);
+        document.getElementById('rsDetails').addEventListener('click', () => { view = 'result'; draw(); });
+        document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
+      } else {
+        root.innerHTML = `
+          <div class="top">${dots(4)}</div>
+          <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
+            <div class="rs-coach"><img src="${COACH_URL}star-thumbs.webp" alt=""></div>
+            ${head}
+            <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
+            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
+            <button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('seeDetails'))}</button>
+          </div>`;
+        document.getElementById('rsDetails').addEventListener('click', () => { view = 'details'; draw(); });
+        document.getElementById('rsRedo').addEventListener('click', tryAgain);
+        document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
+      }
+    }
+    draw();
+  }
+
+  // Test switch, localhost only: ?result=1 shows the result screens with made-up data, no server needed.
+  // Options: &lang=es, &pattern=tense (else solid foundation), &client=1, &rounds=5 (clean of 7) &sung=7 (rounds reached), &old=1 (no headline: the old long card).
+  function fakeResults() {
+    const q = new URLSearchParams(location.search);
+    const es = VA_LANG === 'es', tense = q.get('pattern') === 'tense';
+    const sung = Math.max(1, Math.min(7, parseInt(q.get('sung') || '7', 10)));
+    const clean = Math.max(0, Math.min(sung, parseInt(q.get('rounds') || '5', 10)));
+    ladderState.rungResults = Array.from({ length: sung }, (_, i) => ({ rung: i + 1, rung_name: RUNG_PATTERNS[i].name, stars: i < clean ? 3 : 1, notes: [], contour: [] }));
+    const data = {
+      status: 'done', pattern: tense ? 'tense_voice' : 'solid_foundation', is_client: q.get('client') ? 'yes' : 'no',
+      label: tense ? (es ? 'Voz tensa' : 'Tense Voice') : (es ? 'Base sólida' : 'Solid Foundation'),
+      explanation: tense ? (es ? 'Se siente apretado cada vez que intentas subir. La garganta se bloquea y la nota se quiebra o sale forzada.\n\nLo que encontramos apunta a tensión: la voz trabaja más de lo necesario.' : 'It feels tight every time you try to go higher. The throat locks up, and the note either cracks or comes out forced.\n\nWhat we found in your test points to tension: the voice is working harder than it needs to.') : '',
+      title: clean === 0 ? (es ? 'Tu primera habilidad por entrenar: afinar las notas' : 'Your first skill to build: matching notes') : (es ? `Cantaste ${clean} de ${sung} rondas afinadas` : `You sang ${clean} of ${sung} rounds clean`),
+      moment: es ? 'Ronda 6: la nota 3 quedó un poco bajita.' : 'Round 6: note 3 came out a bit low.',
+      voice_line: tense ? null : (es ? 'Tu nota sostenida se mantuvo estable y el sonido salió claro, sin aspereza.' : 'Your held note stayed steady and the sound came through clear, not rough.'),
+      voice_note: tense ? null : (es ? 'Es una sola nota grabada con un celular. No nos dice cómo se siente tu voz ni cómo se porta en una canción.' : 'That is one note on a phone mic. It can\'t tell us how your voice feels or how it behaves in a song.'),
+      told_us: es ? 'Escribiste: “Mi voz se quiebra cuando subo”. Esta prueba no puede medir eso con una grabación de celular. Eso es lo que escucho en una sesión.' : 'You wrote: “My voice cracks when I go up.” This test can\'t measure that from a phone recording. That is what I listen for in a session.',
+      gym_token: 'fake',
+    };
+    if (q.get('old')) { data.title = null; data.moment = null; data.tips = ['Tip one', 'Tip two']; data.explanation = data.explanation || 'The old long card explanation.'; }
+    return data;
+  }
+  if (IS_LOCAL && new URLSearchParams(location.search).get('result')) {
+    const fd = document.getElementById('form');
+    if (fd) fd.innerHTML = '<div id="analysisWaiting"></div><div id="analysisResults" style="display:none;"></div>';
+    document.body.classList.add('stage-form');
+    const d = fakeResults();
+    showAnalysisResults(d, 'you@example.com', { tier: 'training_range', rungReached: 3, placementRung: 3, rootHz: 130.8 }, fd);
+  }
+
   // Test switch, localhost only: ?screen=1..6 opens that screen straight away with a C3 speaking note (&root=none: no note found), to look at it.
   const jump = parseInt(new URLSearchParams(location.search).get('screen'), 10);
   if (IS_LOCAL && jump >= 1 && jump <= 6) {
     if (new URLSearchParams(location.search).get('root') !== 'none') { state.rootHz = ROOT_MIN_HZ; ladderState.rootHz = ROOT_MIN_HZ; }
     go(jump);
-  } else go(0);
+  } else if (!(IS_LOCAL && new URLSearchParams(location.search).get('result'))) go(0);
 
 })();
 </script>
