@@ -370,6 +370,8 @@ const translations = {
       checkingShort: "Checking…",
       connProblem: "Connection problem.",
       retryRound: "Retry this round",
+      missRetry: "Let's try that one once more.",
+      unreadRetry: "We didn't catch all of that. Let's try it once more.",
       silent: "We didn't hear you that time.",
       silentHint: "Check that your mic is on and sing a little louder.",
       timingEarly: "You started a little before the beep. Wait for the beep, then sing.",
@@ -545,6 +547,8 @@ const translations = {
       checkingShort: "Revisando…",
       connProblem: "Problema de conexión.",
       retryRound: "Repetir esta ronda",
+      missRetry: "Vamos a intentar esa otra vez.",
+      unreadRetry: "No alcanzamos a oírlo todo. Vamos otra vez.",
       silent: "Esta vez no te oímos.",
       silentHint: "Revisa que tu micrófono esté encendido y canta con un poco más de volumen.",
       timingEarly: "Empezaste un poco antes del pitido. Espera el pitido y luego canta.",
@@ -884,7 +888,11 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   const BEEP_SEC = 0.07;             // GO_BEEP_SEC
   const LEAD_IN_SEC = 0.3;           // LADDER_LEAD_IN_SEC — headroom before first tone (reference audio only)
   const REC_PRE_BEEP_SEC = 0.3;      // recording starts this long before the go-beep (piano is skipped)
-  const REC_TAIL_SEC = 1.5;          // LADDER_TAIL_SEC — keep recording this long after the sing window ends
+  const REC_TAIL_SEC = 3.5;          // LADDER_TAIL_SEC — keep recording this long after the sing window ends (+2 s for a first-timer who starts late)
+  // Quick singers do not wait for the long tail: once the voice was heard and then 1.2 s of quiet have passed, and at least the melody's own
+  // length since they started, the round ends. The server reads whatever length it gets.
+  const EARLY_STOP_QUIET_SEC = 1.2;
+  const EARLY_STOP_MIN_LOUD_SHARE = 0.4;   // of the melody's length, in loud time: a cough or a "hm" never ends the round
   const PRE_SING_PAUSE_SEC = 0.8;    // LADDER_PRE_SING_PAUSE_SEC
 
   // RUNG_PATTERNS — mirrors LADDER_RUNGS in pitch_test.py exactly (7 rungs)
@@ -1756,11 +1764,44 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     clock += rung.sing_sec;
     statusCursorSec += rung.sing_sec;
 
-    // Keep listening after the sing window: people often finish their last note late
-    setTimeout(() => {
+    // Keep listening after the sing window: people often finish their last note late, and a first-timer may start late
+    const stopRecorder = () => {
       if (recorder.state === 'recording') recorder.stop();
       else resolveStopped();   // never started (test cancelled): don't hang
-    }, statusCursorSec * 1000 + REC_TAIL_SEC * 1000);
+    };
+    const stopTimer = setTimeout(() => { clearInterval(earlyTimer); stopRecorder(); }, statusCursorSec * 1000 + REC_TAIL_SEC * 1000);
+
+    // End the round early once the person has clearly finished: voice heard, then EARLY_STOP_QUIET_SEC of quiet, and at least the
+    // melody's own length since they started. Read from the same mic stream (analyser) the recorder uses; the level is judged against
+    // the room's own noise just before the beep. If the mic cannot be read, the full window runs as before.
+    const melodyLen = noteHz.length * rung.note_sec;
+    let floorDb = null, voiceStart = null, lastLoud = null, loudSec = 0, lastTick = null;
+    const floorSamples = [];
+    const earlyTimer = setInterval(() => {
+      if (run && run.aborted) { clearInterval(earlyTimer); return; }
+      if (!analyser || analyserStream !== stream || !micBuf) return;
+      const now = ctx.currentTime;
+      if (now < S0 - 0.5) return;
+      analyser.getFloatTimeDomainData(micBuf);
+      let sq = 0; for (let i = 0; i < micBuf.length; i++) sq += micBuf[i] * micBuf[i];
+      const db = 20 * Math.log10(Math.sqrt(sq / micBuf.length) + 1e-9);
+      if (now < S0) { floorSamples.push(db); return; }          // the quiet stretch just before the beep
+      if (floorDb === null) {
+        floorSamples.sort((a, b) => a - b);
+        floorDb = floorSamples.length ? floorSamples[Math.floor(floorSamples.length / 2)] : -70;
+      }
+      if (now < S0 + 0.2) return;                                // the beep itself can leak into the mic
+      const dt = lastTick === null ? 0 : now - lastTick; lastTick = now;
+      const loud = db > Math.max(floorDb + 12, -50);
+      if (loud) {
+        if (voiceStart === null) voiceStart = now;
+        lastLoud = now; loudSec += dt;
+      }
+      if (voiceStart !== null && loudSec >= EARLY_STOP_MIN_LOUD_SHARE * melodyLen
+          && now - lastLoud >= EARLY_STOP_QUIET_SEC && now - voiceStart >= melodyLen) {
+        clearInterval(earlyTimer); clearTimeout(stopTimer); stopRecorder();
+      }
+    }, 40);
 
     // The picture, on the same clock. LISTEN until the guide melody ends, then the go-beep. The beep means "breathe in": the SING
     // cue and its beat lights start one breath later (about one note of the melody), never glued to the beep. The recording and
@@ -1786,12 +1827,18 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       requestAnimationFrame(frame);
     })();
     await stopped;
-    over = true;
+    over = true; clearInterval(earlyTimer);
     return new Blob(chunks, { type: mimeType || 'audio/webm' });
   }
 
   const LADDER_ABORT = { ladderAborted: true };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // True when take a beats take b: more stars; on a tie, more notes hit.
+  function betterTake(a, b) {
+    if (a.stars !== b.stars) return a.stars > b.stars;
+    return (a.notes_hit || 0) > (b.notes_hit || 0);
+  }
 
   async function runLadderTestInner(run) {
     // Reset ladder state (rootHz stays: the speaking voice screen found it, or the person picked a side)
@@ -1834,6 +1881,8 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       let blob, result;
       let silentTries = 0;
       let timingTries = 0;   // one timing retry per round, then we score what we heard
+      let missTried = false; // one retry for a missed round (stars <= 1, or singing we could not place); the better take is kept
+      let held = null;       // the first take of a missed round, while the second one is sung
       while (true) {
         blob = await runRung(stream, rootHz, i);
         if (run.aborted) throw LADDER_ABORT;
@@ -1861,8 +1910,16 @@ if (ES_PUBLIC || VA_LANG === 'es') {
           if (run.aborted) throw LADDER_ABORT;
           continue;
         }
+        if ((result.stars <= 1 || result.unread_singing) && !missTried) {
+          missTried = true;
+          held = { blob, result };
+          await pauseWithRetry(result.unread_singing ? vaT('unreadRetry') : vaT('missRetry'), vaT('retryRound'));
+          if (run.aborted) throw LADDER_ABORT;
+          continue;
+        }
         break;
       }
+      if (held && betterTake(held.result, result)) { blob = held.blob; result = held.result; }
       pitchBlobs.push(blob);
       recordings.pitch_rounds = pitchBlobs.slice();
       const stars = result.stars;
@@ -1878,6 +1935,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
         ascending_mean_cents:   result.ascending_mean_cents   || 0,
         descending_mean_cents:  result.descending_mean_cents  || 0,
         octave_errors:          result.octave_errors          || 0,
+        unread_singing:         !!result.unread_singing,
         // Evidence for the per-round graphs, on screen and in the PDF
         notes:               result.notes                  || [],
         contour:                result.contour                || [],
