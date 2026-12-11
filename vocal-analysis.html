@@ -376,6 +376,7 @@ const translations = {
       silentHint: "Check that your mic is on and sing a little louder.",
       timingEarly: "You started a little before the beep. Wait for the beep, then sing.",
       timingCut: "We cut you off before you finished. Start right after the beep and sing it a little faster.",
+      timingFast: "That was faster than the example. Sing it at the same speed.",
       allDone: "All done! We've got everything we need.",
       gotIt: "Got it. Next one…",
       submitting: "Submitting…",
@@ -553,6 +554,7 @@ const translations = {
       silentHint: "Revisa que tu micrófono esté encendido y canta con un poco más de volumen.",
       timingEarly: "Empezaste un poco antes del pitido. Espera el pitido y luego canta.",
       timingCut: "Te cortamos antes de que terminaras. Empieza justo después del pitido y cántala un poco más rápido.",
+      timingFast: "Fue más rápido que el ejemplo. Cántala a la misma velocidad.",
       allDone: "¡Terminamos! Ya tenemos todo lo que necesitamos.",
       gotIt: "Recibido. Vamos con la siguiente…",
       submitting: "Enviando…",
@@ -1905,7 +1907,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
         }
         if (result.timing_issue && timingTries < 1) {
           timingTries++;
-          const timingMsg = result.timing_issue === 'early' ? vaT('timingEarly') : vaT('timingCut');
+          const timingMsg = result.timing_issue === 'early' ? vaT('timingEarly') : result.timing_issue === 'fast' ? vaT('timingFast') : vaT('timingCut');
           await pauseWithRetry(timingMsg, vaT('retryRound'));
           if (run.aborted) throw LADDER_ABORT;
           continue;
