@@ -192,6 +192,8 @@
     .row { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
     .row:last-child { border-bottom: none; }
     .row > i { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #0d0d0d; font-style: normal; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+    .rs-cap { font-size: 13px; line-height: 1.35; color: var(--muted); text-align: center; flex: none; }
+    .row.g { padding: 8px 0; align-items: center; } .rowgraph { flex: 1; min-width: 0; }
     .rowdots { min-width: 0; padding: 0 6px; }
     .unread-note { font-size: 11px; font-weight: 600; color: var(--muted); margin: -4px 0 8px; }
     .moment .unread-note { margin: 0; text-align: center; }
@@ -458,6 +460,7 @@ const translations = {
       roundN: "Round {n}: {name}",
       yourPitch: "Your Pitch Matching",
       hideRounds: "Hide rounds ▴",
+      graphCaption: "The orange line is your voice. A filled bar is a note you landed, an outlined bar slipped.",
       barsCaption: "Bars are the notes you heard (green = you landed it, amber = it slipped). The orange line is your voice.",
       seeRounds: "See each round ▾",
       earLevel: "Ear Level: {name}",
@@ -640,6 +643,7 @@ const translations = {
       roundN: "Ronda {n}: {name}",
       yourPitch: "Tu prueba de afinación",
       hideRounds: "Ocultar rondas ▴",
+      graphCaption: "La línea naranja es tu voz. Una barra llena es una nota que lograste, una barra con borde se escapó.",
       barsCaption: "Las barras son las notas que oíste (verde = la lograste, ámbar = se escapó). La línea naranja es tu voz.",
       seeRounds: "Ver cada ronda ▾",
       earLevel: "Nivel de oído: {name}",
@@ -2509,8 +2513,8 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   }
 
   // Small graph for one round: target notes as horizontal bars, the singer's voice as a line.
-  function roundGraphSvg(r) {
-    const W = 300, H = 150, padX = 6, padY = 8;
+  function roundGraphSvg(r, card) {
+    const W = 300, H = card ? 110 : 150, padX = 6, padY = 8;
     const notes = r.notes || [];
     const contour = r.contour || [];
     if (!notes.length) return '';
@@ -2527,6 +2531,8 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       const t0 = n.t_start != null ? n.t_start : i * seg;
       const t1 = n.t_end   != null ? n.t_end   : (i + 1) * seg;
       const col = n.hit ? '#22c55e' : '#f59e0b';
+      // Result card view: landed = filled bar, missed = outline only, so the two differ by shape and not only by colour
+      if (card) return `<rect x="${x(t0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 5).toFixed(1)}" width="${Math.max(3, x(t1) - x(t0) - 1).toFixed(1)}" height="10" rx="4" ${n.hit ? `fill="${col}" fill-opacity="0.8"` : 'fill="none" stroke="#fff" stroke-width="2"'}/>`;
       return `<rect x="${x(t0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 4).toFixed(1)}" width="${Math.max(3, x(t1) - x(t0) - 1).toFixed(1)}" height="8" rx="3" fill="${col}" fill-opacity="0.55"/>`;
     }).join('');
     let d = '', pen = false;
@@ -2535,7 +2541,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       d += `${pen ? 'L' : 'M'}${x(c.t).toFixed(1)} ${y(toSt(c.hz)).toFixed(1)} `;
       pen = true;
     });
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${vaT('roundAria', { n: r.rung })}" style="display:block; background:rgba(255,255,255,0.04); border-radius:8px;">
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" ${card ? 'aria-hidden="true"' : `role="img" aria-label="${vaT('roundAria', { n: r.rung })}"`} style="display:block; background:rgba(255,255,255,0.04); border-radius:8px;">
       ${bars}
       <path d="${d}" fill="none" stroke="#FF5500" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
     </svg>`;
@@ -2886,8 +2892,17 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       return `<div class="moment" aria-label="${esc(aria)}" role="group"><b>${escText(labels.round.replace('{r}', f.rung))}</b>${vaDotsHtml(f.notes, labels, 'big tall', f.unread)}${f.unread ? unreadHtml : ''}</div>`;
     }
 
+    // The real graph of a round (from this browser's scored round), or '' when it has none: a reload, a test card
+    function graphFor(r) {
+      if (r.unread) return '';
+      const g = (ladderState.rungResults || []).find((x) => x.rung === r.rung);
+      if (!g || !(g.notes || []).length || g.notes.length !== r.notes.length || !g.notes.every((n) => n.target_hz > 0)) return '';
+      return roundGraphSvg(g, true);
+    }
     function rowsHtml() {
-      return `<div class="rows">${card.rows.map((r) => {
+      const graphs = card.rows.map(graphFor);
+      return `${graphs.some(Boolean) ? `<p class="rs-cap">${esc(vaT('graphCaption'))}</p>` : ''}<div class="rows">${card.rows.map((r, ri) => {
+        if (graphs[ri]) return `<div class="row g" role="group" aria-label="${esc(vaRoundAria(r, labels))}">${vaLightHtml(r.clean ? 'clean' : 'miss', r.rung)}<div class="rowgraph">${graphs[ri]}</div></div>`;
         const tall = !r.unread && /[LH]/.test(r.notes);
         return `<div class="row" role="group" aria-label="${esc(vaRoundAria(r, labels))}">${vaLightHtml(r.clean ? 'clean' : 'miss', r.rung)}
           <div class="rowdots">${vaDotsHtml(r.notes, labels, tall ? 'tall' : '', r.unread)}${r.unread ? unreadHtml : ''}</div></div>`;
@@ -2959,9 +2974,24 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const clean = Math.max(0, Math.min(sung, parseInt(q.get('rounds') || '5', 10)));
     // clean rounds are the first ones; the rest get a missed note
     ladderState.rungResults = Array.from({ length: sung }, (_, i) => {
-      const ok = i < clean, notes = FAKE_NOTES[i].split('').map((c, j) => ({ hit: c === 'o', sung_hz: c === 'L' ? 200 : c === 'H' ? 240 : 220, target_hz: 220 + 0 * j }));
-      if (!ok && !/[LH]/.test(FAKE_NOTES[i])) notes[1] = { hit: false, sung_hz: 200, target_hz: 220 };
-      return { rung: i + 1, stars: ok ? 3 : 1, notes: ok ? notes.map((n) => ({ hit: true })) : notes, unread_singing: false };
+      const ok = i < clean, pat = RUNG_PATTERNS[i];
+      const marks = FAKE_NOTES[i].split('');
+      if (!ok && !/[LH]/.test(FAKE_NOTES[i])) marks[1] = 'L';
+      const root = 130.8, gap = (pat.sing_sec - pat.note_sec * pat.semitones.length) / 2 + 0.3;
+      const notes = pat.semitones.map((st, j) => {
+        const target = root * Math.pow(2, st / 12), m = ok ? 'o' : marks[j];
+        const sung = m === 'L' ? target * Math.pow(2, -3.2 / 12) : m === 'H' ? target * Math.pow(2, 3.4 / 12) : target;
+        return { hit: m === 'o', target_hz: target, sung_hz: sung, t_start: gap + j * pat.note_sec, t_end: gap + (j + 1) * pat.note_sec - 0.05 };
+      });
+      const contour = [];   // a pitch line that follows what was sung, with a small wobble and a short slide between notes
+      for (let t = 0; t < pat.sing_sec; t += 0.05) {
+        const j = notes.findIndex((n) => t >= n.t_start && t <= n.t_end);
+        if (j < 0) continue;
+        const prev = notes[j - 1], k = Math.min(1, (t - notes[j].t_start) / 0.12);
+        const base = prev ? prev.sung_hz + (notes[j].sung_hz - prev.sung_hz) * k : notes[j].sung_hz;
+        contour.push({ t: +t.toFixed(2), hz: base * Math.pow(2, Math.sin(t * 9) * 0.12 / 12) });
+      }
+      return { rung: i + 1, stars: ok ? 3 : 1, notes, contour, sing_sec: pat.sing_sec, unread_singing: false };
     });
     return cardFromLadder({}, !!q.get('client'));
   }
