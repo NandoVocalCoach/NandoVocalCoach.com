@@ -2811,9 +2811,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
         notes = ns.map((n) => {
           if (n.hit) return 'o';
           if (!(n.sung_hz > 0 && n.target_hz > 0)) return 'x';
-          const raw = 1200 * Math.log2(n.sung_hz / n.target_hz);
-          const folded = ((raw + 600) % 1200 + 1200) % 1200 - 600;
-          const c = Math.abs(folded) >= 25 ? folded : raw;
+          const c = 1200 * Math.log2(n.sung_hz / n.target_hz);   // the plain direction, never folded (as the server's card)
           return c > 0 ? 'H' : c < 0 ? 'L' : 'x';
         }).join('');
       } else {
@@ -2833,9 +2831,10 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       const stop = es ? `Paramos en la ronda ${last}.` : `We stopped at round ${last}.`;
       if (contiguous) title = k === 0 ? stop : (k === 1 ? (es ? 'Ronda 1 afinada.' : 'Round 1 clean.') : (es ? `Rondas 1 a ${k} afinadas.` : `Rounds 1 to ${k} clean.`)) + '\n' + stop;
       else title = (es ? (k === 1 ? '1 ronda afinada.' : `${k} rondas afinadas.`) : (k === 1 ? '1 round clean.' : `${k} rounds clean.`)) + '\n' + stop;
+      if (rows[rows.length - 1].clean) title = title.split('\n')[0];   // the last round sung was clean: nothing stopped there
     } else if (k === 0) title = es ? 'Cantaste las 7 rondas' : 'You sang all 7 rounds';
     else title = es ? `${k} de 7 rondas afinadas` : `${k} of 7 rounds clean`;
-    const focusRow = early ? rows[rows.length - 1] : (all ? null : rows.find((r) => !r.clean));
+    const focusRow = (early && !rows[rows.length - 1].clean) ? rows[rows.length - 1] : (all ? null : (rows.find((r) => !r.clean) || null));
     const wroteText = ((document.getElementById('vocalDifficultyField') || {}).value || '').replace(/\s+/g, ' ').trim();
     const wroteLine = es ? (isClient ? 'Una grabación de celular no puede mostrar eso. Lo trabajamos en nuestra sesión.' : 'Una grabación de celular no puede mostrar eso. Una sesión en vivo sí.')
       : (isClient ? "A phone recording can't show that. We'll work on it in our session." : "A phone recording can't show that. A live session can.");
