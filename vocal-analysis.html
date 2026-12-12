@@ -172,17 +172,18 @@
     .lights i { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 14px rgba(255,85,0,0.65); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 15px; font-weight: 700; color: #0d0d0d; flex: none; }
     .lights i.miss, .row > i.miss { background: transparent; box-shadow: none; border: 2px solid #9CA3AF; color: #D1D5DB; }
     .lights i.off { background: transparent; box-shadow: none; border: 2px dashed #3a3a3a; color: #4B5563; }
-    .notes { position: relative; display: flex; gap: 7px; align-items: center; height: 44px; }
+    .notes { --gap: 7px; position: relative; display: flex; gap: var(--gap); align-items: center; height: 44px; }
     .notes::before { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 2px; background: #333; }
     .notes span { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); flex: none; }
     .notes span.l, .notes span.h { background: var(--bg); border: 2px solid #fff; }
     .notes span.l { transform: translateY(13px); } .notes span.h { transform: translateY(-13px); }
     .notes span.x { background: transparent; border: 2px dashed #6B7280; }
-    .notes span em { position: absolute; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap; }
+    /* one word per run of neighbours that missed the same way, centred over the run (--run = its length) */
+    .notes span em { position: absolute; left: calc((var(--run, 1) * (100% + 4px + var(--gap)) - var(--gap)) / 2 - 2px); transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap; }
     .notes span.l em { top: 16px; } .notes span.h em { top: -19px; }
     .notes.tall { height: 74px; }
-    .notes.big { gap: 14px; height: 70px; } .notes.big span { width: 20px; height: 20px; }
-    .notes.big.dense { gap: 7px; } .notes.big.dense span { width: 17px; height: 17px; }
+    .notes.big { --gap: 14px; height: 70px; } .notes.big.hastop { margin-top: 14px; } .notes.big span { width: 20px; height: 20px; }
+    .notes.big.dense { --gap: 7px; } .notes.big.dense span { width: 17px; height: 17px; }
     .notes.big span.l { transform: translateY(17px); } .notes.big span.h { transform: translateY(-17px); }
     .notes.big span.l em { top: 22px; font-size: 13px; } .notes.big span.h em { top: -22px; font-size: 13px; }
     .moment { background: var(--card); border-radius: 14px; padding: 10px 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
@@ -2779,10 +2780,17 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   function vaDotsHtml(notes, labels, size, dashed) {
     const word = { L: labels.low, H: labels.high };
     const dense = size === 'big' && notes.length > 8 ? ' dense' : '';
-    return `<div class="notes ${size || ''}${dense}" aria-hidden="true">${notes.split('').map((c) => {
-      const k = dashed ? 'x' : c;
+    const ks = notes.split('').map((c) => (dashed ? 'x' : c));
+    const top = size === 'big tall' && ks.includes('H') ? ' hastop' : '';   // room for the word over the line, under the box's title
+    return `<div class="notes ${size || ''}${dense}${top}" aria-hidden="true">${ks.map((k, i) => {
       const cls = k === 'L' ? 'l' : k === 'H' ? 'h' : k === 'x' ? 'x' : '';
-      return `<span class="${cls}">${word[k] ? `<em>${word[k]}</em>` : ''}</span>`;
+      let em = '';
+      if (word[k] && ks[i - 1] !== k) {             // the word goes once, on the first dot of its run
+        let run = 1;
+        while (ks[i + run] === k) run++;
+        em = `<em style="--run:${run}">${word[k]}</em>`;
+      }
+      return `<span class="${cls}">${em}</span>`;
     }).join('')}</div>`;
   }
 
