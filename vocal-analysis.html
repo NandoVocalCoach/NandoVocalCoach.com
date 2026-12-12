@@ -155,16 +155,52 @@
     .rs-quiet { background: none; border: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-align: center; flex: none; padding: 4px; cursor: pointer; align-self: center; }
     .rs-tiny { font-size: 12px; font-weight: 500; color: #6B7280; text-align: center; flex: none; }
     .rs-s1 { gap: 12px; }
-    .rs-s1 .rs-coach { flex: 1 1 0; min-height: 60px; display: flex; align-items: flex-end; justify-content: center; }
+    .rs-s1 .rs-coach { flex: 1 1 0; min-height: 36px; display: flex; align-items: flex-end; justify-content: center; }
     .rs-s1 .rs-coach img { height: 100%; max-height: 300px; max-width: 100%; object-fit: contain; }
-    .rs-body { display: flex; flex-direction: column; gap: 8px; text-align: center; flex: none; }
+    .rs-kicker.c { text-align: center; flex: none; }
+    .rs-h1 { text-align: center; flex: none; }
+    .rs-h1.two { font-size: clamp(26px, 4.6vh, 36px); }
+    .rs-h1.small { font-size: 36px; }
+    .rs-h1.small.two { font-size: 30px; }
+    .rs-line { font-size: clamp(15px, 2.3vh, 18px); font-weight: 600; line-height: 1.3; color: #E5E7EB; text-align: center; flex: none; }
     .rs-details { flex: 1 1 0; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-    .rs-box { background: var(--card); border-radius: 12px; padding: 12px 14px; flex: none; }
+    .rs-box { background: var(--card); border-radius: 14px; padding: 12px 16px; flex: none; }
     .rs-box b { display: block; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-    .rs-box p { font-size: 14px; font-weight: 500; line-height: 1.5; color: #D1D5DB; }
-    .rs-rounds { display: flex; gap: 6px; margin-top: 6px; }
-    .rs-rounds i { flex: 1; height: 26px; border-radius: 6px; background: var(--orange); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 12px; font-weight: 700; color: #0d0d0d; }
-    .rs-rounds i.miss { background: transparent; border: 2px solid #4B5563; color: var(--muted); }
+    .rs-box p { font-size: 14px; font-weight: 500; line-height: 1.5; color: #D1D5DB; overflow-wrap: anywhere; }
+    /* the seven lights and the dots (one function each in the script, used by both views) */
+    .lights { display: flex; gap: 8px; justify-content: center; flex: none; }
+    .lights i { width: 40px; height: 40px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 14px rgba(255,85,0,0.65); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 15px; font-weight: 700; color: #0d0d0d; flex: none; }
+    .lights i.miss, .row > i.miss { background: transparent; box-shadow: none; border: 2px solid #9CA3AF; color: #D1D5DB; }
+    .lights i.off { background: transparent; box-shadow: none; border: 2px dashed #3a3a3a; color: #4B5563; }
+    .notes { --gap: 7px; position: relative; display: flex; gap: var(--gap); align-items: center; height: 44px; }
+    .notes::before { content: ''; position: absolute; left: -6px; right: -6px; top: 50%; height: 2px; background: #333; }
+    .notes span { position: relative; width: 14px; height: 14px; border-radius: 50%; background: var(--orange); flex: none; }
+    .notes span.l, .notes span.h { background: var(--bg); border: 2px solid #fff; }
+    .notes span.l { transform: translateY(13px); } .notes span.h { transform: translateY(-13px); }
+    .notes span.x { background: transparent; border: 2px dashed #6B7280; }
+    /* one word per run of neighbours that missed the same way, centred over the run (--run = its length) */
+    .notes span em { position: absolute; left: calc((var(--run, 1) * (100% + 4px + var(--gap)) - var(--gap)) / 2 - 2px); transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 700; color: #fff; white-space: nowrap; }
+    .notes span.l em { top: 16px; } .notes span.h em { top: -19px; }
+    .notes.tall { height: 74px; }
+    .notes.big { --gap: 14px; height: 70px; } .notes.big.hastop { margin-top: 14px; } .notes.big span { width: 20px; height: 20px; }
+    .notes.big.dense { --gap: 7px; } .notes.big.dense span { width: 17px; height: 17px; }
+    .notes.big span.l { transform: translateY(17px); } .notes.big span.h { transform: translateY(-17px); }
+    .notes.big span.l em { top: 22px; font-size: 13px; } .notes.big span.h em { top: -22px; font-size: 13px; }
+    .moment { background: var(--card); border-radius: 14px; padding: 10px 16px 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+    .moment b { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .rows { background: var(--card); border-radius: 14px; padding: 6px 16px; flex: none; }
+    .row { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
+    .row:last-child { border-bottom: none; }
+    .row > i { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #0d0d0d; font-style: normal; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+    .rowdots { min-width: 0; padding: 0 6px; }
+    .unread-note { font-size: 11px; font-weight: 600; color: var(--muted); margin: -4px 0 8px; }
+    .moment .unread-note { margin: 0; text-align: center; }
+    @media (max-width: 380px), (max-height: 700px) {
+      .lights { gap: 6px; } .lights i { width: 34px; height: 34px; font-size: 13px; }
+      .rs-btn { min-height: 50px; font-size: 24px; } .rs-btn.ghost { min-height: 42px; font-size: 20px; }
+      .moment { padding: 6px 14px 10px; } .notes.big { height: 58px; }
+      .rs-s1 { gap: 8px; }
+    }
     .rs-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 6px 0 2px; text-align: center; }
     .rs-foot .rs-tiny a { color: #FF5500; }
     .rs-s2 { gap: 10px; text-align: center; }
@@ -427,7 +463,16 @@ const translations = {
       earLevel: "Ear Level: {name}",
       yourVoicePattern: "Your Voice Pattern",
       resultKicker: "Your result",
-      longNote: "Your long note",
+      seeEvery: "See every round",
+      back: "Back",
+      youWrote: "You wrote",
+      lightClean: "clean",
+      lightMiss: "not clean",
+      lightOff: "not reached",
+      ariaNote: "note {i} {w}",
+      ariaNoteX: "note {i} not read",
+      ariaAllLanded: "all notes landed",
+      ariaOthers: "the other notes landed",
       meansForYou: "What this means for you:",
       yourRange: "Your pitch range:",
       rangeAlt: "Pitch range graph",
@@ -436,15 +481,10 @@ const translations = {
       startWorkout: "Start your free workout",
       orBook: "Or book a 1-on-1 session · $40",
       whatsNext: "What's next →",
-      seeDetails: "See the details",
-      hideDetails: "Hide the details",
       nextUp: "Your next step",
       gymLine: "A free app that trains your voice. You sing, and you see which notes you landed.",
       gymSub: "Your first workout starts at your level. Nothing to download.",
       startWorkoutShort: "Start my free workout",
-      yourRounds: "Your rounds",
-      whatYouWrote: "What you wrote",
-      fullReport: "The full report is in your email.",
       backAria: "Back to your result",
       redoTest: "Redo the test",
       gymAlt: "The Voicebuilding Gym",
@@ -605,7 +645,16 @@ const translations = {
       earLevel: "Nivel de oído: {name}",
       yourVoicePattern: "Tu patrón de voz",
       resultKicker: "Tu resultado",
-      longNote: "Tu \"A\" sostenida",
+      seeEvery: "Ver cada ronda",
+      back: "Volver",
+      youWrote: "Escribiste",
+      lightClean: "afinada",
+      lightMiss: "no afinada",
+      lightOff: "no alcanzada",
+      ariaNote: "nota {i} {w}",
+      ariaNoteX: "nota {i} sin leer",
+      ariaAllLanded: "todas las notas afinadas",
+      ariaOthers: "las otras notas afinadas",
       meansForYou: "Lo que esto significa para ti:",
       yourRange: "Tu rango vocal:",
       rangeAlt: "Gráfica de tu rango vocal",
@@ -614,15 +663,10 @@ const translations = {
       startWorkout: "Empieza tu entrenamiento vocal gratis",
       orBook: "O reserva una sesión individual · $40",
       whatsNext: "¿Qué sigue? →",
-      seeDetails: "Ver los detalles",
-      hideDetails: "Ocultar los detalles",
       nextUp: "Tu siguiente paso",
       gymLine: "Una app gratis que entrena tu voz. Cantas y ves qué notas te salieron bien.",
       gymSub: "Tu primer entrenamiento empieza en tu nivel. No hay que descargar nada.",
       startWorkoutShort: "Empezar mi entrenamiento gratis",
-      yourRounds: "Tus rondas",
-      whatYouWrote: "Lo que escribiste",
-      fullReport: "El informe completo está en tu correo.",
       backAria: "Volver a tu resultado",
       redoTest: "Repetir la prueba",
       gymAlt: "The Voicebuilding Gym",
@@ -2723,8 +2767,95 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // ── The new ending: screen 1 (result, or the details), screen 2 (the Gym). Nothing here is measured again: it only shows what the server sent
-  // (title, moment, long-note and what-you-wrote texts) and the rounds the browser already scored (ladderState). ──
+  // ── The new ending: screen 1 (result, or every round), screen 2 (the Gym). Nothing here is measured again: it draws the `card` the server
+  // sent (lights, title, focus round, rows, what-you-wrote). An older server sends no card: cardFromLadder builds the same card from the rounds scored here. ──
+  const ENDING_LIGHT_CLASS = { clean: '', miss: 'miss', off: 'off' };
+
+  // One light: a circle with the round number. state = clean | miss | off
+  function vaLightHtml(state, n) {
+    return `<i class="${ENDING_LIGHT_CLASS[state] || ''}" aria-hidden="true">${n}</i>`;
+  }
+
+  // One round as dots. notes: one char per note (o landed, L low, H high, x unread). size: '' | 'big'. Words from card.labels.
+  function vaDotsHtml(notes, labels, size, dashed) {
+    const word = { L: labels.low, H: labels.high };
+    const dense = size === 'big' && notes.length > 8 ? ' dense' : '';
+    const ks = notes.split('').map((c) => (dashed ? 'x' : c));
+    const top = size === 'big tall' && ks.includes('H') ? ' hastop' : '';   // room for the word over the line, under the box's title
+    return `<div class="notes ${size || ''}${dense}${top}" aria-hidden="true">${ks.map((k, i) => {
+      const cls = k === 'L' ? 'l' : k === 'H' ? 'h' : k === 'x' ? 'x' : '';
+      let em = '';
+      if (word[k] && ks[i - 1] !== k) {             // the word goes once, on the first dot of its run
+        let run = 1;
+        while (ks[i + run] === k) run++;
+        em = `<em style="--run:${run}">${word[k]}</em>`;
+      }
+      return `<span class="${cls}">${em}</span>`;
+    }).join('')}</div>`;
+  }
+
+  // Plain words for a screen reader: which notes of a round missed, and how
+  function vaRoundAria(row, labels) {
+    const head = labels.round.replace('{r}', row.rung);
+    if (row.unread) return `${head}: ${labels.unread}`;
+    const bits = [];
+    row.notes.split('').forEach((c, i) => {
+      if (c === 'L') bits.push(vaT('ariaNote', { i: i + 1, w: labels.low }));
+      else if (c === 'H') bits.push(vaT('ariaNote', { i: i + 1, w: labels.high }));
+      else if (c === 'x') bits.push(vaT('ariaNoteX', { i: i + 1 }));
+    });
+    if (!bits.length) return `${head}: ${vaT('ariaAllLanded')}`;
+    return `${head}: ${bits.join(', ')}${row.notes.includes('o') ? `, ${vaT('ariaOthers')}` : ''}`;
+  }
+
+  // Same card as the server's, from the rounds scored in this browser (only for a server that sends a title but no card)
+  function cardFromLadder(data, isClient) {
+    const es = VA_LANG === 'es';
+    const rounds = (ladderState.rungResults || []).filter((r) => !r.silent).slice().sort((a, b) => a.rung - b.rung);
+    const rows = rounds.map((r) => {
+      const ns = r.notes || [];
+      let notes = '';
+      if (ns.length) {
+        notes = ns.map((n) => {
+          if (n.hit) return 'o';
+          if (!(n.sung_hz > 0 && n.target_hz > 0)) return 'x';
+          const c = 1200 * Math.log2(n.sung_hz / n.target_hz);   // the plain direction, never folded (as the server's card)
+          return c > 0 ? 'H' : c < 0 ? 'L' : 'x';
+        }).join('');
+      } else {
+        const hit = r.notes_hit || 0, total = r.notes_total || 0;
+        notes = 'o'.repeat(hit) + 'x'.repeat(Math.max(0, total - hit));
+      }
+      return { rung: r.rung, clean: r.stars === 3, notes: notes, unread: !!r.unread_singing };
+    });
+    const sung = new Set(rows.map((r) => r.rung)), cleanSet = new Set(rows.filter((r) => r.clean).map((r) => r.rung));
+    const lights = Array.from({ length: 7 }, (_, i) => (!sung.has(i + 1) ? 'off' : cleanSet.has(i + 1) ? 'clean' : 'miss'));
+    const k = cleanSet.size, last = rows.length ? rows[rows.length - 1].rung : 0;
+    const early = last > 0 && last < 7, all = rows.length === 7 && k === 7;
+    let title;
+    if (early) {
+      let contiguous = true;
+      for (let i = 1; i <= k; i++) if (!cleanSet.has(i)) contiguous = false;
+      const stop = es ? `Paramos en la ronda ${last}.` : `We stopped at round ${last}.`;
+      if (contiguous) title = k === 0 ? stop : (k === 1 ? (es ? 'Ronda 1 afinada.' : 'Round 1 clean.') : (es ? `Rondas 1 a ${k} afinadas.` : `Rounds 1 to ${k} clean.`)) + '\n' + stop;
+      else title = (es ? (k === 1 ? '1 ronda afinada.' : `${k} rondas afinadas.`) : (k === 1 ? '1 round clean.' : `${k} rounds clean.`)) + '\n' + stop;
+      if (rows[rows.length - 1].clean) title = title.split('\n')[0];   // the last round sung was clean: nothing stopped there
+    } else if (k === 0) title = es ? 'Cantaste las 7 rondas' : 'You sang all 7 rounds';
+    else title = es ? `${k} de 7 rondas afinadas` : `${k} of 7 rounds clean`;
+    const focusRow = (early && !rows[rows.length - 1].clean) ? rows[rows.length - 1] : (all ? null : (rows.find((r) => !r.clean) || null));
+    const wroteText = ((document.getElementById('vocalDifficultyField') || {}).value || '').replace(/\s+/g, ' ').trim();
+    const wroteLine = es ? (isClient ? 'Una grabación de celular no puede mostrar eso. Lo trabajamos en nuestra sesión.' : 'Una grabación de celular no puede mostrar eso. Una sesión en vivo sí.')
+      : (isClient ? "A phone recording can't show that. We'll work on it in our session." : "A phone recording can't show that. A live session can.");
+    return {
+      lights: lights, title: title,
+      focus: focusRow ? { rung: focusRow.rung, notes: focusRow.notes, unread: focusRow.unread } : null,
+      line: early ? (es ? 'Tu primer entrenamiento empieza en tu nivel.' : 'Your first workout starts at your level.') : (all ? (es ? 'Todas las notas afinadas.' : 'Every note landed.') : null),
+      rows: rows, early_stop: early, all_clean: all,
+      wrote: wroteText ? { text: wroteText.length > 140 ? wroteText.slice(0, 140).trimEnd() + '…' : wroteText, line: wroteLine } : null,
+      labels: es ? { low: 'baja', high: 'alta', unread: 'No pudimos leer esta ronda.', round: 'Ronda {r}' } : { low: 'low', high: 'high', unread: "We couldn't read this round.", round: 'Round {r}' },
+    };
+  }
+
   function renderResultScreens(data, submittedEmail, gymUrl, isClientMode) {
     const waiting = document.getElementById('analysisWaiting');
     if (waiting) waiting.style.display = 'none';
@@ -2732,31 +2863,36 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const root = document.getElementById('resultApp');
     document.body.classList.add('stage-result');
     window.scrollTo(0, 0);
-    let view = 'result';   // 'result' | 'details' | 'next'
+    const card = data.card || cardFromLadder(data, isClientMode);
+    const labels = card.labels;
+    const q = new URLSearchParams(location.search);
+    let view = IS_LOCAL && q.get('view') === 'details' ? 'details' : 'result';   // 'result' | 'details' | 'next'
 
     const dots = (n) => `<div class="dots" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map((i) => {
       const cls = i === n ? 'on' : (i < n ? 'done' : '');
       return `<i class="${cls}"></i>`;
     }).join('')}</div>`;
 
-    // The rounds the person sang: clean = three stars (the same count as the headline). A round never reached is not drawn.
-    const rounds = (ladderState.rungResults || []).slice().sort((a, b) => a.rung - b.rung);
-    const roundsBox = rounds.length ? `<div class="rs-box"><b>${esc(vaT('yourRounds'))}</b>
-        <div class="rs-rounds">${rounds.map((r) => `<i class="${r.stars === 3 ? '' : 'miss'}">${r.rung}</i>`).join('')}</div></div>` : '';
-    const wroteBox = data.told_us ? `<div class="rs-box"><b>${esc(vaT('whatYouWrote'))}</b><p>${escText(String(data.told_us).replace(/^(You wrote|Escribiste):\s*/, ''))}</p></div>` : '';
-    // One note, or (for the patterns other than solid_foundation) the pattern's name with its explanation
-    let noteBox = '';
-    if (data.voice_line) {
-      noteBox = `<div class="rs-box"><b>${esc(vaT('longNote'))}</b><p>${escText(`${data.voice_line} ${data.voice_note || ''}`.trim())}</p></div>`;
-    } else if (data.pattern !== 'solid_foundation' && (data.label || data.explanation)) {
-      noteBox = `<div class="rs-box"><b>${escText(data.label || data.pattern)}</b>${data.explanation ? `<p>${escText(data.explanation).replace(/\n+/g, '<br><br>')}</p>` : ''}</div>`;
+    const titleLines = String(card.title).split('\n');
+    const titleHtml = `<h1 class="rs-h1${titleLines.length > 1 ? ' two' : ''}">${titleLines.map(escText).join('<br>')}</h1>`;
+    const lightsAria = card.lights.map((s, i) => `${labels.round.replace('{r}', i + 1)}: ${vaT(s === 'clean' ? 'lightClean' : s === 'miss' ? 'lightMiss' : 'lightOff')}`).join('. ');
+    const lightsHtml = `<div class="lights" role="img" aria-label="${esc(lightsAria)}">${card.lights.map((s, i) => vaLightHtml(s, i + 1)).join('')}</div>`;
+    const unreadHtml = `<div class="unread-note">${escText(labels.unread)}</div>`;
+
+    function focusHtml() {
+      const f = card.focus;
+      if (!f) return '';
+      const aria = vaRoundAria(f, labels);
+      return `<div class="moment" aria-label="${esc(aria)}" role="group"><b>${escText(labels.round.replace('{r}', f.rung))}</b>${vaDotsHtml(f.notes, labels, 'big tall', f.unread)}${f.unread ? unreadHtml : ''}</div>`;
     }
 
-    const head = `<div class="rs-body">
-        <div class="rs-kicker">${esc(vaT('resultKicker'))}</div>
-        <h1 class="rs-h1">${escText(data.title)}</h1>
-        ${data.moment ? `<p class="rs-one">${escText(data.moment)}</p>` : ''}
-      </div>`;
+    function rowsHtml() {
+      return `<div class="rows">${card.rows.map((r) => {
+        const tall = !r.unread && /[LH]/.test(r.notes);
+        return `<div class="row" role="group" aria-label="${esc(vaRoundAria(r, labels))}">${vaLightHtml(r.clean ? 'clean' : 'miss', r.rung)}
+          <div class="rowdots">${vaDotsHtml(r.notes, labels, tall ? 'tall' : '', r.unread)}${r.unread ? unreadHtml : ''}</div></div>`;
+      }).join('')}</div>`;
+    }
 
     function draw() {
       if (view === 'next') {
@@ -2771,60 +2907,79 @@ if (ES_PUBLIC || VA_LANG === 'es') {
             ${isClientMode ? '' : `<a class="rs-quiet" href="https://nandovocalcoach.com/#booking">${esc(vaT('orBook'))}</a>`}
           </div>`;
         document.getElementById('rsBack').addEventListener('click', () => { view = 'result'; draw(); });
-      } else if (view === 'details') {
-        root.innerHTML = `
-          <div class="top">${dots(4)}</div>
-          <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
-            ${head}
-            <div class="rs-details">
-              ${roundsBox}${wroteBox}${noteBox}
-            </div>
-            <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
-            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
-            <div class="rs-tiny">${esc(vaT('fullReport'))}</div>
-            <button type="button" class="rs-quiet" id="rsDetails" style="margin-top:-6px;">${esc(vaT('hideDetails'))}</button>
-          </div>`;
-        document.getElementById('rsRedo').addEventListener('click', tryAgain);
-        document.getElementById('rsDetails').addEventListener('click', () => { view = 'result'; draw(); });
-        document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
-      } else {
-        root.innerHTML = `
-          <div class="top">${dots(4)}</div>
-          <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
-            <div class="rs-coach"><img src="${COACH_URL}star-thumbs.webp" alt=""></div>
-            ${head}
-            <button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
-            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>
-            <button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('seeDetails'))}</button>
-          </div>`;
-        document.getElementById('rsDetails').addEventListener('click', () => { view = 'details'; draw(); });
-        document.getElementById('rsRedo').addEventListener('click', tryAgain);
-        document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
+        return;
       }
+      const buttons = `<button type="button" class="rs-btn" id="rsNext">${esc(vaT('whatsNext'))}</button>
+            <button type="button" class="rs-btn ghost" id="rsRedo">${esc(vaT('redoTest'))}</button>`;
+      if (view === 'details') {
+        const w = card.wrote;
+        root.innerHTML = `
+          <div class="top">${dots(4)}</div>
+          <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
+            <div class="rs-kicker c">${esc(vaT('resultKicker'))}</div>
+            ${titleHtml.replace('rs-h1', 'rs-h1 small')}
+            <div class="rs-details">
+              ${rowsHtml()}
+              ${w ? `<div class="rs-box"><b>${esc(vaT('youWrote'))}</b><p>“${escText(w.text)}”<br>${escText(w.line)}</p></div>` : ''}
+            </div>
+            ${buttons}
+            <button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('back'))}</button>
+          </div>`;
+        document.getElementById('rsDetails').addEventListener('click', () => { view = 'result'; draw(); });
+      } else {
+        const hasLine = !!card.line;
+        root.innerHTML = `
+          <div class="top">${dots(4)}</div>
+          <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
+            <div class="rs-coach"><img src="${COACH_URL}${card.early_stop ? 'start-clap' : 'star-thumbs'}.webp" alt=""></div>
+            <div class="rs-kicker c">${esc(vaT('resultKicker'))}</div>
+            ${lightsHtml}
+            ${titleHtml}
+            ${focusHtml()}
+            ${hasLine ? `<p class="rs-line">${escText(card.line)}</p>` : ''}
+            ${buttons}
+            ${card.early_stop ? '' : `<button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('seeEvery'))}</button>`}
+          </div>`;
+        const d = document.getElementById('rsDetails');
+        if (d) d.addEventListener('click', () => { view = 'details'; draw(); });
+      }
+      document.getElementById('rsRedo').addEventListener('click', tryAgain);
+      document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
     }
     draw();
   }
 
   // Test switch, localhost only: ?result=1 shows the result screens with made-up data, no server needed.
-  // Options: &lang=es, &pattern=tense (else solid foundation), &client=1, &rounds=5 (clean of 7) &sung=7 (rounds reached), &old=1 (no headline: the old long card).
+  // Options: &lang=es, &client=1, &rounds=5 (clean of 7) &sung=7 (rounds reached), &pattern=tense (old long card only), &old=1 (no headline: the old long card),
+  // &card64=<base64 of a card JSON> shows that exact card, &view=details opens on "See every round".
+  const FAKE_NOTES = ['ooo', 'ooo', 'ooooo', 'oooo', 'ooooooooo', 'ooLoooo', 'oooHLo'];
+  function fakeCard(q) {
+    const es = VA_LANG === 'es';
+    const sung = Math.max(1, Math.min(7, parseInt(q.get('sung') || '7', 10)));
+    const clean = Math.max(0, Math.min(sung, parseInt(q.get('rounds') || '5', 10)));
+    // clean rounds are the first ones; the rest get a missed note
+    ladderState.rungResults = Array.from({ length: sung }, (_, i) => {
+      const ok = i < clean, notes = FAKE_NOTES[i].split('').map((c, j) => ({ hit: c === 'o', sung_hz: c === 'L' ? 200 : c === 'H' ? 240 : 220, target_hz: 220 + 0 * j }));
+      if (!ok && !/[LH]/.test(FAKE_NOTES[i])) notes[1] = { hit: false, sung_hz: 200, target_hz: 220 };
+      return { rung: i + 1, stars: ok ? 3 : 1, notes: ok ? notes.map((n) => ({ hit: true })) : notes, unread_singing: false };
+    });
+    return cardFromLadder({}, !!q.get('client'));
+  }
   function fakeResults() {
     const q = new URLSearchParams(location.search);
     const es = VA_LANG === 'es', tense = q.get('pattern') === 'tense';
-    const sung = Math.max(1, Math.min(7, parseInt(q.get('sung') || '7', 10)));
-    const clean = Math.max(0, Math.min(sung, parseInt(q.get('rounds') || '5', 10)));
-    ladderState.rungResults = Array.from({ length: sung }, (_, i) => ({ rung: i + 1, rung_name: RUNG_PATTERNS[i].name, stars: i < clean ? 3 : 1, notes: [], contour: [] }));
+    let card = null;
+    if (!q.get('old')) {
+      if (q.get('card64')) { try { card = JSON.parse(decodeURIComponent(escape(atob(q.get('card64'))))); } catch (e) { card = null; } }
+      if (!card) card = fakeCard(q);
+    }
     const data = {
       status: 'done', pattern: tense ? 'tense_voice' : 'solid_foundation', is_client: q.get('client') ? 'yes' : 'no',
       label: tense ? (es ? 'Voz tensa' : 'Tense Voice') : (es ? 'Base sólida' : 'Solid Foundation'),
-      explanation: tense ? (es ? 'Se siente apretado cada vez que intentas subir. La garganta se bloquea y la nota se quiebra o sale forzada.\n\nLo que encontramos apunta a tensión: la voz trabaja más de lo necesario.' : 'It feels tight every time you try to go higher. The throat locks up, and the note either cracks or comes out forced.\n\nWhat we found in your test points to tension: the voice is working harder than it needs to.') : '',
-      title: clean === 0 ? (es ? 'Tu primera habilidad por entrenar: afinar las notas' : 'Your first skill to build: matching notes') : (es ? `Cantaste ${clean} de ${sung} rondas afinadas` : `You sang ${clean} of ${sung} rounds clean`),
-      moment: es ? 'Ronda 6: la nota 3 quedó un poco bajita.' : 'Round 6: note 3 came out a bit low.',
-      voice_line: tense ? null : (es ? 'Tu nota sostenida se mantuvo estable y el sonido salió claro, sin aspereza.' : 'Your held note stayed steady and the sound came through clear, not rough.'),
-      voice_note: tense ? null : (es ? 'Es una sola nota grabada con un celular. No nos dice cómo se siente tu voz ni cómo se porta en una canción.' : 'That is one note on a phone mic. It can\'t tell us how your voice feels or how it behaves in a song.'),
-      told_us: es ? 'Escribiste: “Mi voz se quiebra cuando subo”. Esta prueba no puede medir eso con una grabación de celular. Eso es lo que escucho en una sesión.' : 'You wrote: “My voice cracks when I go up.” This test can\'t measure that from a phone recording. That is what I listen for in a session.',
-      gym_token: 'fake',
+      explanation: tense ? (es ? 'Se siente apretado cada vez que intentas subir.' : 'It feels tight every time you try to go higher.') : '',
+      title: card ? card.title : null, card: card, gym_token: 'fake',
     };
-    if (q.get('old')) { data.title = null; data.moment = null; data.tips = ['Tip one', 'Tip two']; data.explanation = data.explanation || 'The old long card explanation.'; }
+    if (q.get('old')) { data.tips = ['Tip one', 'Tip two']; data.explanation = data.explanation || 'The old long card explanation.'; }
     return data;
   }
   if (IS_LOCAL && new URLSearchParams(location.search).get('result')) {
