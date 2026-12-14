@@ -2522,25 +2522,49 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     if (!notes.length) return '';
     const sing = r.sing_sec || 6;
     const toSt = (hz) => 12 * Math.log2(hz / 220);
+    // x frames the notes: first start - 0.4 s .. last end + 0.4 s (whole window when a note has no times)
+    let t0 = 0, t1 = sing;
+    if (notes.every(n => typeof n.t_start === 'number' && typeof n.t_end === 'number')) {
+      const a = Math.max(0, Math.min(...notes.map(n => n.t_start)) - 0.4);
+      const b = Math.min(sing, Math.max(...notes.map(n => n.t_end)) + 0.4);
+      if (b - a > 0.2) { t0 = a; t1 = b; }
+    }
+    // Drawn line only: per run of voiced points, median of 5, twice (windows shrink at the run edges), so held notes stay flat
+    // and the steps between them stay steep; runs of 1-2 stay
+    const med = (v) => v.slice().sort((p, q) => p - q)[v.length >> 1];
+    const smooth = (v) => {
+      const n = v.length;
+      if (n < 3) return v.slice();
+      const pass = (w) => w.map((_, i) => { const h = Math.min(2, i, n - 1 - i); return med(w.slice(i - h, i + h + 1)); });
+      return pass(pass(v));
+    };
+    const pts = [];
+    let run = [];
+    const flush = () => {
+      if (run.length) { const sm = smooth(run.map(p => p.st)); run.forEach((p, i) => pts.push(p.t >= t0 && p.t <= t1 ? { t: p.t, st: sm[i] } : null)); }
+      run = [];
+    };
+    contour.forEach(c => { if (!c.hz || typeof c.t !== 'number') { flush(); pts.push(null); } else run.push({ t: c.t, st: toSt(c.hz) }); });
+    flush();
     let lo = Math.min(...notes.map(n => toSt(n.target_hz)));
     let hi = Math.max(...notes.map(n => toSt(n.target_hz)));
-    contour.forEach(c => { if (c.hz) { const st = toSt(c.hz); lo = Math.min(lo, st); hi = Math.max(hi, st); } });
+    pts.forEach(p => { if (p) { lo = Math.min(lo, p.st); hi = Math.max(hi, p.st); } });
     lo -= 1.5; hi += 1.5;
-    const x = (t) => padX + Math.max(0, Math.min(1, t / sing)) * (W - 2 * padX);
+    const x = (t) => padX + Math.max(0, Math.min(1, (t - t0) / (t1 - t0))) * (W - 2 * padX);
     const y = (st) => H - padY - ((st - lo) / (hi - lo)) * (H - 2 * padY);
     const seg = sing / notes.length;
     const bars = notes.map((n, i) => {
-      const t0 = n.t_start != null ? n.t_start : i * seg;
-      const t1 = n.t_end   != null ? n.t_end   : (i + 1) * seg;
+      const a0 = n.t_start != null ? n.t_start : i * seg;
+      const a1 = n.t_end   != null ? n.t_end   : (i + 1) * seg;
       const col = n.hit ? '#22c55e' : '#f59e0b';
       // Result card view: landed = filled bar, missed = outline only, so the two differ by shape and not only by colour
-      if (card) return `<rect x="${x(t0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 5).toFixed(1)}" width="${Math.max(3, x(t1) - x(t0) - 1).toFixed(1)}" height="10" rx="4" ${n.hit ? `fill="${col}" fill-opacity="0.8"` : 'fill="none" stroke="#fff" stroke-width="2"'}/>`;
-      return `<rect x="${x(t0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 4).toFixed(1)}" width="${Math.max(3, x(t1) - x(t0) - 1).toFixed(1)}" height="8" rx="3" fill="${col}" fill-opacity="0.55"/>`;
+      if (card) return `<rect x="${x(a0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 5).toFixed(1)}" width="${Math.max(3, x(a1) - x(a0) - 1).toFixed(1)}" height="10" rx="4" ${n.hit ? `fill="${col}" fill-opacity="0.8"` : 'fill="none" stroke="#fff" stroke-width="2"'}/>`;
+      return `<rect x="${x(a0).toFixed(1)}" y="${(y(toSt(n.target_hz)) - 4).toFixed(1)}" width="${Math.max(3, x(a1) - x(a0) - 1).toFixed(1)}" height="8" rx="3" fill="${col}" fill-opacity="0.55"/>`;
     }).join('');
     let d = '', pen = false;
-    contour.forEach(c => {
-      if (!c.hz) { pen = false; return; }
-      d += `${pen ? 'L' : 'M'}${x(c.t).toFixed(1)} ${y(toSt(c.hz)).toFixed(1)} `;
+    pts.forEach(p => {
+      if (!p) { pen = false; return; }
+      d += `${pen ? 'L' : 'M'}${x(p.t).toFixed(1)} ${y(p.st).toFixed(1)} `;
       pen = true;
     });
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" ${card ? 'aria-hidden="true"' : `role="img" aria-label="${vaT('roundAria', { n: r.rung })}"`} style="display:block; background:rgba(255,255,255,0.04); border-radius:8px;">
