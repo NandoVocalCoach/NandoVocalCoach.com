@@ -154,8 +154,8 @@
     .rs-btn.ghost { background: transparent; color: #D1D5DB; border: 2px solid #4B5563; min-height: 46px; font-size: 22px; }
     .rs-quiet { background: none; border: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-align: center; flex: none; padding: 4px; cursor: pointer; align-self: center; }
     .rs-tiny { font-size: 12px; font-weight: 500; color: #6B7280; text-align: center; flex: none; }
-    .rs-s1 { gap: 12px; }
-    .rs-s1 .rs-coach { flex: 1 1 0; min-height: 36px; display: flex; align-items: flex-end; justify-content: center; }
+    .rs-s1 { gap: 12px; justify-content: center; }
+    .rs-s1 .rs-coach { flex: 0 1 300px; min-height: 36px; display: flex; align-items: flex-end; justify-content: center; }
     .rs-s1 .rs-coach img { height: 100%; max-height: 300px; max-width: 100%; object-fit: contain; }
     .rs-kicker.c { text-align: center; flex: none; }
     .rs-h1 { text-align: center; flex: none; }
@@ -192,6 +192,9 @@
     .row { display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--line); }
     .row:last-child { border-bottom: none; }
     .row > i { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); color: #0d0d0d; font-style: normal; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+    .lights button { background: none; border: none; padding: 0; border-radius: 50%; cursor: pointer; flex: none; outline-offset: 3px; }
+    .lights button.sel { outline: 2px solid #fff; }
+    .moment .rowgraph { width: 100%; flex: none; }
     .rs-cap { font-size: 13px; line-height: 1.35; color: var(--muted); text-align: center; flex: none; }
     .row.g { padding: 8px 0; align-items: center; } .rowgraph { flex: 1; min-width: 0; }
     .rowdots { min-width: 0; padding: 0 6px; }
@@ -460,6 +463,7 @@ const translations = {
       roundN: "Round {n}: {name}",
       yourPitch: "Your Pitch Matching",
       hideRounds: "Hide rounds ▴",
+      tapRound: "Tap a round to see it.",
       graphCaption: "The orange line is your voice. A filled bar is a note you landed, an outlined bar slipped.",
       barsCaption: "Bars are the notes you heard (green = you landed it, amber = it slipped). The orange line is your voice.",
       seeRounds: "See each round ▾",
@@ -643,6 +647,7 @@ const translations = {
       roundN: "Ronda {n}: {name}",
       yourPitch: "Tu prueba de afinación",
       hideRounds: "Ocultar rondas ▴",
+      tapRound: "Toca una ronda para verla.",
       graphCaption: "La línea naranja es tu voz. Una barra llena es una nota que lograste, una barra con borde se escapó.",
       barsCaption: "Las barras son las notas que oíste (verde = la lograste, ámbar = se escapó). La línea naranja es tu voz.",
       seeRounds: "Ver cada ronda ▾",
@@ -2883,13 +2888,22 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     const titleHtml = `<h1 class="rs-h1${titleLines.length > 1 ? ' two' : ''}">${titleLines.map(escText).join('<br>')}</h1>`;
     const lightsAria = card.lights.map((s, i) => `${labels.round.replace('{r}', i + 1)}: ${vaT(s === 'clean' ? 'lightClean' : s === 'miss' ? 'lightMiss' : 'lightOff')}`).join('. ');
     const lightsHtml = `<div class="lights" role="img" aria-label="${esc(lightsAria)}">${card.lights.map((s, i) => vaLightHtml(s, i + 1)).join('')}</div>`;
+    // On the result screen a sung round's light is a button: it shows that round in the box below
+    let sel = card.focus ? card.focus.rung : (card.rows.length ? card.rows[card.rows.length - 1].rung : 0);
+    const tapLightsHtml = () => `<div class="lights" role="group" aria-label="${esc(lightsAria)}">${card.lights.map((s, i) => {
+      if (!card.rows.some((r) => r.rung === i + 1)) return vaLightHtml(s, i + 1);
+      return `<button type="button" class="${sel === i + 1 ? 'sel' : ''}" data-r="${i + 1}" aria-pressed="${sel === i + 1}" aria-label="${esc(labels.round.replace('{r}', i + 1))}">${vaLightHtml(s, i + 1)}</button>`;
+    }).join('')}</div>`;
     const unreadHtml = `<div class="unread-note">${escText(labels.unread)}</div>`;
 
     function focusHtml() {
-      const f = card.focus;
+      const f = card.rows.find((r) => r.rung === sel);
       if (!f) return '';
-      const aria = vaRoundAria(f, labels);
-      return `<div class="moment" aria-label="${esc(aria)}" role="group"><b>${escText(labels.round.replace('{r}', f.rung))}</b>${vaDotsHtml(f.notes, labels, 'big tall', f.unread)}${f.unread ? unreadHtml : ''}</div>`;
+      const aria = vaRoundAria(f, labels), g = graphFor(f);
+      const hint = card.rows.length > 1 ? `<p class="rs-cap">${esc(vaT('tapRound'))}</p>` : '';
+      const title = `<b>${escText(labels.round.replace('{r}', f.rung))}</b>`;
+      if (g) return `${hint}<div class="moment" aria-label="${esc(aria)}" role="group">${title}<div class="rowgraph">${g}</div></div><p class="rs-cap">${esc(vaT('graphCaption'))}</p>`;
+      return `${hint}<div class="moment" aria-label="${esc(aria)}" role="group">${title}${vaDotsHtml(f.notes, labels, 'big tall', f.unread)}${f.unread ? unreadHtml : ''}</div>`;
     }
 
     // The real graph of a round (from this browser's scored round), or '' when it has none: a reload, a test card
@@ -2948,15 +2962,15 @@ if (ES_PUBLIC || VA_LANG === 'es') {
           <div class="rs-s1" style="display:flex;flex-direction:column;flex:1;min-height:0;gap:12px;">
             <div class="rs-coach"><img src="${COACH_URL}${card.early_stop ? 'start-clap' : 'star-thumbs'}.webp" alt=""></div>
             <div class="rs-kicker c">${esc(vaT('resultKicker'))}</div>
-            ${lightsHtml}
+            ${tapLightsHtml()}
             ${titleHtml}
             ${focusHtml()}
             ${hasLine ? `<p class="rs-line">${escText(card.line)}</p>` : ''}
             ${buttons}
-            ${card.early_stop ? '' : `<button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('seeEvery'))}</button>`}
+            <button type="button" class="rs-quiet" id="rsDetails">${esc(vaT('seeEvery'))}</button>
           </div>`;
-        const d = document.getElementById('rsDetails');
-        if (d) d.addEventListener('click', () => { view = 'details'; draw(); });
+        document.getElementById('rsDetails').addEventListener('click', () => { view = 'details'; draw(); });
+        root.querySelectorAll('.lights button').forEach((b) => b.addEventListener('click', () => { sel = +b.dataset.r; draw(); }));
       }
       document.getElementById('rsRedo').addEventListener('click', tryAgain);
       document.getElementById('rsNext').addEventListener('click', () => { view = 'next'; draw(); });
