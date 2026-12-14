@@ -2529,13 +2529,14 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       const b = Math.min(sing, Math.max(...notes.map(n => n.t_end)) + 0.4);
       if (b - a > 0.2) { t0 = a; t1 = b; }
     }
-    // Drawn line only: per run of voiced points, median of 5 then mean of 3 (windows shrink at the run edges); runs of 1-2 stay
+    // Drawn line only: per run of voiced points, median of 5, twice (windows shrink at the run edges), so held notes stay flat
+    // and the steps between them stay steep; runs of 1-2 stay
     const med = (v) => v.slice().sort((p, q) => p - q)[v.length >> 1];
     const smooth = (v) => {
       const n = v.length;
       if (n < 3) return v.slice();
-      const m = v.map((_, i) => { const h = Math.min(2, i, n - 1 - i); return med(v.slice(i - h, i + h + 1)); });
-      return m.map((_, i) => { const h = Math.min(1, i, n - 1 - i); const w = m.slice(i - h, i + h + 1); return w.reduce((p, q) => p + q, 0) / w.length; });
+      const pass = (w) => w.map((_, i) => { const h = Math.min(2, i, n - 1 - i); return med(w.slice(i - h, i + h + 1)); });
+      return pass(pass(v));
     };
     const pts = [];
     let run = [];
