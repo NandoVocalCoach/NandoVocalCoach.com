@@ -2320,10 +2320,9 @@ if (ES_PUBLIC || VA_LANG === 'es') {
         const placementRung = ladderState.rungResults.reduce((max, r) => r.stars >= 3 ? Math.max(max, r.rung) : max, 0);
         const exerciseUrl = { tier, rungReached, placementRung, rootHz: ladderState.rootHz };
 
-        // Waiting screen: pitch result first (already scored in the browser),
-        // then a status line with a live timer, then rotating facts.
+        // Waiting screen: a status line with a live timer, then rotating facts. No pitch result here:
+        // it flashed for a second before the result screen replaced it (Nando 2026-12-14).
         formSection.innerHTML = `
-          <div id="pitchSummary"></div>
           <div id="analysisWaiting" style="padding: 10px 0; text-align: center;">
             <h2 style="margin-bottom: 12px;">${vaT('analyzing')}</h2>
             <div id="analysisDots" style="display:flex; justify-content:center; gap:8px; margin-bottom: 14px;">
@@ -2345,8 +2344,6 @@ if (ES_PUBLIC || VA_LANG === 'es') {
           </div>
           <div id="analysisResults" style="display:none;"></div>
         `;
-
-        renderPitchSummary(document.getElementById('pitchSummary'));
 
         // Animate the dots
         let dotFrame = 0;
@@ -2876,6 +2873,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     window.scrollTo(0, 0);
     const card = data.card || cardFromLadder(data, isClientMode);
     const labels = card.labels;
+    if (card.all_clean) launchConfetti();
     const q = new URLSearchParams(location.search);
     let view = IS_LOCAL && q.get('view') === 'details' ? 'details' : 'result';   // 'result' | 'details' | 'next'
 
