@@ -453,6 +453,9 @@
         .gym-cta { max-width: 420px; margin: 0 auto; }
         .hero-vertical { max-width: none; width: auto; padding: 0 0 0.75rem !important; }
         .hero-vertical video { border-radius: 12px !important; aspect-ratio: 9 / 16; height: 42vh; max-height: 420px; width: auto !important; margin: 0 auto; }
+        .hero-pair { display: flex; gap: 1rem; justify-content: center; }
+        @media (max-width: 600px) { .hero-pair { gap: 0.5rem; } .hero-pair video { height: auto !important; width: 44vw !important; } .hero-pair .hero-cap { font-size: 0.75rem; } }
+        .hero-pair .hero-clip { display: flex; flex-direction: column; align-items: center; }
         .hero-cap { text-align: center; font-size: 0.85rem; color: #ccc; margin-top: 0.5rem; }
         .hero-cap b { color: #fff; } .hero-cap span { display: block; opacity: 0.75; }
         .gig-video { max-width: 520px; margin: 1.25rem auto 0; }
@@ -549,9 +552,15 @@
             <h1 data-phrase-key="heroH1">Hear or feel a difference in your first session.</h1>
             <p data-phrase-key="heroSub">If you don't, full refund.</p>
         </div>
-        <div class="hero-video-wrap hero-vertical">
-            <video controls preload="metadata" playsinline poster="Media/landing/first-sessions-home-poster.jpg" src="Media/landing/first-sessions-home.mp4"></video>
-            <p class="hero-cap" data-phrase-key="heroCap"><b>Jayden</b>, beginner · <b>Trevor</b>, 22 years gigging<span>Both in their first session</span></p>
+        <div class="hero-video-wrap hero-vertical hero-pair">
+            <div class="hero-clip">
+                <video controls preload="metadata" playsinline poster="Media/landing/first-session-jayden-poster.jpg" src="Media/landing/first-session-jayden.mp4"></video>
+                <p class="hero-cap" data-phrase-key="heroCapJayden"><b>Jayden</b>, beginner<span>First session</span></p>
+            </div>
+            <div class="hero-clip">
+                <video controls preload="metadata" playsinline poster="Media/landing/first-session-trevor-poster.jpg" src="Media/landing/first-session-trevor.mp4"></video>
+                <p class="hero-cap" data-phrase-key="heroCapTrevor"><b>Trevor</b>, 22 years gigging<span>First session</span></p>
+            </div>
         </div>
         <div class="hero-cta">
             <a class="home-btn js-book" href="#booking" data-phrase-key="heroBook">Book my first session · $40</a>
@@ -581,7 +590,7 @@
     <section id="doors">
         <h2>Where are you starting from?</h2>
         <div class="doors-grid">
-            <a class="door" href="/beginners"><b>I think I can't sing</b><span>You want to sing. You just don't dare to try yet.</span></a>
+            <a class="door" href="/beginners"><b>I think I can't sing</b><span>Want to sing? Not sure you can?</span></a>
             <a class="door" href="/tension"><b>My voice feels stuck</b><span>Your voice isn't weak. It's blocked by tension.</span></a>
         </div>
     </section>
@@ -794,7 +803,8 @@
                 gymBtn1: "Start with the free Vocal Analysis",
                 gymBtn2: "Open the Gym",
                 gymFine: "Free · English and Spanish",
-                heroCap: "<b>Jayden</b>, beginner · <b>Trevor</b>, 22 years gigging<span>Both in their first session</span>",
+                heroCapJayden: "<b>Jayden</b>, beginner<span>First session</span>",
+                heroCapTrevor: "<b>Trevor</b>, 22 years gigging<span>First session</span>",
                 gigCap: "What sessions look like",
                 heroH1: "Hear or feel a difference in your first session.",
                 heroSub: "If you don't, full refund.",
@@ -871,7 +881,8 @@
                 gymBtn1: "Empieza con el Análisis Vocal gratis",
                 gymBtn2: "Abrir el Gym",
                 gymFine: "Gratis · En inglés y en español",
-                heroCap: "<b>Jayden</b>, principiante · <b>Trevor</b>, 22 años en tarima<span>Los dos en su primera sesión</span>",
+                heroCapJayden: "<b>Jayden</b>, principiante<span>Primera sesión</span>",
+                heroCapTrevor: "<b>Trevor</b>, 22 años en tarima<span>Primera sesión</span>",
                 gigCap: "Así se ve una sesión",
                 heroH1: "Escucha o siente la diferencia en tu primera sesión.",
                 heroSub: "Si no, te devuelvo tu dinero.",
