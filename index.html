@@ -442,6 +442,24 @@
         .home-btn:hover { background: #e64500; }
         .home-btn-wa { margin-top: 10px; background: transparent; color: #25D366; border: 2px solid #25D366; font-size: 0.95rem; padding: 11px 16px; }
         .home-btn-wa:hover { background: transparent; }
+        .hero-intro h1, .hero-intro p { text-wrap: balance; }
+        #gym { max-width: 760px; text-align: center; }
+        #gym h2 { margin-bottom: 1rem; }
+        .gym-lead { font-size: 1.05rem; color: #ccc; margin-bottom: 1.25rem; text-wrap: balance; }
+        .gym-clip img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto 1.25rem; border-radius: 12px; }
+        .gym-points { list-style: none; text-align: left; max-width: 520px; margin: 0 auto 1.25rem; }
+        .gym-points li { background: #1a1a1a; border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 0.6rem; font-size: 0.95rem; color: #ccc; line-height: 1.45; }
+        .gym-points b { display: block; color: #fff; margin-bottom: 0.2rem; }
+        .gym-cta { max-width: 420px; margin: 0 auto; }
+        .hero-vertical { max-width: none; width: auto; padding: 0 0 0.75rem !important; }
+        .hero-vertical video { border-radius: 12px !important; aspect-ratio: 9 / 16; height: 42vh; max-height: 420px; width: auto !important; margin: 0 auto; }
+        .hero-cap { text-align: center; font-size: 0.85rem; color: #ccc; margin-top: 0.5rem; }
+        .hero-cap b { color: #fff; } .hero-cap span { display: block; opacity: 0.75; }
+        .gig-video { max-width: 520px; margin: 1.25rem auto 0; }
+        .gig-video video { width: 100%; border-radius: 10px; display: block; background: #000; }
+        .gig-video p { font-size: 0.85rem; color: #ccc; margin-top: 0.4rem; text-align: center; }
+        .home-btn-va { margin-top: 10px; background: transparent; color: #fff; border: 2px solid #fff; font-size: 0.95rem; padding: 11px 16px; }
+        .home-btn-va:hover { background: transparent; border-color: #FF5500; }
         .hero-fine { margin-top: 10px; font-size: 0.82rem; color: #aaa; }
         .hero-fine .stars { color: #ffb400; letter-spacing: 1px; }
         html[lang="es"] #doors { display: none; }
@@ -528,17 +546,16 @@
 
     <section id="hero">
         <div class="hero-intro">
-            <h1 data-phrase-key="heroH1">You can learn to sing.</h1>
-            <p data-phrase-key="heroSub">Your first session ($40) will show you how.</p>
+            <h1 data-phrase-key="heroH1">Hear or feel a difference in your first session.</h1>
+            <p data-phrase-key="heroSub">If you don't, full refund.</p>
         </div>
-        <div class="hero-video-wrap">
-            <video controls preload="metadata" playsinline>
-                <source src="gig.mp4" type="video/mp4">
-            </video>
+        <div class="hero-video-wrap hero-vertical">
+            <video controls preload="metadata" playsinline poster="Media/landing/first-sessions-home-poster.jpg" src="Media/landing/first-sessions-home.mp4"></video>
+            <p class="hero-cap" data-phrase-key="heroCap"><b>Jayden</b>, beginner · <b>Trevor</b>, 22 years gigging<span>Both in their first session</span></p>
         </div>
         <div class="hero-cta">
             <a class="home-btn js-book" href="#booking" data-phrase-key="heroBook">Book my first session · $40</a>
-            <a class="home-btn home-btn-wa js-contact" href="https://wa.me/573008630815?text=Hi%20Nando!%20I%20have%20a%20question." target="_blank" rel="noopener" data-phrase-key="heroWa">Not sure yet? Ask me on WhatsApp</a>
+            <a class="home-btn home-btn-va" href="https://nandovocalcoach.com/vocal-analysis?src=home-hero" data-phrase-key="heroVa">Not ready? Try the free Vocal Analysis</a>
             <p class="hero-fine" data-phrase-key="heroFine">55 min on Zoom · full refund · <span class="stars">★★★★★</span> 283 reviews</p>
         </div>
     </section>
@@ -548,6 +565,7 @@
         <span class="proof-stat" data-phrase-key="proofReviews"><strong>280+ reviews</strong></span>
         <span class="proof-stars">★★★★★</span>
         <span class="proof-stat" data-phrase-key="proofAverage">5.0 average</span>
+        <span class="proof-stat" data-phrase-key="proofCountries">Students in <strong>32 countries</strong></span>
     </div>
 
     <a id="whatsapp-fab" href="https://wa.me/573008630815" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
@@ -563,7 +581,7 @@
     <section id="doors">
         <h2>Where are you starting from?</h2>
         <div class="doors-grid">
-            <a class="door" href="/beginners"><b>I think I can't sing</b><span>You can learn to sing. Your first session shows you how.</span></a>
+            <a class="door" href="/beginners"><b>I think I can't sing</b><span>You want to sing. You just don't dare to try yet.</span></a>
             <a class="door" href="/tension"><b>My voice feels stuck</b><span>Your voice isn't weak. It's blocked by tension.</span></a>
         </div>
     </section>
@@ -575,13 +593,34 @@
             <li data-phrase-key="sessionS2">I explain how your voice works.</li>
             <li data-phrase-key="sessionS3">Warm-up and technique assessment, to find exactly what's limiting you.</li>
             <li data-phrase-key="sessionS4">We work on a song of your choice, so you leave with real improvements and a clear plan.</li>
+            <li data-phrase-key="sessionS5">I set up your Gym app, so you know what to practice the next day.</li>
         </ol>
         <div class="prep-box" data-phrase-key="sessionPrep"><strong>To prepare:</strong> karaoke versions of 2 songs you like, one you find tough and one easier.</div>
         <div class="practical">
             <div data-phrase-key="practical1"><b>Zoom, 55 min</b>From anywhere, on your laptop or phone.</div>
             <div data-phrase-key="practical2"><b>Recorded</b>Every session is recorded and sent to you.</div>
-            <div data-phrase-key="practical3"><b>Your time zone</b>Sessions fit US time zones. You pick your time after booking.</div>
+            <div data-phrase-key="practical3"><b>Your time zone</b>I've coached students in 32 countries. You pick your time after booking.</div>
             <div data-phrase-key="practical4"><b>Songs in any language</b>Sessions in English or Spanish. Your songs can be in any language, any style.</div>
+        </div>
+        <div class="gig-video">
+            <video controls preload="none" playsinline poster="Media/landing/gig-poster.jpg" src="gig.mp4"></video>
+            <p data-phrase-key="gigCap">What sessions look like</p>
+        </div>
+    </section>
+
+    <section id="gym">
+        <h2 data-phrase-key="gymTitle">The Voicebuilding Gym</h2>
+        <p class="gym-lead" data-phrase-key="gymLead">Your daily vocal workout. A couple of taps on your phone, and you always know what to practice.</p>
+        <div class="gym-clip" data-phrase-key="gymClip"><img src="Media/email/gym-clip-en.gif" alt="The Voicebuilding Gym drawing a sung take next to the melody" loading="lazy" width="480" height="454"></div>
+        <ul class="gym-points">
+            <li data-phrase-key="gymP1"><b>You sing short melodies with a guide voice.</b> The Gym draws your voice next to the melody, shows which notes landed and tells you what to work on.</li>
+            <li data-phrase-key="gymP2"><b>Nothing to download.</b> It runs in the browser of your phone or computer and uses your microphone.</li>
+            <li data-phrase-key="gymP3"><b>It starts at your level.</b> The free Vocal Analysis takes about 5 minutes. It places you in the right module and picks your key.</li>
+        </ul>
+        <div class="gym-cta">
+            <a class="home-btn" href="https://nandovocalcoach.com/vocal-analysis?src=home-gym" data-phrase-key="gymBtn1">Start with the free Vocal Analysis</a>
+            <a class="home-btn home-btn-va" href="https://app.nandovocalcoach.com/gym" data-phrase-key="gymBtn2">Open the Gym</a>
+            <p class="hero-fine" data-phrase-key="gymFine">Free · English and Spanish</p>
         </div>
     </section>
 
@@ -606,31 +645,39 @@
         <div style="position:relative;">
             <div class="testimonial-carousel">
                 <div class="testimonial-item active">
-                    <blockquote>"I came in with zero understanding of vocal techniques. I have noticed considerable improvements in my voice and singing." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Patrick</span></blockquote>
+                    <blockquote>"I came into this with zero understanding of vocal techniques. I have noticed considerable improvements with not only my voice but also awareness of proper singing techniques." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Patrick</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="testimonial-item">
-                    <blockquote>"Nando is in a league of his own. I've worked with exceptional vocal coaches before, but Nando brings something rare: true mastery paired with genuine care. He didn't just help me sing again — he helped me understand the root of my vocal tension with precision, empathy, and a customized plan." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Paul</span></blockquote>
+                    <blockquote>"Nando is in a league of his own. I've worked with exceptional vocal coaches before, but Nando brings something rare: true mastery paired with genuine care. He didn't just help me sing again — he helped me understand the root of my vocal tension with precision, empathy, and a customized plan." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Paul</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="testimonial-item">
-                    <blockquote>"Nando is a great vocal coach. He focuses on what you need, he cares about your progress, and gives quick and detailed feedback between sessions." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Colby</span></blockquote>
+                    <blockquote>"I would have never thought of myself as someone who could sing well, but after the first lesson I could already tell that I was more capable than I gave myself credit for." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Cami</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="testimonial-item">
-                    <blockquote>"The progress I've made in four sessions with Nando is incredible. His support motivated me to concentrate and incorporate exercises naturally." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Vannia</span></blockquote>
+                    <blockquote>"For me personally he helped me with the tightness of my neck and vocal muscles which I didn't know was a thing." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Gin</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="testimonial-item">
-                    <blockquote>"Working with Nando has been exceptional! He exceeded my expectations with his detail and creativity." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Miguel</span></blockquote>
+                    <blockquote>"Nando is a great vocal coach. He focuses on what you need, he cares about your progress, and gives very quick and detailed feedback in between sessions." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Colby</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="testimonial-item">
-                    <blockquote>"Nando changed my life." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Jonathan</span></blockquote>
+                    <blockquote>"The progress I've made in four class sessions with Nando is incredible. At first, I was a bit laid-back as a student, but Nando's support and dedication have motivated me to focus and helped me find a natural way to incorporate the exercises and practices into my daily life." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Vannia</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
                 <div class="testimonial-item">
-                    <blockquote>"Beyond happy — thank you so much for your patience!" <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">— Crystal</span></blockquote>
+                    <blockquote>"Nando changed my life. If you don’t think you can sing or are scared of it, like me, Nando is incredible supportive and skilled." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Jonathan B.</span></blockquote>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <div class="testimonial-item">
+                    <blockquote>"beyond happy thank you so so much for your patience and your understanding especially making me feel as comfortable as possible!" <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Crystal</span></blockquote>
+                    <span class="review-stars">★★★★★</span>
+                </div>
+                <div class="testimonial-item">
+                    <blockquote>"Working with Nando has been exceptional! He exceeded my expectations with his detail and creativity." <span style="display:block;margin-top:0.75rem;font-style:normal;font-weight:700;opacity:0.8;">Miguel</span></blockquote>
                     <span class="review-stars">★★★★★</span>
                 </div>
             </div>
@@ -738,21 +785,33 @@
     <script>
         const translations = {
             en: {
-                heroH1: "You can learn to sing.",
-                heroSub: "Your first session ($40) will show you how.",
+                gymTitle: "The Voicebuilding Gym",
+                gymLead: "Your daily vocal workout. A couple of taps on your phone, and you always know what to practice.",
+                gymClip: '<img src="Media/email/gym-clip-en.gif" alt="The Voicebuilding Gym drawing a sung take next to the melody" loading="lazy" width="480" height="454">',
+                gymP1: "<b>You sing short melodies with a guide voice.</b> The Gym draws your voice next to the melody, shows which notes landed and tells you what to work on.",
+                gymP2: "<b>Nothing to download.</b> It runs in the browser of your phone or computer and uses your microphone.",
+                gymP3: "<b>It starts at your level.</b> The free Vocal Analysis takes about 5 minutes. It places you in the right module and picks your key.",
+                gymBtn1: "Start with the free Vocal Analysis",
+                gymBtn2: "Open the Gym",
+                gymFine: "Free · English and Spanish",
+                heroCap: "<b>Jayden</b>, beginner · <b>Trevor</b>, 22 years gigging<span>Both in their first session</span>",
+                gigCap: "What sessions look like",
+                heroH1: "Hear or feel a difference in your first session.",
+                heroSub: "If you don't, full refund.",
                 ctaButton: "Book Your First Session · $40",
                 heroBook: "Book my first session · $40",
-                heroWa: "Not sure yet? Ask me on WhatsApp",
+                heroVa: "Not ready? Try the free Vocal Analysis",
                 heroFine: '55 min on Zoom · full refund · <span class="stars">★★★★★</span> 283 reviews',
                 sessionTitle: "How your first session works",
                 sessionS1: "We talk about your goals.",
                 sessionS2: "I explain how your voice works.",
                 sessionS3: "Warm-up and technique assessment, to find exactly what's limiting you.",
                 sessionS4: "We work on a song of your choice, so you leave with real improvements and a clear plan.",
+                sessionS5: "I set up your Gym app, so you know what to practice the next day.",
                 sessionPrep: "<strong>To prepare:</strong> karaoke versions of 2 songs you like, one you find tough and one easier.",
                 practical1: "<b>Zoom, 55 min</b>From anywhere, on your laptop or phone.",
                 practical2: "<b>Recorded</b>Every session is recorded and sent to you.",
-                practical3: "<b>Your time zone</b>Sessions fit US time zones. You pick your time after booking.",
+                practical3: "<b>Your time zone</b>I've coached students in 32 countries. You pick your time after booking.",
                 practical4: "<b>Songs in any language</b>Sessions in English or Spanish. Your songs can be in any language, any style.",
                 clipTrevor: "<b>Trevor</b> · Gigging for 22 years<span>Before and after, 10 minutes apart</span>",
                 clipJorge: "<b>Jorge</b> · Composer, producer and arranger<span>Master's in music · @jirmstyleofficial</span>",
@@ -784,6 +843,7 @@
                 proofBadge: "Top Rated on Fiverr",
                 proofReviews: "<strong>280+ reviews</strong>",
                 proofAverage: "5.0 average",
+                proofCountries: "Students in <strong>32 countries</strong>",
                 waLabel: "Ask me anything",
                 trustSecure: '<i class="fas fa-lock trust-lock"></i>Secure checkout',
                 trustStudents: "280+ students",
@@ -802,21 +862,33 @@
                 faqA5: "You'll notice something in your first session. That's what the guarantee is based on. Real, consistent progress after that comes week by week, and it moves faster the more you practice between sessions."
             },
             es: {
-                heroH1: "Puedes aprender a cantar.",
-                heroSub: "Tu primera sesión ($40) te mostrará cómo.",
+                gymTitle: "The Voicebuilding Gym",
+                gymLead: "Tu entrenamiento vocal diario. Un par de toques en tu celular, y siempre sabes qué practicar.",
+                gymClip: '<img src="Media/email/gym-clip-es.gif" alt="El Voicebuilding Gym dibuja tu voz junto a la melodía" loading="lazy" width="480" height="454">',
+                gymP1: "<b>Cantas melodías cortas con una voz guía.</b> El Gym dibuja tu voz junto a la melodía, te muestra qué notas lograste y te dice qué trabajar.",
+                gymP2: "<b>No hay nada que descargar.</b> Funciona en el navegador de tu celular o tu computador y usa tu micrófono.",
+                gymP3: "<b>Empieza en tu nivel.</b> El Análisis Vocal gratis toma unos 5 minutos. Te ubica en el módulo correcto y elige tu tonalidad.",
+                gymBtn1: "Empieza con el Análisis Vocal gratis",
+                gymBtn2: "Abrir el Gym",
+                gymFine: "Gratis · En inglés y en español",
+                heroCap: "<b>Jayden</b>, principiante · <b>Trevor</b>, 22 años en tarima<span>Los dos en su primera sesión</span>",
+                gigCap: "Así se ve una sesión",
+                heroH1: "Escucha o siente la diferencia en tu primera sesión.",
+                heroSub: "Si no, te devuelvo tu dinero.",
                 ctaButton: "Reserva tu primera sesión · $40",
                 heroBook: "Reserva tu primera sesión · $40",
-                heroWa: "¿Tienes dudas? Escríbeme por WhatsApp",
+                heroVa: "¿Todavía no? Prueba el Análisis Vocal gratis",
                 heroFine: '55 min por Zoom · reembolso completo · <span class="stars">★★★★★</span> 283 reseñas',
                 sessionTitle: "Cómo funciona tu primera sesión",
                 sessionS1: "Hablamos de tus metas.",
                 sessionS2: "Te explico cómo funciona tu voz.",
                 sessionS3: "Calentamiento y evaluación de técnica, para encontrar exactamente qué te está limitando.",
                 sessionS4: "Trabajamos en una canción de tu elección, para que salgas con mejoras reales y un plan claro.",
+                sessionS5: "Configuro tu app del Gym, para que sepas qué practicar al día siguiente.",
                 sessionPrep: "<strong>Para prepararte:</strong> versiones karaoke de 2 canciones que te gusten, una que te cueste y otra más fácil.",
                 practical1: "<b>Zoom, 55 min</b>Desde donde estés, en tu laptop o celular.",
                 practical2: "<b>Grabada</b>Cada sesión se graba y te la envío.",
-                practical3: "<b>Tu zona horaria</b>Las sesiones se ajustan a los horarios de EE. UU. Eliges tu hora después de reservar.",
+                practical3: "<b>Tu zona horaria</b>He trabajado con estudiantes de 32 países. Eliges tu hora después de reservar.",
                 practical4: "<b>Canciones en cualquier idioma</b>Sesiones en inglés o español. Tus canciones pueden ser en cualquier idioma y estilo.",
                 clipTrevor: "<b>Trevor</b> · 22 años dando shows<span>Antes y después, con 10 minutos de diferencia</span>",
                 clipJorge: "<b>Jorge</b> · Compositor, productor y arreglista<span>Maestría en música · @jirmstyleofficial</span>",
@@ -848,6 +920,7 @@
                 proofBadge: "Top Rated en Fiverr",
                 proofReviews: "<strong>280+ reseñas</strong>",
                 proofAverage: "Promedio 5.0",
+                proofCountries: "Estudiantes de <strong>32 países</strong>",
                 waLabel: "Escríbeme",
                 trustSecure: '<i class="fas fa-lock trust-lock"></i>Pago seguro',
                 trustStudents: "280+ estudiantes",
