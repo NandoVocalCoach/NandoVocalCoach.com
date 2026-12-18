@@ -632,7 +632,7 @@
         <div class="gym-cta">
             <a class="home-btn" href="https://nandovocalcoach.com/vocal-analysis?src=home-gym" data-phrase-key="gymBtn1">Start with the free Vocal Analysis</a>
             <a class="home-btn home-btn-va" href="https://app.nandovocalcoach.com/gym" data-phrase-key="gymBtn2">Open the Gym</a>
-            <p class="hero-fine" data-phrase-key="gymFine">Free · English and Spanish</p>
+            <p class="hero-fine" data-phrase-key="gymFine">Free · 5 minutes · You'll sing out loud, so pick a spot where you can make noise</p>
         </div>
     </section>
 
@@ -792,7 +792,7 @@
                 gymP3: "<b>It starts at your level.</b> Take the free 5-minute Vocal Analysis, and the Gym picks your starting point and your key.",
                 gymBtn1: "Start with the free Vocal Analysis",
                 gymBtn2: "Open the Gym",
-                gymFine: "Free · English and Spanish",
+                gymFine: "Free · 5 minutes · You'll sing out loud, so pick a spot where you can make noise",
                 heroCapJayden: "<b>Jayden</b>, beginner<span>First session</span>",
                 heroCapTrevor: "<b>Trevor</b>, 22 years gigging<span>First session</span>",
                 gigCap: "What sessions look like",
@@ -873,7 +873,7 @@
                 gymP3: "<b>Empieza en tu nivel.</b> Haz el Análisis Vocal gratis de 5 minutos, y el Gym elige tu punto de partida y tu tonalidad.",
                 gymBtn1: "Empieza con el Análisis Vocal gratis",
                 gymBtn2: "Abrir el Gym",
-                gymFine: "Gratis · En inglés y en español",
+                gymFine: "Gratis · 5 minutos · Vas a cantar en voz alta, así que busca un lugar donde puedas hacer ruido",
                 heroCapJayden: "<b>Jayden</b>, principiante<span>Primera sesión</span>",
                 heroCapTrevor: "<b>Trevor</b>, 22 años en tarima<span>Primera sesión</span>",
                 gigCap: "Así se ve una sesión",
@@ -981,7 +981,7 @@
 
         document.querySelectorAll('.js-book').forEach(b => b.addEventListener('click', e => {
             e.preventDefault();
-            window.location.href = 'https://nandovocalcoach.com/vocal-analysis?src=home-sticky';
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
         }));
         document.querySelectorAll('.js-contact').forEach(a => a.addEventListener('click', () => {
             if (window.fbq) fbq('track', 'Contact', { content_name: 'home' });
