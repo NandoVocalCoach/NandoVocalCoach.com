@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Get a free Vocal Analysis. Record 4 short guided steps right in your browser and receive a full report: your pattern, pitch graph, skill tier, and a clear direction. From Nando Vocal Coach.">
   <link rel="canonical" href="https://nandovocalcoach.com/vocal-analysis">
-  <title>Free Vocal Analysis | Nando Vocal Coach</title>
+  <title>Join The Voicebuilding Gym</title>
   <!--
     The Vocal Analysis, new look (2026-11-28), official at /vocal-analysis since 2026-11-29. Look = va-mockup.html (one step per screen, the Gym's dark
     look); logic = the page it replaced, kept as vocal-analysis-old.html (recording, /validate-clip, /detect-pitch, the pitch ladder, /submit, results, ES | EN table), carried over unchanged
@@ -132,6 +132,29 @@
     }
     .rec-btn:disabled { opacity: 0.5; cursor: default; }
     .rec-status { margin-top: 10px; font-size: 0.88rem; font-weight: 700; color: #fff; min-height: 1.2em; }
+    /* The welcome (2026-12-18): the page is step 1 of joining the Gym. Not a progress dot. */
+    .wl-logo { flex: none; height: clamp(44px, 8vh, 64px); display: flex; justify-content: center; }
+    .wl-logo img { height: 100%; width: auto; }
+    .screen h1.wl-title { font-size: clamp(22px, 7vw, 30px); text-align: center; flex: none; }
+    .wl-title span { color: #fff; }
+    .wl-steps { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: none; }
+    .wl-steps li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 14px; font-weight: 500; display: flex; gap: 12px; align-items: center; }
+    .wl-steps b { color: var(--orange); font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 22px; width: 14px; flex: none; text-align: center; }
+    .wl-small { color: var(--muted); font-size: 12px; line-height: 1.4; text-align: center; flex: none; }
+
+    /* Pills: real radio buttons (arrow keys, tab, form semantics), the dot hidden and the label drawn as the pill. Selected = filled orange. */
+    .pills { display: flex; gap: 8px; }
+    .pill { position: relative; flex: 1 1 0; min-width: 0; cursor: pointer; }
+    .pill.wide { flex-grow: 1.7; }
+    .pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .pill span { display: block; text-align: center; white-space: nowrap; background: var(--bg); border: 1.5px solid #3a3a3a; border-radius: 999px; padding: 9px 4px; font-size: 13px; font-weight: 600; color: #fff; }
+    .pill input:checked + span { background: var(--orange); border-color: var(--orange); }
+    .pill input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+    .pills.small { flex: none; gap: 6px; }
+    .pills.small .pill { flex: none; }
+    .pills.small .pill span { padding: 5px 11px; font-size: 12px; }
+    .pill-more { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; border-left: 2px solid var(--orange); padding-left: 10px; }
+    .session-q { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; line-height: 1.3; color: #fff; }
     .form-stage footer { text-align: center; font-size: 0.82rem; color: var(--muted); }
     .form-stage footer a { color: var(--muted); font-weight: 600; text-decoration: underline; }
 
@@ -203,6 +226,7 @@
     @media (max-width: 380px), (max-height: 700px) {
       .lights { gap: 6px; } .lights i { width: 34px; height: 34px; font-size: 13px; }
       .rs-btn { min-height: 50px; font-size: 24px; } .rs-btn.ghost { min-height: 42px; font-size: 20px; }
+      .rs-s2 .rs-btn { font-size: 22px; }   /* "Empezar mi primer entrenamiento" fits on one line at 360 px */
       .moment { padding: 6px 14px 10px; } .notes.big { height: 58px; }
       .rs-s1 { gap: 8px; }
     }
@@ -215,7 +239,6 @@
     .rs-s2 .rs-shot div { height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; }
     .rs-s2 .rs-shot video { max-width: 100%; max-height: 100%; display: block; border: 2px solid #3a3a3a; border-radius: 18px; background: #111; }
     .rs-s2 .rs-one { flex: none; }
-    .rs-s2 .rs-one small { display: block; margin-top: 6px; font-size: clamp(12px, 1.8vh, 14px); font-weight: 600; color: var(--muted); }
 
     /* Floating buttons: only once the test is over (they would sit on top of the steps) */
     body:not(.stage-form) #va-whatsapp-fab, body:not(.stage-form) #va-book-fab { display: none !important; }
@@ -275,8 +298,8 @@
 <div class="form-stage" id="formStage">
   <div class="form-section" id="form">
     <div style="font-size:1.8rem; margin-bottom:10px;">🎙</div>
-    <h2 data-phrase-key="formTitle">One last step</h2>
-    <p id="submitIntro" data-phrase-key="submitIntro">Enter your name and email to receive your results right here and in your inbox.</p>
+    <h2 data-phrase-key="formTitle">Save your results</h2>
+    <p id="submitIntro" data-phrase-key="submitIntro">Your email keeps them and opens your Gym on any device.</p>
 
     <form id="vocalAnalysisForm" style="text-align: left; max-width: 420px; margin: 0 auto;">
       <div style="margin-bottom: 14px;">
@@ -289,35 +312,31 @@
         <p style="font-size:0.78rem; margin:6px 0 0;"><a class="va-privacy-link" href="https://gym.nandovocalcoach.com/privacy" target="_blank" rel="noopener" style="color:var(--muted);" data-phrase-key="privacyLink">Privacy</a></p>
       </div>
       <div style="margin-bottom: 20px;">
-        <div style="font-size:0.85rem; color:white; font-weight:600; margin-bottom:8px;" data-phrase-key="bookedQ">Have you already booked a session with me?</div>
-        <div style="display:flex; gap:20px; color:white; font-size:0.95rem;">
-          <label style="cursor:pointer;"><input type="radio" name="booked" id="isClientYes" value="yes"> <span data-phrase-key="yes">Yes</span></label>
-          <label style="cursor:pointer;"><input type="radio" name="booked" id="isClientNo" value="no"> <span data-phrase-key="no">No</span></label>
+        <div id="feelLabel" style="font-size:0.85rem; color:white; font-weight:600; margin-bottom:8px;" data-phrase-key="feelQ">How does your voice feel today?</div>
+        <div class="pills" role="radiogroup" aria-labelledby="feelLabel">
+          <label class="pill"><input type="radio" name="feel" id="feelRelaxed" value="relaxed"><span data-phrase-key="feelRelaxed">Relaxed</span></label>
+          <label class="pill wide"><input type="radio" name="feel" id="feelRough" value="tight or rough"><span data-phrase-key="feelRough">Tight or rough</span></label>
+          <label class="pill"><input type="radio" name="feel" id="feelUnknown" value="no idea"><span data-phrase-key="feelUnknown">No idea</span></label>
         </div>
-        <p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;" data-phrase-key="bookedNote">Optional. It just changes what I show you at the end.</p>
+        <div class="pill-more" id="roughMore" hidden>
+          <div id="usualLabel" style="font-size:0.85rem; color:white; font-weight:600;" data-phrase-key="usualQ">Is this usual?</div>
+          <div class="pills" role="radiogroup" aria-labelledby="usualLabel">
+            <label class="pill"><input type="radio" name="usual" id="usualYes" value="yes"><span data-phrase-key="yes">Yes</span></label>
+            <label class="pill"><input type="radio" name="usual" id="usualNo" value="no"><span data-phrase-key="no">No</span></label>
+          </div>
+          <input type="text" id="feelNoteField" placeholder="What do you feel? (optional)"
+            style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem;" data-phrase-attr="placeholder:feelNotePlaceholder">
+        </div>
       </div>
-      <div style="margin-bottom: 20px;">
-        <textarea id="vocalDifficultyField" name="vocal_difficulty" placeholder="What happens in your voice when it goes wrong? Describe the feeling, not just 'I go off-key.' (optional)" rows="3"
-          style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem; resize:vertical; line-height:1.5;" data-phrase-attr="placeholder:difficultyPlaceholder"></textarea>
-        <p style="font-size: 0.8rem; color: var(--muted); margin: 6px 0 0;" data-phrase-key="difficultyNote">You don't need to be a good singer. You need to be an honest one. The analysis works on what's actually happening, not on how polished you sound.</p>
-      </div>
-      <div style="margin-bottom: 20px;">
-        <input type="text" id="selfReportField" name="self_report" placeholder="How's your voice today? Sick, tired, tense, normal... (optional)"
-          style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem;" data-phrase-attr="placeholder:selfPlaceholder">
-        <p style="font-size: 0.8rem; color: var(--muted); margin: 6px 0 0;" data-phrase-key="selfNote">This helps the analysis account for an off day, so it doesn't read a bad night's sleep as a technique problem.</p>
-      </div>
-      <div style="margin-bottom: 20px;">
-        <label for="throatFeelSelect" style="display:block; font-size:0.85rem; color:white; font-weight:600; margin-bottom:8px;" data-phrase-key="throatLabel">How does your throat feel today? (optional)</label>
-        <select id="throatFeelSelect" style="width:100%; padding:12px 14px; border-radius:6px; border:none; font-family:'Montserrat',sans-serif; font-size:0.95rem; background:white; color:#1F2937;">
-          <option value="0" data-phrase-key="throat0">Normal, nothing unusual</option>
-          <option value="2" data-phrase-key="throat2">A little tight or dry</option>
-          <option value="4" data-phrase-key="throat4">Noticeably uncomfortable</option>
-          <option value="6" data-phrase-key="throat6">Sore or strained</option>
-        </select>
-        <p style="font-size:0.78rem; color:var(--muted); margin:6px 0 0;" data-phrase-key="throatNote">Helps the analysis tell an off day apart from a technique pattern.</p>
+      <div class="session-q" style="margin-bottom: 20px;">
+        <span id="bookedLabel" data-phrase-key="bookedQ">Already had a session with Nando?</span>
+        <div class="pills small" role="radiogroup" aria-labelledby="bookedLabel">
+          <label class="pill"><input type="radio" name="booked" id="isClientYes" value="yes"><span data-phrase-key="yes">Yes</span></label>
+          <label class="pill"><input type="radio" name="booked" id="isClientNo" value="no"><span data-phrase-key="no">No</span></label>
+        </div>
       </div>
       <button type="submit" id="submitBtn" class="rec-btn" style="width:100%; padding: 14px; font-size: 1.1rem;" disabled data-phrase-key="submitReady">
-        Get My Free Vocal Analysis →
+        Get my results
       </button>
       <div id="submitStatus" class="rec-status" style="color: white; text-align: center;"></div>
     </form>
@@ -354,7 +373,7 @@
 const ES_PUBLIC = true;
 const translations = {
   en: {
-      pageTitle: "Free Vocal Analysis | Nando Vocal Coach",
+      pageTitle: "Join The Voicebuilding Gym",
       pageDescription: "Get a free Vocal Analysis. Record 4 short guided steps right in your browser and receive a full report: your pattern, pitch graph, skill tier, and a clear direction. From Nando Vocal Coach.",
       captured: "✓ Recording captured",
       step4Text: "Any song, the part where you struggle most. Up to a minute. Skip this if you don't have one ready.",
@@ -364,24 +383,19 @@ const translations = {
       readyBanner: "Test done! Your recordings are ready.",
       readyBtn: "Get my results →",
       songLink: "Add a bit of a song first (optional)",
-      formTitle: "One last step",
-      submitIntro: "Enter your name and email to receive your results right here and in your inbox.",
+      formTitle: "Save your results",
+      submitIntro: "Your email keeps them and opens your Gym on any device.",
       namePlaceholder: "Your name",
       emailPlaceholder: "Your email",
-      bookedQ: "Have you already booked a session with me?",
+      bookedQ: "Already had a session with Nando?",
       yes: "Yes",
       no: "No",
-      bookedNote: "Optional. It just changes what I show you at the end.",
-      difficultyPlaceholder: "What happens in your voice when it goes wrong? Describe the feeling, not just 'I go off-key.' (optional)",
-      difficultyNote: "You don't need to be a good singer. You need to be an honest one. The analysis works on what's actually happening, not on how polished you sound.",
-      selfPlaceholder: "How's your voice today? Sick, tired, tense, normal... (optional)",
-      selfNote: "This helps the analysis account for an off day, so it doesn't read a bad night's sleep as a technique problem.",
-      throatLabel: "How does your throat feel today? (optional)",
-      throat0: "Normal, nothing unusual",
-      throat2: "A little tight or dry",
-      throat4: "Noticeably uncomfortable",
-      throat6: "Sore or strained",
-      throatNote: "Helps the analysis tell an off day apart from a technique pattern.",
+      feelQ: "How does your voice feel today?",
+      feelRelaxed: "Relaxed",
+      feelRough: "Tight or rough",
+      feelUnknown: "No idea",
+      usualQ: "Is this usual?",
+      feelNotePlaceholder: "What do you feel? (optional)",
       footerRights: "© 2026 Nando Vocal Coach. All rights reserved.",
       privacyLink: "Privacy",
       waLabel: "Ask me anything",
@@ -390,7 +404,7 @@ const translations = {
       missAh: "sustained \"ah\"",
       missGlide: "glide",
       missPitch: "pitch test",
-      submitReady: "Get My Free Vocal Analysis →",
+      submitReady: "Get my results",
       submitMissing: "Complete: {list}",
       clipOff: "Something was off with that recording. Tap Retake to try again.",
       clipCheckFail: "Couldn't check that recording. Tap Retake to try again.",
@@ -487,14 +501,23 @@ const translations = {
       thanksBody: "Your recordings help me understand your voice and keep improving this tool. I really appreciate you taking the time.",
       startWorkout: "Start your free workout",
       orBook: "Or book a 1-on-1 session · $40",
-      whatsNext: "What's next →",
-      nextUp: "Your next step",
-      gymLine: "A free app that trains your voice. You sing, and you see which notes you landed.",
-      gymSub: "Your first workout starts at your level. Nothing to download.",
-      startWorkoutShort: "Start my free workout",
+      whatsNext: "Go to my Gym →",
+      nextUp: "Your Gym is ready",
+      gymLine: "Your first workout is set to your level. You sing, and you see which notes you landed.",
+      gymLineBack: "Your workouts are now set to your level.",
+      startWorkoutShort: "Start my first workout",
+      startWorkoutBack: "Back to my Gym",
       backAria: "Back to your result",
       redoTest: "Redo the test",
       gymAlt: "The Voicebuilding Gym",
+      welcomeTitle1: "Before your first workout,",
+      welcomeTitle2: "let's get to know your voice",
+      welcomeTitleGym: "Let's get to know your voice",
+      welcomeStep1: "Read one sentence out loud",
+      welcomeStep2: "Sing a few notes",
+      welcomeStep3: "Tell us how your voice feels",
+      welcomeSmall: "About 5 minutes · Pick a spot where you can sing out loud",
+      welcomeStart: "Let's start",
       detailsStayRedo: "Your details stay filled in. You'll redo the recordings.",
       pdfSent: "A full PDF report was also sent to",
       switchWarn: "Changing the language restarts the test. Continue?",
@@ -538,7 +561,7 @@ const translations = {
   },
   es: {
 // draft, Nando approves (docs/i18n/review/va.md)
-      pageTitle: "Análisis vocal gratis | Nando Vocal Coach",
+      pageTitle: "Únete a The Voicebuilding Gym",
       pageDescription: "Recibe un análisis vocal gratis. Graba 4 ejercicios cortos y guiados en tu navegador y recibe un informe completo: tu patrón, tu gráfica de afinación, tu nivel y una dirección clara. De Nando Vocal Coach.",
       captured: "✓ Grabación capturada",
       step4Text: "Cualquier canción, la parte donde más te cuesta. Hasta un minuto. Sáltalo si no tienes una a la mano.",
@@ -548,24 +571,19 @@ const translations = {
       readyBanner: "¡Prueba terminada! Tus grabaciones están listas.",
       readyBtn: "Ver mis resultados →",
       songLink: "Agregar antes un fragmento de canción (opcional)",
-      formTitle: "Un último detalle",
-      submitIntro: "Escribe tu nombre y tu correo para recibir tus resultados aquí mismo y en tu bandeja de entrada.",
+      formTitle: "Guarda tus resultados",
+      submitIntro: "Tu correo los guarda y abre tu Gym en cualquier dispositivo.",
       namePlaceholder: "Tu nombre",
       emailPlaceholder: "Tu correo",
-      bookedQ: "¿Ya reservaste una sesión conmigo?",
+      bookedQ: "¿Ya tuviste una sesión con Nando?",
       yes: "Sí",
       no: "No",
-      bookedNote: "Opcional. Solo cambia lo que te muestro al final.",
-      difficultyPlaceholder: "¿Qué pasa en tu voz cuando algo sale mal? Describe la sensación, no solo \"me desafino\". (opcional)",
-      difficultyNote: "No necesitas cantar bien. Necesitas decir la verdad sobre tu voz. El análisis trabaja con lo que realmente está pasando, no con qué tan pulido suenas.",
-      selfPlaceholder: "¿Cómo está tu voz hoy? Enferma, cansada, tensa, normal… (opcional)",
-      selfNote: "Esto ayuda a que el análisis tenga en cuenta un mal día, para que no confunda una mala noche de sueño con un problema de técnica.",
-      throatLabel: "¿Cómo se siente tu garganta hoy? (opcional)",
-      throat0: "Normal, nada raro",
-      throat2: "Un poco apretada o seca",
-      throat4: "Claramente incómoda",
-      throat6: "Adolorida o forzada",
-      throatNote: "Ayuda al análisis a distinguir un mal día de un patrón de técnica.",
+      feelQ: "¿Cómo se siente tu voz hoy?",
+      feelRelaxed: "Relajada",
+      feelRough: "Tensa o ronca",
+      feelUnknown: "No sé",
+      usualQ: "¿Te pasa seguido?",
+      feelNotePlaceholder: "¿Qué sientes? (opcional)",
       footerRights: "© 2026 Nando Vocal Coach. Todos los derechos reservados.",
       privacyLink: "Privacidad",
       waLabel: "Pregúntame lo que quieras",
@@ -574,7 +592,7 @@ const translations = {
       missAh: "\"A\" sostenida",
       missGlide: "glissando",
       missPitch: "prueba de afinación",
-      submitReady: "Recibir mi análisis vocal gratis →",
+      submitReady: "Ver mis resultados",
       submitMissing: "Falta: {list}",
       clipOff: "Algo falló con esa grabación. Inténtalo otra vez con el botón Repetir.",
       clipCheckFail: "No pudimos revisar esa grabación. Inténtalo otra vez con el botón Repetir.",
@@ -671,14 +689,23 @@ const translations = {
       thanksBody: "Tus grabaciones me ayudan a entender tu voz y a seguir mejorando esta herramienta. Te agradezco de verdad que te tomes el tiempo.",
       startWorkout: "Empieza tu entrenamiento vocal gratis",
       orBook: "O reserva una sesión individual · $40",
-      whatsNext: "¿Qué sigue? →",
-      nextUp: "Tu siguiente paso",
-      gymLine: "Una app gratis que entrena tu voz. Cantas y ves qué notas te salieron bien.",
-      gymSub: "Tu primer entrenamiento empieza en tu nivel. No hay que descargar nada.",
-      startWorkoutShort: "Empezar mi entrenamiento gratis",
+      whatsNext: "Ir a mi Gym →",
+      nextUp: "Tu Gym está listo",
+      gymLine: "Tu primer entrenamiento está ajustado a tu nivel. Cantas y ves qué notas te salieron bien.",
+      gymLineBack: "Tus entrenamientos ya están ajustados a tu nivel.",
+      startWorkoutShort: "Empezar mi primer entrenamiento",
+      startWorkoutBack: "Volver a mi Gym",
       backAria: "Volver a tu resultado",
       redoTest: "Repetir la prueba",
       gymAlt: "The Voicebuilding Gym",
+      welcomeTitle1: "Antes de tu primer entrenamiento,",
+      welcomeTitle2: "conozcamos tu voz",
+      welcomeTitleGym: "Conozcamos tu voz",
+      welcomeStep1: "Lee una frase en voz alta",
+      welcomeStep2: "Canta unas notas",
+      welcomeStep3: "Cuéntanos cómo se siente tu voz",
+      welcomeSmall: "Unos 5 minutos · Busca un lugar donde puedas cantar en voz alta",
+      welcomeStart: "Empecemos",
       detailsStayRedo: "Tus datos se quedan escritos. Repetirás las grabaciones.",
       pdfSent: "También enviamos un informe completo en PDF a",
       switchWarn: "Cambiar el idioma reinicia la prueba. ¿Continuar?",
@@ -837,6 +864,9 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     if (document.getElementById('isClientNo')?.checked) return 'no';
     return 'unknown';
   }
+  // "Already uses the Gym": the link came from inside the Gym (?src=gym-...) or from a client email (?client=1). They have done workouts, so the
+  // welcome has no "before your first workout" line and the last screen says "back to my Gym". Not the same as answering Yes in the form.
+  const FROM_GYM = /^gym-/.test(VA_SRC || '') || (function () { try { return new URLSearchParams(location.search).get('client') === '1'; } catch (_) { return false; } })();
   function applyClientMode() {
     const fab = document.getElementById('va-book-fab');
     if (fab) fab.style.display = getIsClient() === 'yes' ? 'none' : '';
@@ -1234,7 +1264,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   const degreeRgb = (st) => LG_DEGREE_RGB[parseInt(stLabel(st).replace(/\D/g, ''), 10)];
   const reducedMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  // Screens: 0 speaking voice, 1 long "ah", 2 glide, 3 pitch test, 4 test done, 5 song (optional), 6 form (then waiting + results)
+  // Screens: -1 welcome (no dot), 0 speaking voice, 1 long "ah", 2 glide, 3 pitch test, 4 test done, 5 song (optional), 6 form (then waiting + results)
   const state = { screen: 0, rootHz: null, pickedSide: null, speechTries: 0, takeUrl: null, songName: '', guideReady: null, guideRootHz: null };
   let uiRun = 0;   // bumped on every screen change or cancel: older loops and timers see it and stop
 
@@ -1396,7 +1426,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   function renderChrome() {
     document.documentElement.lang = VA_LANG;
     const at = Math.min(state.screen, 4);   // the done screen and the optional song share the last dot
-    document.getElementById('dots').innerHTML = [0, 1, 2, 3, 4].map((i) => `<i class="${i === at ? 'on' : (i < at ? 'done' : '')}"></i>`).join('');
+    document.getElementById('dots').innerHTML = state.screen < 0 ? '' : [0, 1, 2, 3, 4].map((i) => `<i class="${i === at ? 'on' : (i < at ? 'done' : '')}"></i>`).join('');
   }
   function go(n) {
     uiRun++;
@@ -1408,6 +1438,25 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     renderChrome();
     if (n === 6) return showFormStage();
     [screenSpeech, () => screenTake('ah'), () => screenTake('glide'), screenPitch, screenDone, screenSong][n]();
+  }
+
+  // ── Welcome (2026-12-18): what the first screen says, then "Let's start" goes to the speaking voice. Not on "Redo the test". ──
+  function showWelcome() {
+    uiRun++;
+    state.screen = -1;
+    $screen.classList.remove('song', 'pitch');
+    renderChrome();
+    const title = FROM_GYM
+      ? esc(vaT('welcomeTitleGym'))
+      : `<span>${esc(vaT('welcomeTitle1'))}</span><br>${esc(vaT('welcomeTitle2'))}`;
+    $screen.innerHTML = `
+      <div class="wl-logo"><img src="Media/va-ending/gym-logo.png" alt="${esc(vaT('gymAlt'))}"></div>
+      <h1 class="wl-title">${title}</h1>
+      <ol class="wl-steps">${[1, 2, 3].map((n) => `<li><b>${n}</b>${esc(vaT('welcomeStep' + n))}</li>`).join('')}</ol>
+      <div style="flex:1"></div>
+      <p class="wl-small">${esc(vaT('welcomeSmall'))}</p>
+      <div class="btns"><button type="button" class="btn" id="welcomeBtn">${esc(vaT('welcomeStart'))}</button></div>`;
+    document.getElementById('welcomeBtn').addEventListener('click', () => go(0));
   }
 
   // ── Screen 0: the speaking voice. It only finds the starting note: nothing here is a target to match. ──
@@ -2233,6 +2282,12 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       submitBtn.textContent = vaT('submitMissing', { list: missing.join(', ') });
     }
   }
+  // The feel question: one pill, none preselected. "Tight or rough" opens its follow-up; any other pill hides it.
+  const ROUGH = 'tight or rough';
+  let TEST_FORM = false;
+  const feelValue = () => (document.querySelector('input[name="feel"]:checked') || {}).value || '';
+  function syncFeelMore() { document.getElementById('roughMore').hidden = feelValue() !== ROUGH; }
+  document.querySelectorAll('input[name="feel"]').forEach((r) => r.addEventListener('change', syncFeelMore));
   function showFormStage() {
     document.body.classList.add('stage-form');
     updateSubmitState();
@@ -2252,6 +2307,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     });
     diagForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (TEST_FORM) return;   // ?view=form on localhost has fake recordings: nothing is ever sent from it
       const submitBtn = document.getElementById('submitBtn');
       const submitStatus = document.getElementById('submitStatus');
       submitBtn.disabled = true;
@@ -2262,24 +2318,12 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       formData.append('name', document.getElementById('nameField').value.trim());
       formData.append('email', document.getElementById('emailField').value.trim());
       formData.append('song', state.songName.trim());
-      formData.append('self_report', document.getElementById('selfReportField').value.trim());
-      formData.append('vocal_difficulty', document.getElementById('vocalDifficultyField').value.trim());
-      // Map single dropdown to vtd_scores (spread the selected level across
-      // representative symptoms so the server receives the expected format)
-      const throatLevel = +document.getElementById('throatFeelSelect').value;
-      if (throatLevel > 0) {
-        const vtdScores = {
-          tightness:        throatLevel,
-          dryness:          throatLevel,
-          burning:          Math.max(0, throatLevel - 2),
-          soreness:         Math.max(0, throatLevel - 1),
-          itchiness:        Math.max(0, throatLevel - 2),
-          sensitive_throat: Math.max(0, throatLevel - 1),
-          irritation:       throatLevel,
-          globus:           Math.max(0, throatLevel - 2),
-        };
-        formData.append('vtd_scores', JSON.stringify(vtdScores));
-      }
+      // How the voice feels: always plain English tokens, whatever the page language (they go to the coach's email and the database).
+      // vtd_scores is no longer sent: the throat dropdown is gone.
+      const feel = feelValue();
+      const usual = (document.querySelector('input[name="usual"]:checked') || {}).value;
+      formData.append('self_report', feel === ROUGH && usual ? `${ROUGH}, ${usual === 'yes' ? 'usual' : 'not usual'}` : feel);
+      formData.append('vocal_difficulty', feel === ROUGH ? document.getElementById('feelNoteField').value.trim() : '');
       formData.append('session_id', SESSION_ID);
       formData.append('lang', VA_LANG);   // the result text, the PDF and the email come back in the page's language
       formData.append('is_client', getIsClient());
@@ -2641,27 +2685,36 @@ if (ES_PUBLIC || VA_LANG === 'es') {
 
   // ── Try again: keep what was typed, redo the recordings ──
   const SAVED_FIELDS_KEY = 'va_saved_fields';
-  const savedFieldsSelector = 'input[type="text"][id], input[type="email"][id], textarea[id], select[id]';
+  const savedFieldsSelector = 'input[type="text"][id], input[type="email"][id]';
   let fieldSnapshot = {};
   function snapshotFields() {
     const out = {};
     document.querySelectorAll(savedFieldsSelector).forEach((el) => { out[el.id] = el.value; });
     out.__is_client = getIsClient();
+    out.__feel = feelValue();
+    out.__usual = (document.querySelector('input[name="usual"]:checked') || {}).value || '';
     out.songField = state.songName;
     return out;
   }
+  let isRedo = false;   // this load is "Redo the test": the welcome is skipped
   function restoreSavedFields() {
     try {
       const raw = sessionStorage.getItem(SAVED_FIELDS_KEY);
       if (!raw) return;
+      isRedo = true;
       sessionStorage.removeItem(SAVED_FIELDS_KEY);
       const saved = JSON.parse(raw);
       if (saved.__is_client === 'yes') document.getElementById('isClientYes').checked = true;
       if (saved.__is_client === 'no') document.getElementById('isClientNo').checked = true;
       applyClientMode();
+      const feelEl = document.querySelector(`input[name="feel"][value="${saved.__feel}"]`);
+      if (feelEl) feelEl.checked = true;
+      const usualEl = document.querySelector(`input[name="usual"][value="${saved.__usual}"]`);
+      if (usualEl) usualEl.checked = true;
+      syncFeelMore();
       if (typeof saved.songField === 'string') state.songName = saved.songField;
       Object.entries(saved).forEach(([id, value]) => {
-        if (id === '__is_client' || id === 'songField') return;
+        if (id.startsWith('__') || id === 'songField') return;
         const el = document.getElementById(id);
         if (el && typeof value === 'string') el.value = value;
       });
@@ -2875,7 +2928,7 @@ if (ES_PUBLIC || VA_LANG === 'es') {
     } else if (k === 0) title = es ? 'Cantaste las 7 rondas' : 'You sang all 7 rounds';
     else title = es ? `${k} de 7 rondas afinadas` : `${k} of 7 rounds clean`;
     const focusRow = (early && !rows[rows.length - 1].clean) ? rows[rows.length - 1] : (all ? null : (rows.find((r) => !r.clean) || null));
-    const wroteText = ((document.getElementById('vocalDifficultyField') || {}).value || '').replace(/\s+/g, ' ').trim();
+    const wroteText = (feelValue() === ROUGH ? ((document.getElementById('feelNoteField') || {}).value || '') : '').replace(/\s+/g, ' ').trim();   // the "What do you feel?" line
     const wroteLine = es ? (isClient ? 'Una grabación de celular no puede mostrar eso. Lo trabajamos en nuestra sesión.' : 'Una grabación de celular no puede mostrar eso. Una sesión en vivo sí.')
       : (isClient ? "A phone recording can't show that. We'll work on it in our session." : "A phone recording can't show that. A live session can.");
     return {
@@ -2960,8 +3013,8 @@ if (ES_PUBLIC || VA_LANG === 'es') {
             <div class="rs-kicker">${esc(vaT('nextUp'))}</div>
             <div class="rs-logo"><img src="Media/va-ending/gym-logo.png" alt="${esc(vaT('gymAlt'))}"></div>
             <div class="rs-shot"><div>${gymClipHtml()}</div></div>
-            <p class="rs-one">${esc(vaT('gymLine'))}<small>${esc(vaT('gymSub'))}</small></p>
-            <a class="rs-btn" id="rsStart" href="${gymUrl}">${esc(vaT('startWorkoutShort'))}</a>
+            <p class="rs-one">${esc(vaT(FROM_GYM ? 'gymLineBack' : 'gymLine'))}</p>
+            <a class="rs-btn" id="rsStart" href="${gymUrl}">${esc(vaT(FROM_GYM ? 'startWorkoutBack' : 'startWorkoutShort'))}</a>
             ${isClientMode ? '' : `<a class="rs-quiet" href="https://nandovocalcoach.com/#booking">${esc(vaT('orBook'))}</a>`}
           </div>`;
         document.getElementById('rsBack').addEventListener('click', () => { view = 'result'; draw(); });
@@ -3068,7 +3121,20 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   if (IS_LOCAL && jump >= 1 && jump <= 6) {
     if (new URLSearchParams(location.search).get('root') !== 'none') { state.rootHz = ROOT_MIN_HZ; ladderState.rootHz = ROOT_MIN_HZ; }
     go(jump);
-  } else if (!(IS_LOCAL && new URLSearchParams(location.search).get('result'))) go(0);
+  } else if (IS_LOCAL && ['welcome', 'form'].includes(new URLSearchParams(location.search).get('view'))) {
+    // Test switches, localhost only: ?view=welcome and ?view=form open those screens straight away; &feel=rough also picks "Tight or rough" (the follow-up opens).
+    // The form gets fake recordings so its button is ready, and submitting from it does nothing (TEST_FORM).
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('view') === 'welcome') showWelcome();
+    else {
+      TEST_FORM = true;
+      recordings.sustained_ah = new Blob([]); recordings.glide = new Blob([]); recordings.pitch_ladder_results = '[]';
+      if (qs.get('feel') === 'rough') { document.getElementById('feelRough').checked = true; syncFeelMore(); }
+      go(6);
+    }
+  } else if (!(IS_LOCAL && new URLSearchParams(location.search).get('result'))) {
+    if (isRedo) go(0); else showWelcome();
+  }
 
 })();
 </script>
