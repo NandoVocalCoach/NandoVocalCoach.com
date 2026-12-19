@@ -163,7 +163,6 @@
     body.stage-result .app { display: none; }
     body.stage-result .form-stage { display: none; }
     body.stage-result .result-app { display: flex; }
-    body.stage-result #va-whatsapp-fab, body.stage-result #va-book-fab { display: none !important; }
     .result-app .top { justify-content: flex-start; padding-bottom: 10px; min-height: 25px; }
     .result-app .dots i { background: var(--line); }
     .result-app .dots i.done { background: rgba(255,85,0,0.45); }
@@ -239,36 +238,6 @@
     .rs-s2 .rs-shot div { height: 100%; width: 100%; display: flex; align-items: center; justify-content: center; }
     .rs-s2 .rs-shot video { max-width: 100%; max-height: 100%; display: block; border: 2px solid #3a3a3a; border-radius: 18px; background: #111; }
     .rs-s2 .rs-one { flex: none; }
-
-    /* Floating buttons: only once the test is over (they would sit on top of the steps) */
-    body:not(.stage-form) #va-whatsapp-fab, body:not(.stage-form) #va-book-fab { display: none !important; }
-    #va-whatsapp-fab {
-      position: fixed; left: 20px; bottom: 20px; z-index: 1100;
-      display: flex; align-items: center; gap: 10px;
-      background: #25D366; color: #fff;
-      border-radius: 50px; padding: 12px 20px 12px 16px;
-      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-      white-space: nowrap; text-decoration: none;
-    }
-    #va-whatsapp-fab:hover { transform: scale(1.05); box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
-    #va-whatsapp-fab svg { flex-shrink: 0; width: 24px; height: 24px; }
-    #va-book-fab {
-      position: fixed; right: 20px; bottom: 20px; z-index: 1100;
-      background: #FF5500; color: #fff;
-      border-radius: 50px; padding: 12px 20px;
-      font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.25);
-      transition: transform 0.2s, box-shadow 0.2s;
-      white-space: nowrap; text-decoration: none;
-    }
-    #va-book-fab:hover { transform: scale(1.05); box-shadow: 0 6px 22px rgba(0,0,0,0.35); }
-    @media (max-width: 480px) {
-      #va-whatsapp-fab span { display: none; }
-      #va-whatsapp-fab { padding: 14px; border-radius: 50%; }
-      #va-book-fab { font-size: 0.8rem; padding: 10px 14px; }
-    }
   </style>
 </head>
 <body>
@@ -351,17 +320,6 @@
   </footer>
 </div>
 
-<a id="va-whatsapp-fab" href="https://wa.me/573008630815" target="_blank" rel="noopener" aria-label="Ask me anything on WhatsApp" data-phrase-attr="aria-label:waAria">
-  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-  </svg>
-  <span data-phrase-key="waLabel">Ask me anything</span>
-</a>
-
-<a id="va-book-fab" href="https://nandovocalcoach.com/#booking" target="_blank" rel="noopener" data-phrase-key="bookFab">
-  Book a Session · $40
-</a>
-
 <script>
 // ── Language (Spanish toggle, docs/superpowers/specs/2026-11-18-spanish-toggle-design.md) ────────────────────────────────
 // The site's own mechanism: text in the HTML carries data-phrase-key (data-phrase-attr="attribute:key" for placeholders and aria-labels) and
@@ -398,9 +356,6 @@ const translations = {
       feelNotePlaceholder: "What do you feel? (optional)",
       footerRights: "© 2026 Nando Vocal Coach. All rights reserved.",
       privacyLink: "Privacy",
-      waLabel: "Ask me anything",
-      waAria: "Ask me anything on WhatsApp",
-      bookFab: "Book a Session · $40",
       missAh: "sustained \"ah\"",
       missGlide: "glide",
       missPitch: "pitch test",
@@ -586,9 +541,6 @@ const translations = {
       feelNotePlaceholder: "¿Qué sientes? (opcional)",
       footerRights: "© 2026 Nando Vocal Coach. Todos los derechos reservados.",
       privacyLink: "Privacidad",
-      waLabel: "Pregúntame lo que quieras",
-      waAria: "Pregúntame lo que quieras por WhatsApp",
-      bookFab: "Reserva una sesión · $40",
       missAh: "\"A\" sostenida",
       missGlide: "glissando",
       missPitch: "prueba de afinación",
@@ -797,7 +749,6 @@ if (VA_LANG === 'es') {
   if (desc) desc.setAttribute('content', translations.es.pageDescription);
   vaApplyDom();
   document.querySelectorAll('.va-privacy-link').forEach((a) => { a.href += '?lang=es'; });   // the Gym's privacy page in Spanish
-  document.addEventListener('DOMContentLoaded', vaApplyDom);   // the floating buttons sit below this script
 }
 
 // Where the visitor came from (?src=instagram-bio, or ?utm_source= when src is absent): kept for this browser session so it survives the ES | EN
@@ -867,19 +818,12 @@ if (ES_PUBLIC || VA_LANG === 'es') {
   // "Already uses the Gym": the link came from inside the Gym (?src=gym-...) or from a client email (?client=1). They have done workouts, so the
   // welcome has no "before your first workout" line and the last screen says "back to my Gym". Not the same as answering Yes in the form.
   const FROM_GYM = /^gym-/.test(VA_SRC || '') || (function () { try { return new URLSearchParams(location.search).get('client') === '1'; } catch (_) { return false; } })();
-  function applyClientMode() {
-    const fab = document.getElementById('va-book-fab');
-    if (fab) fab.style.display = getIsClient() === 'yes' ? 'none' : '';
-  }
   try {
     if (new URLSearchParams(location.search).get('client') === '1') {
       const yes = document.getElementById('isClientYes');
       if (yes) yes.checked = true;
     }
   } catch (_) {}
-  document.querySelectorAll('input[name="booked"]').forEach((r) => r.addEventListener('change', applyClientMode));
-  applyClientMode();
-  document.addEventListener('DOMContentLoaded', applyClientMode);   // the FAB is below this script
 
   // ── Shared mic stream, requested once, reused by every step, so the
   // user only sees one permission prompt no matter which step they start
@@ -2706,7 +2650,6 @@ if (ES_PUBLIC || VA_LANG === 'es') {
       const saved = JSON.parse(raw);
       if (saved.__is_client === 'yes') document.getElementById('isClientYes').checked = true;
       if (saved.__is_client === 'no') document.getElementById('isClientNo').checked = true;
-      applyClientMode();
       const feelEl = document.querySelector(`input[name="feel"][value="${saved.__feel}"]`);
       if (feelEl) feelEl.checked = true;
       const usualEl = document.querySelector(`input[name="usual"][value="${saved.__usual}"]`);
